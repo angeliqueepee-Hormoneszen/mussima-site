@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mafo · Ménopause</title>
-<meta name="theme-color" content="#F6F2E9">
+<meta name="theme-color" content="#FBF6F0">
 <meta name="apple-mobile-web-app-title" content="Mafo">
 <style>
 /* VOICE: a wise older sister — warm, calm, never clinical
@@ -13,9 +13,9 @@
    COLOUR and TYPE: charte Hormones Zen v1 — vert forêt, sauge, brume, ivoire, terracotta, or végétal; Lora + Nunito Sans
    LAYOUT: phone-first app, 6 tabs at the bottom, one idea per screen */
 :root{color-scheme:light dark;
---bg:light-dark(#F6F2E9,#16211d);--card:light-dark(#FFFFFF,#1f2c27);--ink:light-dark(#26332E,#EEF0EA);--soft:light-dark(#55645d,#b7c2bb);
---line:light-dark(#E4DED1,#2f3f38);--g:light-dark(#285548,#a9d1bf);--gd:#285548;--sage:#A9BDA9;--mist:light-dark(#E7EDE5,#24332d);--o:#D0B47C;--tc:#B8735D;--t:light-dark(#8f4c38,#e9a48c);--tb:light-dark(#f6e6df,#3a2a22);
---chip:light-dark(#E7EDE5,#2a3a33)}
+--bg:light-dark(#FBF6F0,#1d1416);--card:light-dark(#FFFFFF,#2a1d20);--ink:light-dark(#2E2326,#F2ECE8);--soft:light-dark(#6B5A5E,#c4b3b6);
+--line:light-dark(#EADFD6,#3d2b2f);--g:light-dark(#6B1F31,#e6b3bd);--gd:#551827;--sage:#D9B3B6;--mist:light-dark(#F6E9E9,#3a2428);--o:#D9A453;--tc:#B8735D;--t:light-dark(#8f4c38,#e9a48c);--tb:light-dark(#f6e6df,#3a2a22);
+--chip:light-dark(#F3E6E2,#3a2a2e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .muted{color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--gd);color:#fff;font-weight:700;cursor:pointer}
 .btn.alt{background:var(--chip);color:var(--ink)}
-.btn.o{background:#F6F2E9;color:#285548}
+.btn.o{background:#FBF6F0;color:#6B1F31}
 .btn[disabled]{cursor:default}.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.fi:focus-visible,.chip:focus-visible,.sc button:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
@@ -119,7 +119,7 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1px solid var(--li
 .dom button[aria-pressed=true]{border-color:var(--gd);background:var(--gd);color:#fff}.dom button[aria-pressed=true] svg{color:#D0B47C}
 .gest{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .gest:last-child{border:0}
-.gest input{width:24px;height:24px;flex:none;accent-color:#285548;margin-top:1px}
+.gest input{width:24px;height:24px;flex:none;accent-color:#6B1F31;margin-top:1px}
 .note{font-size:13px;color:var(--soft);margin:18px 4px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .mist{background:var(--mist);border-color:transparent}
@@ -175,7 +175,7 @@ details.ess summary b{background:var(--mist);color:var(--g)}
   <h1>Comprendre ce qui se passe en vous</h1>
   <p>Votre transition</p>
   <div class="sp"></div>
-  <svg class="sun" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><circle cx="300" cy="78" r="34" fill="#D0B47C"/><path d="M0 92 C70 64 140 70 210 88 S330 110 400 84 V120 H0Z" fill="#A9BDA9"/><path d="M0 104 C90 88 170 96 250 106 S350 112 400 100 V120 H0Z" fill="#B8735D" opacity=".85"/><path d="M0 114 C110 106 230 116 400 110 V120 H0Z" fill="var(--bg)"/></svg>
+  <svg class="sun" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><circle cx="300" cy="78" r="34" fill="#D0B47C"/><path d="M0 92 C70 64 140 70 210 88 S330 110 400 84 V120 H0Z" fill="#D9B3B6"/><path d="M0 104 C90 88 170 96 250 106 S350 112 400 100 V120 H0Z" fill="#B8735D" opacity=".85"/><path d="M0 114 C110 106 230 116 400 110 V120 H0Z" fill="var(--bg)"/></svg>
  </header>
  <div class="wrap" id="home"></div>
 </section>
@@ -404,7 +404,7 @@ const RK={tout:'Tout',boisson:'Boissons',matin:'Petit-déjeuner',chaud:'Plats ch
 function pic(r,big){
  const [a,b,c]=r.c,W=big?320:120,H=big?190:96;
  let s='<svg viewBox="0 0 160 110" width="'+W+'" height="'+H+'" aria-hidden="true"><rect width="160" height="110" rx="14" fill="'+c+'"/><circle cx="128" cy="24" r="30" fill="#ffffff" opacity=".35"/>';
- if(r.pic==='glass')s+='<path d="M58 24h44l-6 70H64z" fill="#fff" opacity=".7"/><path d="M61 44h38l-4 48H65z" fill="'+a+'"/><circle cx="74" cy="60" r="4" fill="'+b+'"/><circle cx="86" cy="72" r="3" fill="'+b+'"/><path d="M92 10l-6 40" stroke="#285548" stroke-width="4" stroke-linecap="round"/><circle cx="104" cy="30" r="9" fill="'+b+'"/><circle cx="104" cy="30" r="5" fill="#fff" opacity=".5"/>';
+ if(r.pic==='glass')s+='<path d="M58 24h44l-6 70H64z" fill="#fff" opacity=".7"/><path d="M61 44h38l-4 48H65z" fill="'+a+'"/><circle cx="74" cy="60" r="4" fill="'+b+'"/><circle cx="86" cy="72" r="3" fill="'+b+'"/><path d="M92 10l-6 40" stroke="#6B1F31" stroke-width="4" stroke-linecap="round"/><circle cx="104" cy="30" r="9" fill="'+b+'"/><circle cx="104" cy="30" r="5" fill="#fff" opacity=".5"/>';
  else if(r.pic==='mug')s+='<rect x="50" y="34" width="50" height="54" rx="10" fill="#fff"/><path d="M100 48h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="75" cy="38" rx="21" ry="5" fill="'+a+'"/><path d="M66 24c-4-6 4-8 0-14M80 24c-4-6 4-8 0-14" stroke="'+b+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 96h100" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>';
  else if(r.pic==='jug')s+='<path d="M56 20h40v6l8 10v56H52V36l4-10z" fill="#fff" opacity=".75"/><path d="M54 46h48v44H54z" fill="'+b+'" opacity=".8"/><circle cx="70" cy="62" r="8" fill="none" stroke="'+a+'" stroke-width="4"/><circle cx="86" cy="76" r="7" fill="#f2d16b" opacity=".9"/><path d="M78 52c6-6 12-4 12-4-2 6-8 8-12 4z" fill="#3f8a4d"/>';
  else if(r.pic==='pan')s+='<ellipse cx="72" cy="66" rx="42" ry="24" fill="#3a3f3c"/><ellipse cx="72" cy="62" rx="36" ry="18" fill="'+a+'"/><path d="M112 60l36-8" stroke="#3a3f3c" stroke-width="7" stroke-linecap="round"/><path d="M54 58c8-6 14 4 22-2M70 68c6-4 12 2 18-2" stroke="'+b+'" stroke-width="5" stroke-linecap="round" fill="none"/>';
