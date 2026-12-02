@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nyango – Ma grossesse</title>
+<meta name="apple-mobile-web-app-title" content="Nyango">
+<style>
+/* VOICE: chaleureux, simple, rassurant ; on parle à une femme enceinte, souvent peu habituée aux applis.
+   IDEA: un pagne wax plié en carnet de questions — bandes de couleur franches, gros boutons « écouter ».
+   PICTURE: l'appli elle-même : grande carte d'accueil indigo + bouton lecture, thèmes en tuiles, lecteur fixe en bas.
+   COLOUR and TYPE: indigo #22307a dominant, jaune tournesol #f5b52e en soutien, rouge #d93a26 pour les urgences ; Nunito.
+   LAYOUT: colonne unique de téléphone (max 520px) centrée ; sur grand écran, fond indigo autour. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#121733);--card:light-dark(#ffffff,#1c2350);--ink:light-dark(#1b1f3b,#f3f1ea);--soft:light-dark(#5d6080,#b9bbd6);--line:light-dark(#ece5d8,#2c3466);--ind:#22307a;--sun:#f5b52e;--red:#d93a26;--redbg:light-dark(#fdeae6,#3a1c26);--off:light-dark(#b9b5ab,#5a5f86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:light-dark(#e9e3d6,#0a0d22);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:120px;position:relative}
+.top{background:var(--ind);color:#fff;padding:22px 20px 26px;position:relative;overflow:hidden}
+.top img.logo{position:absolute;right:14px;top:14px;width:118px;height:118px;border-radius:50%;border:4px solid var(--sun);background:#fef8f2;object-fit:cover}
+.brand{font-size:14px;font-weight:800;color:var(--sun);letter-spacing:.02em}
+h1{font-size:32px;line-height:1.05;margin:6px 0 4px;font-weight:900;text-wrap:balance;max-width:11em;position:relative}
+.top p{margin:0 0 18px;color:#dfe3ff;max-width:22em;position:relative}
+.hello{display:flex;align-items:center;gap:14px;background:var(--sun);color:#1b1f3b;border:0;border-radius:18px;padding:12px 18px 12px 12px;font:800 17px Nunito,sans-serif;cursor:pointer;position:relative;width:100%;text-align:left}
+.hello .pl{width:48px;height:48px;border-radius:50%;background:var(--ind);display:grid;place-items:center;flex:none}
+.hello small{display:block;font-weight:600;font-size:14px}
+.test{margin:14px 16px 0;padding:10px 14px;border-radius:12px;background:light-dark(#fff6dd,#2b2a3e);border:1px dashed var(--sun);font-size:14px;color:var(--soft)}
+.urg{margin:16px;border-radius:18px;background:var(--redbg);border:2px solid var(--red);padding:16px}
+.urg h2{color:var(--red);margin:0 0 4px;font-size:22px;line-height:1.15;display:flex;gap:10px;align-items:center}
+.urg>p{margin:0 0 10px;font-weight:700}
+.search{margin:6px 16px 4px;position:relative}
+.search input{width:100%;font:600 16px Nunito,sans-serif;padding:13px 16px 13px 44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.search input:focus{outline:3px solid var(--sun);border-color:transparent}
+.search svg{position:absolute;left:14px;top:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font:800 15px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#fff}
+.sec{margin:18px 16px 0}
+.sec h3{font-size:20px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h3 span{font-size:13px;color:var(--soft);font-weight:700;white-space:nowrap}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.q{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:10px 12px;font:700 16px/1.3 Nunito,sans-serif;cursor:pointer;min-height:60px}
+.q:focus-visible{outline:3px solid var(--sun)}
+.q .b{width:42px;height:42px;border-radius:50%;background:var(--ind);flex:none;display:grid;place-items:center}
+.urg .q .b{background:var(--red)}
+.q .t{flex:1}
+.q .d{font-size:13px;color:var(--soft);white-space:nowrap}
+.q.on{border-color:var(--sun);background:light-dark(#fff8e6,#2a2d55)}
+.q.done .d::after{content:" ✓";color:#2e9e5b}
+.q[disabled]{cursor:default;color:var(--off);border-style:dashed}
+.q[disabled] .b{background:var(--off)}
+.q[disabled] .d{color:var(--off)}
+.empty{color:var(--soft);padding:10px 4px}
+.player{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:var(--ind);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;gap:12px;align-items:center;box-shadow:0 -8px 24px #0004;border-radius:20px 20px 0 0}
+.player.show{display:flex}
+.pb{width:54px;height:54px;border-radius:50%;border:0;background:var(--sun);display:grid;place-items:center;cursor:pointer;flex:none}
+.sk{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff55;background:none;display:grid;place-items:center;cursor:pointer;flex:none}
+.mid{flex:1}
+.mid b{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:8px;background:#ffffff33;border-radius:9px;margin-top:8px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sun);border-radius:9px;width:0}
+.tm{font-size:12px;color:#cfd4ff;margin-top:4px;display:flex;justify-content:space-between}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.hello.playing .pl{animation:pulse 1.2s infinite}
+@media(prefers-reduced-motion:reduce){.hello.playing .pl{animation:none}}
+
+.cal{margin:18px 16px 0;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.cal>h2{margin:0;padding:16px 16px 4px;font-size:22px;line-height:1.15;display:flex;gap:10px;align-items:center}
+.cal>p{margin:0;padding:0 16px 8px;color:var(--soft);font-weight:700;font-size:15px}
+.months{display:flex;gap:6px;overflow-x:auto;padding:6px 16px 12px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.mo{flex:none;scroll-snap-align:start;min-width:56px;min-height:78px;line-height:1.05;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:900 20px Nunito,sans-serif;cursor:pointer;display:grid;place-items:center;padding:4px 8px;gap:2px}
+.mo small{font:800 11px Nunito,sans-serif;color:var(--soft)}
+.mo span{font-size:26px}.mo .dot{width:18px;height:18px;color:var(--red)}
+.mo[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#fff}.mo[aria-pressed=true] small{color:#dfe3ff}.mo[aria-pressed=true] .dot{color:var(--sun)}
+.mo.t1{border-bottom:5px solid #f5b52e}.mo.t2{border-bottom:5px solid #e07a3c}.mo.t3{border-bottom:5px solid #d93a26}.mo.ap{border-bottom:5px solid #2e9e5b}
+.mo.wide{font-size:15px}
+.mcard{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0;border-top:2px solid var(--line)}
+.mpic{background:var(--ind);color:#fff;padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.mpic svg{width:116px;height:170px}
+.mpic b{font-size:22px;line-height:1}.mpic span{font-size:13px;font-weight:700;color:#dfe3ff}
+.mact{padding:10px 12px;display:grid;gap:8px;align-content:start}
+.mact h3{margin:2px 0 2px;font-size:18px;line-height:1.2}
+.act{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0 8px;color:var(--ink);font:700 15px/1.3 Nunito,sans-serif;cursor:pointer;min-height:52px}
+.act:last-child{border-bottom:0}
+.act .ic{width:40px;height:40px;flex:none;border-radius:12px;background:light-dark(#eef0fb,#2a3266);display:grid;place-items:center;color:var(--ind)}
+:root[data-theme=dark] .act .ic,.act .ic{color:light-dark(#22307a,#f5b52e)}
+.act .ic svg{width:26px;height:26px}
+.act.k .ic{background:var(--redbg);color:var(--red)}
+.act .tx{flex:1}
+.act .lp{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ind);display:grid;place-items:center}
+.act.on .lp{background:var(--sun)}
+.act:focus-visible,.mo:focus-visible{outline:3px solid var(--sun)}
+.mnav{display:flex;justify-content:space-between;gap:8px;padding:8px 12px 12px;border-top:2px solid var(--line)}
+.mnav button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Nunito,sans-serif;padding:0 14px;cursor:pointer}
+.calnote{margin:0;padding:0 16px 14px;font-size:14px;color:var(--soft);font-weight:700}
+@media(max-width:380px){.mcard{grid-template-columns:1fr}.mpic{flex-direction:row}.mpic svg{width:80px;height:110px}}
+.top>h1,.top>p,.top>.brand{max-width:calc(100% - 132px)}@media(max-width:360px){.top img.logo{width:92px;height:92px}.top>h1,.top>p,.top>.brand{max-width:calc(100% - 102px)}}
+</style><style>@font-face{font-family:'Nunito';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:900;font-style:normal;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-centre" viewBox="0 0 32 32"><path d="M4 15L16 5l12 10v13H4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 13v10M11 18h10" stroke="#d93a26" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-pill" viewBox="0 0 32 32"><rect x="5" y="11" width="22" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-35 16 16)"/><path d="M12.5 21.5l7-11" stroke="currentColor" stroke-width="2.6" transform="rotate(0)"/></symbol>
+<symbol id="i-net" viewBox="0 0 32 32"><path d="M6 27V15c0-6 4.5-10 10-10s10 4 10 10v12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 9v18M16 5v22M21 9v18M6 17h20M6 22h20" stroke="currentColor" stroke-width="1.2" opacity=".6"/><path d="M3 27h26" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-blood" viewBox="0 0 32 32"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="#d93a26"/><path d="M12.5 19a3.5 3.5 0 0 0 3.5 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-syringe" viewBox="0 0 32 32"><path d="M20 4l8 8M24 8l-3 3M22 10L10 22l-4-4L18 6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 20l-4 8 8-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="i-echo" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 18c0-5 4-8 8-6s2 6-2 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 27h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 32 32"><path d="M6 5h16a4 4 0 0 1 4 4v18H10a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 11v8M12 15h8" stroke="#d93a26" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-food" viewBox="0 0 32 32"><path d="M4 15h24a12 10 0 0 1-24 0z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="11" cy="11" r="3" fill="#2e9e5b"/><circle cx="17" cy="9" r="3.4" fill="#f5b52e"/><circle cx="22" cy="12" r="2.6" fill="#d93a26"/></symbol>
+<symbol id="i-kick" viewBox="0 0 32 32"><ellipse cx="16" cy="18" rx="11" ry="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 17c2-4 8-4 8 1s-6 5-5 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M26 6l3-3M28 10l3-1M22 4l1-3" stroke="#f5b52e" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-bag" viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M4 17h24" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="i-money" viewBox="0 0 32 32"><ellipse cx="16" cy="9" rx="10" ry="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 9v6c0 2.2 4.5 4 10 4s10-1.8 10-4V9M6 15v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+<symbol id="i-people" viewBox="0 0 32 32"><circle cx="11" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="22" cy="11" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 27c0-6 4-9 8-9s8 3 8 9M18 27c0-5 2-8 5-8s6 3 6 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-wave" viewBox="0 0 32 32"><path d="M3 18c3 0 3-8 6-8s3 14 6 14 3-18 6-18 3 12 6 12h2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-warn" viewBox="0 0 32 32"><path d="M16 3l14 25H2z" fill="#d93a26"/><path d="M16 12v8M16 23.5v.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-breast" viewBox="0 0 32 32"><circle cx="11" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 28V19c0-4 3-6 6-6s5 2 6 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="19" r="4.5" fill="#f5b52e"/><path d="M13 24c3 3 10 3 14-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-space" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 12h24M10 3v6M22 3v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="19" r="2" fill="#2e9e5b"/><circle cx="21" cy="22" r="2" fill="#2e9e5b"/></symbol>
+<symbol id="i-test" viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 14v5M18 14v5" stroke="#d93a26" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+<div class="app">
+<header class="top">
+<img class="logo" src="images/nyango-embleme.webp" alt="" width="300" height="300">
+<div class="brand">une application Mussima</div>
+<h1>Nyango</h1>
+<p><b>Ma grossesse, en questions.</b> Appuie sur une question pour écouter la réponse.</p>
+<button class="hello" id="hello"><span class="pl"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 3l11 7-11 7z" fill="#fff"/></svg></span><span>Écouter l'introduction<small>23 secondes</small></span></button>
+</header>
+<div class="test" id="testline"></div>
+<section class="urg" id="urg"><h2><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 2L25 23H1z" fill="#d93a26"/><path d="M13 9v7M13 19v1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Signes de danger</h2><p>Un de ces signes ? Va tout de suite au centre de santé.</p><ul id="urglist"></ul></section>
+<section class="cal" id="cal"><h2><svg width="26" height="26" viewBox="0 0 32 32" style="color:var(--ind)"><use href="#i-space"/></svg>Mon calendrier</h2>
+<p>Je suis à quel mois ? Touche le chiffre.</p>
+<nav class="months" id="months" aria-label="Mois de grossesse"></nav>
+<div id="mcard"></div>
+<div class="mnav"><button id="mprev">‹ Mois avant</button><button id="mnext">Mois après ›</button></div>
+<p class="calnote">La sage-femme peut changer ces dates. Suis toujours ce qu'elle te dit.</p>
+</section>
+<div class="search"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Chercher : fièvre, lait, paludisme…" aria-label="Chercher une question"></div>
+<nav class="chips" id="chips" aria-label="Thèmes"></nav>
+<main id="list"></main>
+</div>
+<div class="player" id="player" role="region" aria-label="Lecteur">
+<button class="pb" id="pp" aria-label="Pause"></button>
+<div class="mid"><b id="now"></b><div class="bar" id="bar"><i id="fill"></i></div><div class="tm"><span id="cur">0:00</span><span id="dur">0:00</span></div></div>
+<button class="sk" id="nx" aria-label="Question suivante"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l9 6-9 6zM13 3h2.5v12H13z" fill="#fff"/></svg></button>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const D=[["00", "Introduction", 23, true], ["01", "Que faire si je saigne pendant la grossesse ?", 29, true], ["02", "Quand un mal de tête est-il dangereux ?", 26, true], ["03", "Que faire si une femme enceinte fait une crise ?", 26, true], ["04", "Que faire si j'ai de la fièvre pendant la grossesse ?", 25, true], ["05", "Quand un mal de ventre est-il dangereux ?", 22, true], ["06", "Que faire si mon bébé ne bouge plus ?", 25, true], ["07", "Que faire si de l'eau coule de mon vagin ?", 25, true], ["08", "Quand un gonflement est-il dangereux ?", 22, true], ["09", "Comment me préparer avant d'avoir un problème ?", 29, true], ["10", "Combien de fois dois-je aller au centre de santé ?", 26, true], ["11", "Que fait la sage-femme à la première consultation ?", 31, true], ["12", "Pourquoi prendre le fer et l'acide folique ?", 30, true], ["13", "Pourquoi dormir sous une moustiquaire ?", 23, true], ["14", "Y a-t-il un médicament pour éviter le paludisme pendant la grossesse ?", 26, true], ["15", "Quels sont les signes de danger après l'accouchement ?", 30, true], ["16", "Quels sont les signes de danger chez le bébé ?", 27, true], ["17", "Où est-ce que je dois accoucher ?", 26, true], ["18", "Quand dois-je partir au centre de santé pour accoucher ?", 25, true], ["19", "Qu'est-ce que les règles ?", 21, true], ["20", "Comment une femme tombe-t-elle enceinte ?", 23, true], ["21", "Comment savoir si je suis enceinte ?", 23, true], ["22", "Combien de temps dure une grossesse ?", 22, true], ["23", "Je découvre ma grossesse à quatre ou cinq mois, que faire ?", 25, true], ["24", "Dois-je aller au centre de santé même si je ne suis pas malade ?", 22, true], ["25", "Que dois-je manger pendant ma grossesse ?", 26, true], ["26", "Quels aliments et quelles boissons dois-je éviter ?", 24, true], ["27", "Dois-je manger pour deux ?", 18, true], ["28", "Combien d'eau dois-je boire ?", 16, true], ["29", "Que faire si je n'ai pas beaucoup d'argent pour manger ?", 24, true], ["30", "Quels aliments donnent du sang ?", 21, true], ["31", "Et si on me dit de ne pas manger certains aliments ?", 23, true], ["32", "Puis-je continuer à travailler et à faire le ménage ?", 22, true], ["33", "Puis-je continuer à marcher ?", 16, true], ["34", "Comment dois-je dormir ?", 19, true], ["35", "Puis-je me laver comme d'habitude ?", 21, true], ["36", "Comment éviter les infections ?", 22, true], ["37", "J'ai des nausées et je vomis, est-ce normal ?", 20, true], ["38", "J'ai un léger mal de tête ou des vertiges, que faire ?", 23, true], ["39", "J'ai un léger mal de ventre, est-ce grave ?", 17, true], ["40", "Puis-je prendre les médicaments que je prenais avant la grossesse ?", 22, true], ["41", "Puis-je utiliser les plantes et les tisanes traditionnelles ?", 26, true], ["42", "À partir de quand vais-je sentir mon bébé bouger ?", 20, true], ["43", "Comment savoir si mon bébé bouge assez ?", 19, true], ["44", "Comment savoir si mon bébé grandit bien ?", 22, true], ["45", "Est-ce que mon bébé ressent ce que je ressens ?", 23, true], ["46", "Pourquoi la sage-femme prend-elle ma tension ?", 18, true], ["47", "Pourquoi dois-je faire des prises de sang ?", 18, true], ["48", "Dois-je faire une échographie ?", 19, true], ["49", "À quoi sert mon carnet de santé ?", 21, true], ["50", "Que faire si je n'ai pas d'argent pour les consultations ?", 21, true], ["51", "Puis-je avoir des rapports avec mon mari ou mon partenaire ?", 21, true], ["52", "Pourquoi je n'ai plus envie de rapports ?", 20, true], ["53", "Comment me protéger des maladies pendant la grossesse ?", 21, true], ["54", "Puis-je voyager pendant la grossesse ?", 20, true], ["55", "Que faire si je me sens triste, seule ou dépassée ?", 25, true], ["56", "Comment savoir que mon accouchement approche ?", 22, true], ["57", "Comment reconnaître les vraies contractions ?", 18, true], ["58", "Que dois-je préparer avant de partir ?", 22, true], ["59", "Avec qui dois-je aller accoucher ?", 18, true], ["60", "Comment préparer l'argent pour l'accouchement ?", 21, true], ["61", "Est-ce que toutes les femmes accouchent de la même façon ?", 18, true], ["62", "Est-ce que l'accouchement fait mal ?", 22, true], ["63", "Pourquoi certaines femmes ont-elles besoin d'une césarienne ?", 23, true], ["64", "Que se passe-t-il juste après la naissance ?", 23, true], ["65", "Quand puis-je commencer à allaiter ?", 19, true], ["66", "Comment dois-je prendre soin de moi après l'accouchement ?", 20, true], ["67", "Pourquoi est-ce que je saigne encore après l'accouchement ?", 21, true], ["68", "Comment savoir si mon bébé boit assez de lait ?", 23, true], ["69", "Pendant combien de temps dois-je donner uniquement mon lait ?", 23, true], ["70", "Comment prendre soin du cordon de mon bébé ?", 23, true], ["71", "Comment garder mon bébé au chaud ?", 18, true], ["72", "Mon bébé doit-il être vacciné ?", 20, true], ["73", "Dois-je aller au centre après la naissance ?", 17, true], ["74", "Pourquoi est-ce que je pleure après la naissance ?", 24, true], ["75", "Quand puis-je reprendre les rapports et avoir un autre bébé ?", 23, true], ["76", "Je suis très jeune et je crois que je suis enceinte, que faire ?", 24, true], ["77", "À qui puis-je en parler ?", 21, true], ["78", "Et si on m'a obligée ou si on m'a fait du mal ?", 21, true], ["79", "Pourquoi une très jeune fille doit-elle accoucher au centre de santé ?", 24, true], ["80", "Est-ce que je peux continuer mon école ou mon apprentissage ?", 18, true], ["81", "Comment éviter de retomber enceinte trop vite ?", 18, true], ["82", "Que peut faire le mari pendant la grossesse ?", 25, true], ["83", "Que peuvent faire la mère et la belle-mère ?", 26, true], ["84", "Qui doit décider d'aller au centre de santé ?", 20, true], ["85", "Que faire si je pense perdre mon bébé ?", 21, true], ["86", "Et si j'ai pris quelque chose ou fait quelque chose pour faire partir la grossesse ?", 25, true], ["87", "Comment me sentir mieux après avoir perdu un bébé ?", 25, true]];
+const T=[
+ ["Urgences",[1,2,3,4,5,6,7,8,15,16]],
+ ["Suivi au centre",[9,10,11,12,13,14,17,18,24,46,47,48,49,50]],
+ ["Comprendre",[19,20,21,22,23]],
+ ["Manger",[25,26,27,28,29,30,31]],
+ ["Au quotidien",[32,33,34,35,36,37,38,39,40,41,53,54]],
+ ["Mon bébé dans le ventre",[42,43,44,45]],
+ ["Émotions et couple",[51,52,55]],
+ ["L'accouchement",[56,57,58,59,60,61,62,63,64]],
+ ["Après la naissance",[65,66,67,68,69,70,71,72,73,74,75]],
+ ["Très jeunes filles",[76,77,78,79,80,81]],
+ ["La famille",[82,83,84]],
+ ["Perte d'un bébé",[85,86,87]]];
+const byN=Object.fromEntries(D.map(x=>[+x[0],x]));
+const $=id=>document.getElementById(id);
+const au=$('au');let cur=null,theme=0,done={};
+try{done=JSON.parse(localStorage.getItem('hz-done')||'{}')}catch(e){}
+const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAY='<svg width="16" height="16" viewBox="0 0 20 20"><path d="M6 3l11 7-11 7z" fill="#fff"/></svg>';
+const PAUSE='<svg width="16" height="16" viewBox="0 0 20 20"><path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z" fill="#fff"/></svg>';
+const avail=D.filter(x=>x[3]).length;
+{const miss=D.length-avail;$('testline').textContent=miss?'Version test : '+avail+' audios sur '+D.length+'. '+(miss>1?'Les autres arrivent':'Le dernier arrive')+' bientôt.':'';if(!miss)$('testline').hidden=true;}
+const item=n=>{const x=byN[n];const on=cur===n,ok=x[3];
+ return '<li><button class="q'+(on?' on':'')+(done[n]?' done':'')+'" data-n="'+n+'"'+(ok?'':' disabled')+'><span class="b">'+(on&&!au.paused?PAUSE:PLAY)+'</span><span class="t">'+esc(x[1])+'</span><span class="d">'+(ok?fmt(x[2]):'bientôt')+'</span></button></li>'};
+
+const CAL=[
+ {k:'1',c:'t1',l:'Mois 1',s:'1er trimestre',h:"Mes règles ne viennent pas",a:[['test',"Va au centre de santé dès que tu penses être enceinte",24],['pill',"Commence le fer et l'acide folique",12],['net',"Dors chaque nuit sous la moustiquaire",13],['food',"Pas d'alcool. Pas de médicament ni de plante sans avis",40]]},
+ {k:'2',c:'t1',v:1,l:'Mois 2',s:'1er trimestre',h:"Première visite au centre",a:[['centre',"Première visite au centre, avant la fin du 3e mois",11],['blood',"Prises de sang : le sang, le VIH, la syphilis",47],['book',"Garde ton carnet de santé. Apporte-le à chaque visite",49],['food',"Nausées, vomissements : c'est souvent normal",37]]},
+ {k:'3',c:'t1',l:'Mois 3',s:'1er trimestre',h:"Fin du premier trimestre",a:[['centre',"Pas encore allée au centre ? Vas-y maintenant",10],['syringe',"Vaccin contre le tétanos, si la sage-femme le dit",null],['echo',"Échographie si c'est possible, avant le 6e mois",48],['pill',"Continue le fer chaque jour",12]]},
+ {k:'4',c:'t2',l:'Mois 4',s:'2e trimestre',h:"Le ventre commence à se voir",a:[['pill',"À la prochaine visite : médicament contre le paludisme",14],['food',"Mange varié, avec des aliments qui donnent du sang",30],['net',"Toujours la moustiquaire, chaque nuit",13],['people',"Parle de ta grossesse à ton mari et à ta famille",82]]},
+ {k:'5',c:'t2',v:1,l:'Mois 5',s:'2e trimestre',h:"Je sens mon bébé bouger",a:[['centre',"Visite au centre",10],['kick',"Tu commences à sentir ton bébé bouger",42],['echo',"Échographie si elle n'est pas encore faite",48],['centre',"La sage-femme prend ta tension",46]]},
+ {k:'6',c:'t2',v:1,l:'Mois 6',s:'2e trimestre',h:"Le bébé grandit",a:[['centre',"Visite au centre",10],['pill',"Nouvelle dose contre le paludisme",14],['pill',"Continue le fer chaque jour",12],['kick',"Est-ce que mon bébé grandit bien ?",44]]},
+ {k:'7',c:'t3',v:1,l:'Mois 7',s:'3e trimestre',h:"Je prépare l'accouchement",a:[['centre',"Visite au centre",10],['kick',"Chaque jour, vérifie que ton bébé bouge",43],['centre',"Choisis où tu vas accoucher",17],['money',"Mets de l'argent de côté pour l'accouchement",60]]},
+ {k:'8',c:'t3',v:1,l:'Mois 8',s:'3e trimestre',h:"Tout est prêt",a:[['centre',"Visite au centre",10],['bag',"Prépare ton sac pour l'accouchement",58],['people',"Choisis qui va t'accompagner",59],['warn',"Prépare ton plan si un problème arrive",9,1]]},
+ {k:'9',c:'t3',v:1,l:'Mois 9',s:'3e trimestre',h:"Mon bébé arrive",a:[['centre',"Visites au centre toutes les deux semaines",10],['wave',"Reconnais les vraies contractions",57],['centre',"Quand partir au centre pour accoucher",18],['warn',"De l'eau coule ? Va au centre tout de suite",7,1]]},
+ {k:'ap',c:'ap',v:1,l:'Après',s:'la naissance',h:"Après la naissance",a:[['breast',"Donne le sein dans la première heure",65],['centre',"Visites au centre : le premier jour, dans la semaine, puis vers 6 semaines",73],['syringe',"Les vaccins de ton bébé",72],['warn',"Signes de danger chez toi",15,1],['warn',"Signes de danger chez le bébé",16,1],['space',"Attends avant d'avoir un autre bébé",75]]},
+ {k:'nsp',c:'',l:'?',s:'je ne sais pas',h:"Je ne sais pas à quel mois je suis",a:[['centre',"Va au centre : la sage-femme va trouver ton mois",24],['test',"Comment savoir si je suis enceinte ?",21],['space',"Combien de temps dure une grossesse ?",22],['centre',"Je découvre ma grossesse tard, que faire ?",23]]}];
+let mi=0;try{const v=localStorage.getItem('hz-mois');const j=CAL.findIndex(c=>c.k===v);if(j>-1)mi=j}catch(e){}
+function fig(c){
+ const skin='#7a4a2e',dress='#f5b52e';
+ if(c.k==='ap')return '<svg viewBox="0 0 110 150" aria-hidden="true"><circle cx="50" cy="24" r="13" fill="'+skin+'"/><path d="M34 44h32l8 96H26z" fill="'+dress+'"/><circle cx="44" cy="80" r="3" fill="#d93a26"/><circle cx="56" cy="110" r="3" fill="#d93a26"/><circle cx="40" cy="125" r="3" fill="#d93a26"/><ellipse cx="62" cy="70" rx="22" ry="13" fill="#fff"/><circle cx="76" cy="64" r="8" fill="'+skin+'"/><path d="M36 58c10 16 30 18 46 6" fill="none" stroke="'+skin+'" stroke-width="7" stroke-linecap="round"/></svg>';
+ if(c.k==='nsp')return '<svg viewBox="0 0 110 150" aria-hidden="true"><circle cx="50" cy="24" r="13" fill="'+skin+'"/><path d="M36 44h28l6 96H30z" fill="'+dress+'"/><text x="78" y="70" font-size="54" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">?</text></svg>';
+ const m=+c.k,r=m<2?0:4+m*2.6,bx=60+r*0.55,by=92,br=Math.max(0,m-1)*1.5+2;
+ let o='<svg viewBox="0 0 110 150" aria-hidden="true"><circle cx="46" cy="24" r="13" fill="'+skin+'"/><path d="M34 44h26l8 96H28z" fill="'+dress+'"/>';
+ if(r)o+='<circle cx="'+bx+'" cy="'+by+'" r="'+r+'" fill="'+dress+'"/><circle cx="'+bx+'" cy="'+by+'" r="'+(r-4)+'" fill="#ffd87a"/>';
+ o+='<circle cx="'+(r?bx:52)+'" cy="'+by+'" r="'+br+'" fill="#d93a26" opacity=".85"/><circle cx="40" cy="120" r="3" fill="#d93a26"/><circle cx="52" cy="132" r="3" fill="#d93a26"/>';
+ return o+'</svg>'}
+const ic=n=>'<svg viewBox="0 0 32 32"><use href="#i-'+n+'"/></svg>';
+function renderCal(){
+ $('months').innerHTML=CAL.map((c,i)=>'<button class="mo '+c.c+(c.k.length>1?' wide':'')+'" data-m="'+i+'" aria-pressed="'+(i===mi)+'" aria-label="'+esc(c.l+' '+c.s)+'">'+(/^\d$/.test(c.k)?'<span>'+c.k+'</span><small>mois</small>':esc(c.l)+'<small>'+esc(c.k==='nsp'?'je ne sais pas':'naissance')+'</small>')+(c.v?'<svg class="dot" viewBox="0 0 32 32"><use href="#i-centre"/></svg>':'')+'</button>').join('');
+ const c=CAL[mi];
+ $('mcard').innerHTML='<div class="mcard"><div class="mpic">'+fig(c)+'<div><b>'+esc(c.l)+'</b><br><span>'+esc(c.s)+'</span></div></div><div class="mact"><h3>'+esc(c.h)+'</h3>'+c.a.map(a=>{const n=a[2],ok=n!=null&&byN[n]&&byN[n][3];
+  return (ok?'<button class="act'+(a[3]?' k':'')+(cur===n?' on':'')+'" data-n="'+n+'">':'<div class="act'+(a[3]?' k':'')+'">')+'<span class="ic">'+ic(a[0])+'</span><span class="tx">'+esc(a[1])+'</span>'+(ok?'<span class="lp">'+(cur===n&&!au.paused?PAUSE:PLAY)+'</span></button>':'</div>')}).join('')+'</div></div>';
+ $('mprev').disabled=mi===0;$('mnext').disabled=mi>=CAL.length-2;}
+function setM(i){mi=Math.max(0,Math.min(CAL.length-1,i));try{localStorage.setItem('hz-mois',CAL[mi].k)}catch(e){}renderCal();
+ const b=document.querySelector('[data-m="'+mi+'"]');if(b)b.scrollIntoView({block:'nearest',inline:'center'});}
+$('mprev').onclick=()=>setM(mi-1);$('mnext').onclick=()=>setM(Math.min(mi+1,CAL.length-2));
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m)setM(+m.dataset.m)});
+function render(){
+ renderCal();
+ $('urglist').innerHTML=T[0][1].map(item).join('');
+ const s=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ $('chips').innerHTML=T.slice(1).map((t,i)=>'<button class="chip" aria-pressed="'+(theme===i+1&&!s)+'" data-t="'+(i+1)+'">'+esc(t[0])+'</button>').join('');
+ let secs;
+ if(s){const hits=D.filter(x=>+x[0]>0&&x[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)).map(x=>+x[0]);
+  secs=[['Résultats',hits]];}
+ else secs=theme?[T[theme]]:T.slice(1);
+ $('list').innerHTML=secs.map(([name,ns])=>'<section class="sec"><h3>'+esc(name)+'<span>'+ns.filter(n=>byN[n][3]).length+' / '+ns.length+' disponibles</span></h3>'+(ns.length?'<ul>'+ns.map(item).join('')+'</ul>':'<p class="empty">Aucune question ne correspond.</p>')+'</section>').join('');
+ $('hello').classList.toggle('playing',cur===0&&!au.paused);
+ $('pp').innerHTML=au.paused?PLAY.replace(/16/g,'22').replace('#fff','#1b1f3b'):PAUSE.replace(/16/g,'22').replace(/#fff/g,'#1b1f3b');
+ $('pp').setAttribute('aria-label',au.paused?'Lecture':'Pause');}
+function play(n){const x=byN[n];if(!x||!x[3])return;
+ if(cur===n){au.paused?au.play().catch(()=>{}):au.pause();return}
+ cur=n;au.src='audio/'+x[0]+'.mp3';au.play().catch(()=>{});
+ $('now').textContent=x[1];$('dur').textContent=fmt(x[2]);$('player').classList.add('show');render();}
+const order=()=>[0,...T.flatMap(t=>t[1])].filter(n=>byN[n][3]);
+function next(){const o=order();const i=o.indexOf(cur);if(i>-1&&i<o.length-1)play(o[i+1]);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&!b.disabled)play(+b.dataset.n);
+ const c=e.target.closest('[data-t]');if(c){const t=+c.dataset.t;theme=theme===t?0:t;$('q').value='';render();}});
+$('hello').onclick=()=>play(0);
+$('pp').onclick=()=>{if(cur!==null){au.paused?au.play().catch(()=>{}):au.pause()}};
+$('nx').onclick=next;
+$('q').oninput=render;
+$('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
+au.ontimeupdate=()=>{$('cur').textContent=fmt(au.currentTime);if(au.duration)$('fill').style.width=(au.currentTime/au.duration*100)+'%'};
+au.onplay=au.onpause=render;
+au.onended=()=>{done[cur]=1;try{localStorage.setItem('hz-done',JSON.stringify(done))}catch(e){}render();next();};
+render();
+}
+</script>
+</body></html>

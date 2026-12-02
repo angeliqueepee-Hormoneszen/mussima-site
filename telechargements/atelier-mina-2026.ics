@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mussima//Agenda//FR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mina-2026-menopause-renaissance@mussima.com
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=Europe/Paris:20261205T160000
+DTEND;TZID=Europe/Paris:20261205T170000
+SUMMARY:Ménopause & Renaissance – atelier-conférence d'Angélique Epée (Le MINA)
+LOCATION:42 rue des Sept Arpents\, métro Hoche (ligne 5)
+DESCRIPTION:Atelier-conférence au MINA\, le fabuleux marché de créateur·ice·s africain·e·s. Entrée libre\, ouverte à toutes et tous. https://mussima.com/accompagnements.html#agenda
+END:VEVENT
+END:VCALENDAR
