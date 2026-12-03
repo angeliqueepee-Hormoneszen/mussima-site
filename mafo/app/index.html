@@ -46,9 +46,29 @@ button{font:inherit;color:inherit}
 .btn[disabled]{cursor:default}.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.fi:focus-visible,.chip:focus-visible,.sc button:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-.tabs .in{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:640px}
+.tabs .in{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;max-width:640px}
 .tab{background:none;border:0;padding:8px 1px 10px;display:grid;place-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer;min-height:60px}
 .tab svg{width:24px;height:24px}
+@media(max-width:420px){.tab{font-size:10.5px;letter-spacing:-.2px}.tab svg{width:22px;height:22px}}
+.ep{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
+.ep .pl{flex:none;width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--g)}
+.ep .pl svg{width:20px;height:20px}
+.ep.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g) inset}
+.ep.on .pl{background:var(--g);color:#fff}
+.ep h3{font-size:16px;margin:2px 0}.ep .c{font-size:12.5px;color:var(--soft);font-weight:600}
+.ep .bar{height:4px;border-radius:4px;background:var(--chip);margin-top:6px;overflow:hidden}.ep .bar i{display:block;height:100%;background:var(--o)}
+.np{background:var(--g);color:#fff;border-radius:20px;padding:18px;margin-bottom:16px}
+.np .k{font-size:12.5px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
+.np h2{color:#fff;font-size:21px;margin:4px 0 12px}
+.np input[type=range]{width:100%;accent-color:var(--o)}
+.np .t{display:flex;justify-content:space-between;font-size:12.5px;opacity:.85}
+.np .ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:8px}
+.np .ctl button{background:none;border:0;color:#fff;cursor:pointer;font:inherit;font-weight:700;font-size:14px;min-width:44px;min-height:44px}
+.np .ctl .big{width:60px;height:60px;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center}
+.np .ctl .big svg{width:26px;height:26px}
+.mini{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:19;max-width:616px;margin:0 auto;background:var(--g);color:#fff;border-radius:14px;padding:8px 10px 8px 14px;display:none;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mini.on{display:flex}.mini span{flex:1;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini button{background:#fff;color:var(--g);border:0;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}.mini button svg{width:18px;height:18px}
 .tab[aria-current=page]{color:var(--g)}
 .tab[aria-current=page] svg{stroke-width:2.4}
 /* quiz */
@@ -194,6 +214,8 @@ details.ess summary b{background:var(--mist);color:var(--g)}
  <div id="list"></div>
 </div></section>
 
+<section class="view" id="v-ecouter"><div class="wrap" id="ecouter"></div></section>
+
 <section class="view" id="v-journal"><div class="wrap" id="journal"></div></section>
 
 <section class="view" id="v-cuisine"><div class="wrap" id="cuisine"></div></section>
@@ -208,6 +230,8 @@ details.ess summary b{background:var(--mist);color:var(--g)}
  <article id="rda"></article>
 </div>
 
+<audio id="au" preload="none"></audio>
+<div class="mini" id="mini"><span id="minit"></span><button id="minib" aria-label="Lecture ou pause"></button></div>
 <nav class="tabs" aria-label="Navigation"><div class="in" id="tabs"></div></nav>
 
 <script>
@@ -226,8 +250,9 @@ const ICON={
  fiches:'<path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11h8M8 14.5h8M8 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
  journal:'<rect x="4" y="5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 15l2.5 2 5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  conseils:'<path d="M12 20c-5-3-8-6.5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3.5-3 7-8 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ ecouter:'<path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="13" width="4.5" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Aujourd’hui'],['bilan','Bilan'],['fiches','Fiches'],['journal','Journal'],['cuisine','Cuisine'],['conseils','Conseils']];
+const TABS=[['accueil','Aujourd’hui'],['bilan','Bilan'],['fiches','Fiches'],['ecouter','Écouter'],['journal','Journal'],['cuisine','Cuisine'],['conseils','Conseils']];
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -441,10 +466,64 @@ function home(){
   :'<div class="card prof"><div class="k">Première étape</div><h2 style="font-size:24px">Faites votre bilan en 5 minutes</h2><p>20 questions pour situer votre transition et recevoir une première synthèse personnalisée.</p><button class="btn o" data-go="bilan">Commencer le bilan</button></div>')+
  '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Mon journal du jour</h2><span class="muted" style="font-size:14px;font-weight:600">'+nj+' / 12 signes notés</span></div><p class="muted" style="margin:6px 0 10px">2 minutes, chaque soir. Après 4 semaines, vos tendances apparaissent.</p><button class="btn" data-go="journal">'+(nj?'Compléter':'Noter ma journée')+'</button></div>'+
  '<div class="card"><div class="qth">Geste du jour · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Tous les conseils '+esc(D.t.toLowerCase())+'</button></div>'+
+ '<div class="card mist"><div class="qth">Nouveau · Série audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause & renaissance, le livre en 10 épisodes de 4 minutes</p><button class="btn alt" data-go="ecouter">Écouter la série</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Recette du jour</div><div class="rgrid" style="margin-bottom:14px">'+(r=>'<button class="rc" data-r="'+r.id+'">'+photo(r)+'<span><span class="c">'+esc(RK[r.k])+' · '+r.m+' min</span><h3>'+esc(r.t)+'</h3><span class="muted">'+esc(r.b)+'</span></span></button>')(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Fiche du jour</div>'+card(fd)}
 
+/* ---------- Écouter ---------- */
+const EP=[
+ ['Et si la ménopause était votre meilleur recommencement ?','Préface',242],
+ ['La périménopause : ce qui commence','Chapitres 1 et 2',251],
+ ['La ménopause, une nouvelle réalité hormonale','Chapitre 3',249],
+ ['Mon symptôme, ma solution','Chapitres 4 à 6',258],
+ ['Nourrir ses hormones','Chapitre 7',271],
+ ['Plantes et huiles essentielles','Chapitres 8 et 9',252],
+ ['Mes protocoles au quotidien','Chapitre 10',254],
+ ['La sagesse des traditions du monde','Chapitres 11 à 13',247],
+ ['Le corps, le désir et le couple','Chapitres 14 à 16',230],
+ ['La femme que vous devenez','Chapitres 17, 18 et conclusion',237]];
+const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
+const au=$('au');let cur=-1;st.au=st.au||{};
+const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
+const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function playEp(i){
+ if(i===cur){au.paused?au.play():au.pause();return}
+ cur=i;au.src=asrc(i);const pos=st.au[i];
+ au.addEventListener('loadedmetadata',()=>{if(pos&&pos<EP[i][2]-5)au.currentTime=pos},{once:true});
+ au.play().catch(()=>{});st.lastEp=i;save();epUp()}
+function ecouter(){
+ const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Écouter</h2><p class="muted" style="margin:0 0 14px">Ménopause & renaissance, la série audio d’Angélique Epée : le livre en 10 épisodes de 4 minutes, à écouter dans l’ordre ou selon vos besoins.</p>'+
+ '<div class="np"><div class="k" id="npk">Épisode '+(i+1)+' sur 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="Position dans l’épisode"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
+ '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
+ '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">Épisode '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+
+ '<p class="muted" style="font-size:14px">Les épisodes reprennent là où vous vous êtes arrêtée. Retrouvez le livre complet sur Amazon et la série sur Spotify.</p>';
+ $('npp').onclick=()=>playEp(cur>=0?cur:i);
+ $('npb').onclick=()=>{if(cur>=0)au.currentTime=Math.max(0,au.currentTime-15)};
+ $('npf').onclick=()=>{if(cur>=0)au.currentTime=Math.min(au.duration||1e9,au.currentTime+15)};
+ $('nps').oninput=ev=>{if(cur<0)playEp(i);au.currentTime=+ev.target.value};
+ epUp()}
+function epUp(){
+ const on=$('v-ecouter').classList.contains('on');
+ if(on&&$('eplist')){
+  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
+  $('npk').textContent='Épisode '+(i+1)+' sur 10';$('npt').textContent=e[0];
+  const t=cur===i?au.currentTime:(st.au[i]||0);$('nps').max=e[2];$('nps').value=t;$('npc').textContent=mmss(t);$('npd').textContent=mmss(e[2]);
+  $('npp').innerHTML=(cur>=0&&!au.paused)?IPAUSE:IPLAY;
+  document.querySelectorAll('.ep').forEach(b=>{const k=+b.dataset.ep,p=Math.min(1,(st.au[k]||0)/EP[k][2]);b.classList.toggle('on',k===cur);b.querySelector('.pl').innerHTML=(k===cur&&!au.paused)?IPAUSE:(st.done&&st.done[k]?'✓':IPLAY);b.querySelector('.bar i').style.width=(st.done&&st.done[k]?100:p*100)+'%'})}
+ miniUp()}
+function miniUp(){
+ const on=$('v-ecouter').classList.contains('on');
+ $('mini').classList.toggle('on',cur>=0&&!on&&!au.paused);
+ if(cur>=0){$('minit').textContent='Épisode '+(cur+1)+' · '+EP[cur][0];$('minib').innerHTML=au.paused?IPLAY:IPAUSE}}
+$('minib').onclick=()=>{au.paused?au.play():au.pause()};
+let lastSave=0;
+au.addEventListener('timeupdate',()=>{if(cur<0)return;st.au[cur]=au.currentTime;if(Date.now()-lastSave>4000){lastSave=Date.now();save()}
+ if($('v-ecouter').classList.contains('on')&&$('nps')){$('nps').value=au.currentTime;$('npc').textContent=mmss(au.currentTime)}});
+['play','pause'].forEach(x=>au.addEventListener(x,()=>{save();epUp()}));
+au.addEventListener('ended',()=>{st.done=st.done||{};st.done[cur]=1;st.au[cur]=0;save();if(cur<9){const n=cur+1;cur=-1;playEp(n)}else epUp()});
+
 /* ---------- Navigation ---------- */
-const V=['accueil','bilan','fiches','journal','cuisine','conseils'];
+const V=['accueil','bilan','fiches','ecouter','journal','cuisine','conseils'];
 function show(){
  const h=location.hash.slice(1);
  if(h.startsWith('fiche-')){read(h.slice(6));return}
@@ -452,8 +531,9 @@ function show(){
  closeRd();const v=V.includes(h)?h:'accueil';
  V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
- ({accueil:home,bilan,fiches:lib,journal,cuisine,conseils})[v]();window.scrollTo(0,0)}
+ ({accueil:home,bilan,fiches:lib,ecouter,journal,cuisine,conseils})[v]();miniUp();window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{
+ const ep=ev.target.closest('[data-ep]');if(ep){playEp(+ep.dataset.ep);return}
  const f=ev.target.closest('[data-f]');if(f){read(f.dataset.f);return}
  const rr=ev.target.closest('[data-r]');if(rr){recipe(rr.dataset.r);return}
  const rq=ev.target.closest('[data-rk]');if(rq){rk=rq.dataset.rk;cuisine();return}
