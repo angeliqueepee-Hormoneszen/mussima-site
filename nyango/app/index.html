@@ -3,6 +3,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nyango – Ma grossesse</title>
 <meta name="apple-mobile-web-app-title" content="Nyango">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#C55A28">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-180.png">
 <style>
 /* VOICE: chaleureux, simple, rassurant ; on parle à une femme enceinte, souvent peu habituée aux applis.
    IDEA: un pagne wax plié en carnet de questions — bandes de couleur franches, gros boutons « écouter ».
@@ -235,5 +240,9 @@ au.onplay=au.onpause=render;
 au.onended=()=>{done[cur]=1;try{localStorage.setItem('hz-done',JSON.stringify(done))}catch(e){}render();next();};
 render();
 }
+</script>
+<script>
+if(location.protocol==='https:'){var g=document.createElement('script');g.async=1;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://mussima.goatcounter.com/count');document.body.appendChild(g)}
+if('serviceWorker' in navigator && location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body></html>
