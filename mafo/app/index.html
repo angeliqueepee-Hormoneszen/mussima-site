@@ -553,5 +553,17 @@ show();
 if(location.protocol==='https:'){var g=document.createElement('script');g.async=1;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://mussima.goatcounter.com/count');document.body.appendChild(g)}
 if('serviceWorker' in navigator && location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
+<script>
+/* Mesure d'audience anonyme (GoatCounter) : aucun contenu, aucune donnee personnelle */
+(function(){var A='mafo';
+var ctx=location.protocol==='file:'?'apk':(((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)?'icone':'web');
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function send(n,ok){try{var i=new Image();i.onload=function(){if(ok)ok()};i.src='https://mussima.goatcounter.com/count?e=true&p='+encodeURIComponent(n)+'&t='+encodeURIComponent(n)+'&rnd='+Math.random().toString(36).slice(2)}catch(e){}}
+var d=new Date(),day=d.toISOString().slice(0,10),mon=day.slice(0,7);
+if(ctx!=='web'&&!ls('gc-'+A+'-inst'))send(A+'-installation-'+ctx,function(){ls('gc-'+A+'-inst','1')});
+if(ls('gc-'+A+'-day')!==day)send(A+'-actif-jour-'+ctx,function(){ls('gc-'+A+'-day',day)});
+if(ls('gc-'+A+'-mon')!==mon)send(A+'-actif-mois-'+ctx,function(){ls('gc-'+A+'-mon',mon)});
+})();
+</script>
 </body>
 </html>
