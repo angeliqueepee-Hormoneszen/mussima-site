@@ -45,10 +45,10 @@ button{font:inherit;color:inherit}
 .btn[disabled]{cursor:default}.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.fi:focus-visible,.chip:focus-visible,.sc button:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-.tabs .in{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:640px}
+.tabs .in{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;max-width:640px}
 .tab{background:none;border:0;padding:8px 1px 10px;display:grid;place-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer;min-height:60px}
 .tab svg{width:24px;height:24px}
-@media(max-width:420px){.tab{font-size:10px;letter-spacing:-.3px}.tab svg{width:21px;height:21px}}
+@media(max-width:420px){.tab{font-size:9.5px;letter-spacing:-.35px;padding:8px 0 10px}.tab svg{width:20px;height:20px}}
 .ep{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
 .ep .pl{flex:none;width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--g)}
 .ep .pl svg{width:20px;height:20px}
@@ -267,6 +267,8 @@ a.btn{text-decoration:none}
 
 <section class="view" id="v-accompagnement"><div class="wrap" id="accompagnement"></div></section>
 
+<section class="view" id="v-hommes"><div class="wrap" id="hommes"></div></section>
+
 <section class="view" id="v-conseils"><div class="wrap" id="conseils"></div></section>
 
 <p class="note wrap" style="margin-top:0">Ces contenus informent et accompagnent. Ils ne remplacent pas l'avis d'un médecin ou d'une sage-femme, en particulier si vous suivez un traitement ou avez un antécédent de cancer hormonodépendant.</p>
@@ -306,8 +308,9 @@ const ICON={
  conseils:'<path d="M12 20c-5-3-8-6.5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3.5-3 7-8 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
  ecouter:'<path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3.5" y="13" width="4.5" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="13" width="4.5" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Accueil'],['bilan','Bilan'],['fiches','Fiches'],['ecouter','Écouter'],['journal','Journal'],['cuisine','Cuisine'],['bouger','Bouger'],['conseils','Conseils']];
+const TABS=[['accueil','Accueil'],['bilan','Bilan'],['fiches','Fiches'],['ecouter','Écouter'],['journal','Journal'],['cuisine','Cuisine'],['bouger','Bouger'],['hommes','Pour lui'],['conseils','Conseils']];
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -867,7 +870,7 @@ function resume(){
 function accompagnement(){
  const R=resume(),P=st.prof||{};
  $('accompagnement').innerHTML=
- '<div class="card acc-hero nop"><div><div class="qth">Être accompagnée</div><h2>Angélique Epée</h2><p class="muted" style="margin:0">Naturopathe spécialisée en santé hormonale féminine, autrice de <i>Ménopause & Renaissance</i>. Naturopathie, médecine traditionnelle chinoise et savoirs ancestraux africains.</p></div></div>'+
+ '<div class="card acc-hero nop"><div><div class="qth">Être accompagnée</div><h2>Angélique Epee</h2><p class="muted" style="margin:0">Naturopathe spécialisée en santé hormonale féminine, autrice de <i>Ménopause & Renaissance</i>. Naturopathie, médecine traditionnelle chinoise et savoirs ancestraux africains.</p></div></div>'+
  '<p style="margin:4px 4px 16px">Mafo vous informe et vous aide à y voir clair. Mais chaque femme a son histoire, son corps et ses contraintes. Un accompagnement permet de construire <b>votre</b> plan, et de l’ajuster avec vous au fil des semaines.</p>'+'<div class="card mist visio"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><p style="margin:0"><b>Consultations en visio, à distance.</b> Où que vous viviez, en Afrique, en Europe ou ailleurs, vous êtes accompagnée depuis chez vous. Joignable aussi sur WhatsApp au <b>+33 7 63 56 25 15</b>.</p></div>'+
  '<div class="card"><div class="qth">Seule, en profondeur</div><h2>La consultation individuelle</h2><p class="muted" style="margin:0 0 8px">Faire le point sur votre transition et construire ensemble un plan adapté à votre vie : alimentation, plantes, sommeil, stress, activité physique.</p>'+
  '<ul class="cl"><li>Bouffées de chaleur, sueurs, sommeil</li><li>Humeur, fatigue, brouillard mental</li><li>Poids, digestion, articulations</li><li>Règles qui changent, intimité</li></ul>'+
@@ -918,6 +921,61 @@ function accSend(){
 function accFlush(){if(!st.pend||!st.pend.length||!navigator.onLine)return;const q=st.pend.slice();st.pend=[];save();q.forEach(d=>accPost(d).catch(()=>{st.pend.push(d);save()}))}
 addEventListener('online',accFlush);setTimeout(accFlush,3000);
 
+/* ---------- Pour lui ---------- */
+const APP_URL='https://angeliqueepee-hormoneszen.github.io/mussima-site/mafo/app/';
+const HM=[
+ {t:'Ce qui se passe dans son corps',i:'Ce n’est ni une maladie ni une fin. C’est une transition hormonale, aussi importante que la puberté, et elle dure plusieurs années.',
+  b:[['La périménopause','Elle commence le plus souvent vers 40-45 ans, parfois dès 35 ans. Les hormones (œstrogènes et progestérone) ne baissent pas tranquillement : elles montent et descendent de façon désordonnée, parfois d’un jour à l’autre. Cette phase dure en moyenne 4 à 8 ans.'],
+     ['La ménopause','On parle de ménopause quand elle n’a plus eu de règles depuis 12 mois. Elle survient en moyenne vers 50 ans. Ensuite vient la post-ménopause : le corps s’installe dans un nouvel équilibre.'],
+     ['Ce qu’elle peut ressentir','Bouffées de chaleur et sueurs la nuit, sommeil haché, fatigue, irritabilité, anxiété ou tristesse, trous de mémoire et difficultés de concentration, douleurs articulaires, prise de poids au ventre, règles irrégulières ou très abondantes, sécheresse vaginale, baisse du désir. Chaque femme vit une combinaison différente, plus ou moins intense.'],
+     ['Ce que ça veut dire pour vous','Une grande partie de ce que vous observez (sautes d’humeur, fatigue, moins d’envie) vient des hormones et du manque de sommeil. Ce n’est pas un manque d’amour, ni un caprice, ni « dans sa tête ».']]},
+ {t:'Les idées reçues à oublier',i:'Certaines phrases font beaucoup de mal, même dites en riant.',
+  b:[['« Elle devient vieille »','Non. Elle a souvent encore 30 à 40 ans de vie active devant elle. Beaucoup de femmes vivent l’après-ménopause comme une période de liberté et d’affirmation.'],
+     ['« C’est la fin de sa féminité »','La ménopause met fin à la fertilité, pas à la féminité, ni au désir, ni à la beauté, ni à la place qu’elle occupe dans la famille.'],
+     ['« C’est un sort, une punition, une malédiction »','Non. C’est une étape biologique que toutes les femmes traversent. Les symptômes s’expliquent et se soignent.'],
+     ['« Elle exagère »','Les bouffées de chaleur peuvent réveiller une femme plusieurs fois par nuit, pendant des mois. Essayez de dormir ainsi : vous comprendrez la fatigue et l’irritabilité.'],
+     ['Les blagues','Les plaisanteries sur les bouffées de chaleur, l’humeur ou le poids, surtout devant les autres, blessent et isolent. Évitez-les, même si elle en rit elle-même.']]},
+ {t:'Comment réagir au quotidien',i:'Vous n’avez pas besoin d’avoir les réponses. Vous avez besoin d’être présent.',
+  b:[['Écoutez sans chercher à réparer','Quand elle parle de ce qu’elle vit, elle a d’abord besoin d’être entendue. Évitez « c’est normal, tout le monde passe par là » : c’est vrai, mais ça ferme la conversation. Préférez « ça a l’air vraiment dur, je suis là ».'],
+     ['Demandez plutôt que de deviner','« De quoi as-tu besoin en ce moment ? », « Qu’est-ce qui t’aiderait cette semaine ? » Certains jours, ce sera du calme. D’autres jours, de l’aide concrète ou de la tendresse.'],
+     ['Ne prenez pas tout pour vous','Si elle s’agace vite, respirez avant de répondre. Revenez-y plus tard, au calme : « Tout à l’heure, tu étais à bout. On en parle ? »'],
+     ['Ne commentez pas son corps','Ni le poids, ni la transpiration, ni la peau. Si vous voulez lui dire quelque chose de son corps, dites-lui qu’elle vous plaît.'],
+     ['Soyez attentif aux signaux d’alerte','Une tristesse qui dure plus de deux semaines, des idées noires, des saignements très abondants ou des saignements qui reviennent après la ménopause : encouragez-la avec douceur à consulter, et proposez de l’accompagner.']]},
+ {t:'Ce que vous pouvez faire concrètement',i:'Les petits gestes réguliers comptent plus que les grandes déclarations.',
+  b:[['Protégez son sommeil','Chambre aérée et fraîche, ventilateur de son côté, draps légers, couverture séparée si besoin. Si elle se lève la nuit, ne le lui reprochez pas le matin.'],
+     ['Partagez la charge','Repas, enfants, courses, famille, invités : prenez-en davantage, sans attendre qu’elle le demande. La fatigue de cette période est réelle.'],
+     ['Faites les choses avec elle','Marcher ensemble 30 minutes, cuisiner les recettes légères de Mafo, réduire l’alcool ensemble, se coucher plus tôt. Ce qui est fait à deux tient mieux.'],
+     ['Informez-vous','Lire cette page, c’est déjà un geste. Écoutez avec elle un épisode de la série audio Mafo.'],
+     ['Accompagnez-la chez le médecin si elle le souhaite','Votre présence montre que vous prenez sa santé au sérieux. Vous pouvez aussi l’aider à préparer ses questions grâce à son journal.'],
+     ['Protégez-la face à la famille et à l’entourage','Si quelqu’un se moque d’elle, la juge ou parle à sa place, prenez sa défense. Expliquez aux enfants, avec des mots simples, que maman traverse un moment de fatigue et a besoin de calme.']]}
+];
+const SEXE=[
+ ['Ce qui peut changer','La baisse des œstrogènes amincit et assèche les muqueuses du vagin. La pénétration peut devenir inconfortable, voire douloureuse. Le désir peut baisser, surtout avec la fatigue, le manque de sommeil, les soucis et l’image de soi. L’excitation peut demander plus de temps. Chez d’autres femmes au contraire, le désir reste stable ou augmente, libéré de la peur d’une grossesse.'],
+ ['Parlez-en, hors du lit','Le meilleur moment pour parler de sexualité, ce n’est pas au lit. Choisissez un moment calme : « J’ai l’impression que les choses ont changé pour toi. Comment tu le vis ? Qu’est-ce qui te ferait du bien ? » Dans beaucoup de familles, on n’en parle jamais. Être celui qui ouvre la porte, avec douceur, est un cadeau.'],
+ ['Aucune pression','Un refus n’est pas un rejet de vous. Insister, bouder ou faire des reproches éloigne. La douleur ne doit jamais être « supportée » pour faire plaisir : si elle a mal, on s’arrête.'],
+ ['Prenez votre temps','Plus de caresses, plus de baisers, plus de préliminaires. La tendresse sans attente de pénétration (massages, câlins, dormir enlacés) entretient le lien et le désir.'],
+ ['Les solutions qui existent','Un lubrifiant (à base d’eau ou de silicone) pendant les rapports. Un hydratant vaginal, utilisé régulièrement, même sans rapport. Si la sécheresse ou les douleurs persistent, un médecin ou une sage-femme peut prescrire un traitement local, très efficace et sûr pour la plupart des femmes. Ces solutions sont reconnues par les sociétés savantes.'],
+ ['Changez les moments','Le soir, elle est peut-être épuisée. Le matin, le week-end, pendant les vacances, l’envie peut revenir plus facilement.'],
+ ['La contraception jusqu’au bout','Une grossesse reste possible pendant la périménopause. Il faut continuer la contraception jusqu’à 12 mois sans règles après 50 ans, ou 24 mois sans règles avant 50 ans. Demandez conseil à un médecin ou une sage-femme.'],
+ ['Et vous aussi, vous changez','Avec l’âge, l’érection peut être moins ferme ou plus lente. C’est fréquent et ça se soigne. En parler, c’est aussi rassurer votre compagne : vous traversez cette étape à deux.'],
+ ['Protégez-vous','Si l’un de vous a d’autres partenaires, le préservatif reste indispensable : il n’y a plus de risque de grossesse après la ménopause, mais les infections sexuellement transmissibles restent un risque à tout âge.']
+];
+const AUTRES=[['Vous êtes son fils ou son frère','Prenez de ses nouvelles, proposez votre aide pour les tâches lourdes, évitez les remarques sur son humeur. Si elle vit seule, votre présence compte doublement.'],['Vous êtes son collègue ou son responsable','Un bureau près d’une fenêtre, un ventilateur, de la souplesse sur les horaires après une mauvaise nuit, et de la discrétion : ce sont souvent des ajustements simples qui permettent à une femme de garder son emploi et sa confiance.']];
+const HMG=['Lui demander « de quoi as-tu besoin cette semaine ? »','Prendre en charge un repas ou une corvée de plus','Marcher 30 minutes avec elle','Ne faire aucune remarque sur son humeur ou son corps','Lui dire une chose que j’aime chez elle','Lire une partie de cette page'];
+const HM_SRC='<li><a href="https://www.nhs.uk/conditions/menopause/">NHS : la ménopause, symptômes et solutions</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/32852449/">The Menopause Society : position 2020 sur le syndrome génito-urinaire de la ménopause</a></li><li><a href="https://www.fsrh.org/standards-and-guidance/documents/fsrh-guidance-contraception-for-women-aged-over-40-years-2017/">FSRH : la contraception après 40 ans</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/menopause">OMS : aide-mémoire sur la ménopause</a></li>';
+function hommes(){
+ const gk='hg-'+today();st.done[gk]=st.done[gk]||{};
+ const share='Je traverse la périménopause. Si tu veux comprendre ce que je vis et comment m’aider, lis cette page : '+APP_URL+'#hommes';
+ $('hommes').innerHTML='<div class="card prof"><div class="k">Pour lui</div><h2>Elle traverse une transition. Vous pouvez l’aider.</h2><p style="margin:0">Cette page s’adresse aux hommes : maris, compagnons, fils, frères, collègues. Ce qu’il faut savoir sur la périménopause et la ménopause, comment réagir, et comment l’accompagner, y compris dans votre intimité.</p></div>'+
+ '<div class="card mist"><p style="margin:0 0 10px;font-weight:600">Vous êtes une femme ? Envoyez cette page à votre compagnon, à vos fils ou à vos frères.</p><a class="btn wa" href="https://wa.me/?text='+encodeURIComponent(share)+'" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>'+
+ HM.map((h,k)=>'<div class="card"><h2>'+esc(h.t)+'</h2><p class="muted" style="margin:0 0 6px">'+esc(h.i)+'</p>'+h.b.map((x,j)=>'<details class="ess"'+(k===0&&j<1?' open':'')+'><summary><b>'+(j+1)+'</b>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>').join('')+'</div>').join('')+
+ '<div class="card"><h2>Mes gestes de la semaine</h2><p class="muted" style="margin:0 0 6px">Cochez ce que vous faites aujourd’hui.</p>'+HMG.map((g,i)=>'<label class="gest"><input type="checkbox" data-hg="'+i+'"'+(st.done[gk][i]?' checked':'')+'><span>'+esc(g)+'</span></label>').join('')+'</div>'+
+ '<div class="card"><div class="qth">Intimité</div><h2>La sexualité pendant cette période</h2><p class="muted" style="margin:0 0 6px">La sexualité ne s’arrête pas à la ménopause. Elle change, et elle peut rester épanouie si vous l’abordez ensemble, avec patience et sans tabou.</p>'+SEXE.map((x,j)=>'<details class="ess"'+(j<1?' open':'')+'><summary><b>'+(j+1)+'</b>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>').join('')+'</div>'+
+ '<div class="card"><h2>Si vous êtes un fils, un frère ou un collègue</h2>'+AUTRES.map(x=>'<h3 style="margin:10px 0 4px">'+esc(x[0])+'</h3><p class="muted" style="margin:0">'+esc(x[1])+'</p>').join('')+'</div>'+
+ '<div class="card mist"><h2 style="font-size:19px">Vous voulez en parler à deux ?</h2><p class="muted" style="margin:0 0 10px">Angélique peut vous recevoir en couple, en visio, pour mieux comprendre cette étape et trouver ensemble ce qui vous aide.</p><div class="row"><button class="btn" data-acc="consult">Demander une consultation</button><a class="btn wa" href="https://wa.me/33763562515?text='+encodeURIComponent('Bonjour Angélique, je vous écris depuis la page « Pour lui » de l’appli Mafo. ')+'" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>'+
+ '<details class="card src"><summary>Sources de cette page</summary><ul>'+HM_SRC+'</ul></details>';
+ document.querySelectorAll('[data-hg]').forEach(c=>c.onchange=()=>{st.done[gk][c.dataset.hg]=c.checked;save()})}
+
 /* ---------- Accueil ---------- */
 function home(){
  const q=st.quiz,k=today(),e=st.j[k];
@@ -929,7 +987,7 @@ function home(){
   :'<div class="card prof"><div class="k">Première étape</div><h2 style="font-size:24px">Faites votre bilan en 5 minutes</h2><p>20 questions pour situer votre transition et recevoir une première synthèse personnalisée.</p><button class="btn o" data-go="bilan">Commencer le bilan</button></div>')+
  '<div class="card acc-mini nop"><div><div class="qth">Être accompagnée</div><p style="font-weight:600;margin:2px 0 8px">Vous préférez être guidée personnellement ? Angélique vous accompagne en visio, où que vous soyez, seule ou en groupe.</p><div class="row"><button class="btn alt" data-go="accompagnement">Découvrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+'<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Mon journal du jour</h2><span class="muted" style="font-size:14px;font-weight:600">'+nj+' / 12 signes notés</span></div><p class="muted" style="margin:6px 0 10px">2 minutes, chaque soir. Après 4 semaines, vos tendances apparaissent.</p><button class="btn" data-go="journal">'+(nj?'Compléter':'Noter ma journée')+'</button></div>'+
  '<div class="card"><div class="qth">Geste du jour · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Tous les conseils '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">Bouger · '+(st.mv&&st.mv[k]?'fait aujourd’hui ✓':'30 minutes')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Voir mon suivi':'Ma séance du jour')+'</button></div>')(SE[dIdx()])+'<div class="card mist"><div class="qth">Nouveau · Série audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause & renaissance, le livre en 10 épisodes de 4 minutes</p><button class="btn alt" data-go="ecouter">Écouter la série</button></div>'+
+ (S0=>'<div class="card"><div class="qth">Bouger · '+(st.mv&&st.mv[k]?'fait aujourd’hui ✓':'30 minutes')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Voir mon suivi':'Ma séance du jour')+'</button></div>')(SE[dIdx()])+'<div class="card"><div class="qth">Pour lui</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Aidez votre compagnon à comprendre ce que vous vivez.</p><button class="btn alt" data-go="hommes">Voir la page « Pour lui »</button></div>'+'<div class="card mist"><div class="qth">Nouveau · Série audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause & renaissance, le livre en 10 épisodes de 4 minutes</p><button class="btn alt" data-go="ecouter">Écouter la série</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Recette du jour</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Fiche du jour</div>'+card(fd)}
 
 /* ---------- Écouter ---------- */
@@ -955,7 +1013,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Écouter</h2><p class="muted" style="margin:0 0 14px">Ménopause & renaissance, la série audio d’Angélique Epée : le livre en 10 épisodes de 4 minutes, à écouter dans l’ordre ou selon vos besoins.</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Écouter</h2><p class="muted" style="margin:0 0 14px">Ménopause & renaissance, la série audio d’Angélique Epee : le livre en 10 épisodes de 4 minutes, à écouter dans l’ordre ou selon vos besoins.</p>'+
  '<div class="np"><div class="k" id="npk">Épisode '+(i+1)+' sur 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="Position dans l’épisode"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">Épisode '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+
@@ -986,7 +1044,7 @@ au.addEventListener('timeupdate',()=>{if(cur<0)return;st.au[cur]=au.currentTime;
 au.addEventListener('ended',()=>{st.done=st.done||{};st.done[cur]=1;st.au[cur]=0;save();if(cur<9){const n=cur+1;cur=-1;playEp(n)}else epUp()});
 
 /* ---------- Navigation ---------- */
-const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','conseils','accompagnement'];
+const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','conseils','accompagnement'];
 function show(){
  const h=location.hash.slice(1);
  if(h.startsWith('fiche-')){read(h.slice(6));return}
@@ -997,7 +1055,7 @@ function show(){
  closeRd();const v=V.includes(h)?h:'accueil';
  V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
- ({accueil:home,bilan,fiches:lib,ecouter,journal,cuisine,bouger,conseils,accompagnement})[v]();miniUp();window.scrollTo(0,0)}
+ ({accueil:home,bilan,fiches:lib,ecouter,journal,cuisine,bouger,hommes,conseils,accompagnement})[v]();miniUp();window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{
  const ep=ev.target.closest('[data-ep]');if(ep){playEp(+ep.dataset.ep);return}
  const f=ev.target.closest('[data-f]');if(f){read(f.dataset.f);return}
