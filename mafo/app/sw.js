@@ -1,12 +1,12 @@
 // Mafo — mode hors-ligne. Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'mafo-2026-12-05c';
+const VERSION = 'mafo-2026-12-08a';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'images/icon-180.png', 'images/icon-192.png', 'images/icon-512.png', 'images/mafo-logo.webp',
   'fonts/lora-latin-500-normal.woff2', 'fonts/lora-latin-600-normal.woff2', 'fonts/lora-latin-700-normal.woff2',
   'fonts/nunito-sans-latin-400-normal.woff2', 'fonts/nunito-sans-latin-600-normal.woff2', 'fonts/nunito-sans-latin-700-normal.woff2',
-  'images/R01.jpg','images/R02.jpg','images/R03.jpg','images/R04.jpg','images/R05.jpg','images/R06.jpg',
-  'images/R07.jpg','images/R08.jpg','images/R09.jpg','images/R10.jpg','images/R11.jpg','images/R12.jpg'
+  'images/R02.jpg','images/R03.jpg','images/R04.jpg',
+  'images/R07.jpg','images/R08.jpg','images/R09.jpg','images/R10.jpg','images/R11.jpg'
 ];
 const AUDIO = 'mafo-audio-v1';
 
