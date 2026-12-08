@@ -48,10 +48,10 @@ button{font:inherit;color:inherit}
 .btn[disabled]{cursor:default}.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.fi:focus-visible,.chip:focus-visible,.sc button:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-.tabs .in{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));width:100%;max-width:640px}
+.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:640px}
 .tab{background:none;border:0;padding:8px 1px 10px;display:grid;place-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer;min-height:60px}
 .tab svg{width:24px;height:24px}
-@media(max-width:420px){.tab{font-size:9.5px;letter-spacing:-.35px;padding:8px 0 10px}.tab svg{width:20px;height:20px}}
+@media(max-width:420px){.tab{font-size:11px}}
 .ep{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit}
 .ep .pl{flex:none;width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--g)}
 .ep .pl svg{width:20px;height:20px}
@@ -234,10 +234,15 @@ a.btn{text-decoration:none}
 .visio{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}.visio svg{color:var(--g);margin-top:2px}
 .acc-hero.nop,.acc-mini.nop{display:block}
 .rc img.th.ct{object-position:center}
+.subnav{display:grid;gap:4px;background:var(--chip);border-radius:999px;padding:4px;margin:12px 16px 0;position:sticky;top:8px;z-index:15;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.subnav[hidden]{display:none}
+.subnav button{border:0;background:none;border-radius:999px;min-height:42px;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--soft);font-family:inherit}
+.subnav button[aria-pressed=true]{background:var(--card);color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
 <div class="app">
+<nav class="subnav" id="subnav" aria-label="Rubriques" hidden></nav>
 
 <section class="view" id="v-accueil">
  <header class="hero">
@@ -311,7 +316,10 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Accueil'],['bilan','Bilan'],['fiches','Fiches'],['ecouter','Écouter'],['journal','Journal'],['cuisine','Cuisine'],['bouger','Bouger'],['hommes','Pour lui'],['conseils','Conseils']];
+const TABS=[['accueil','Accueil'],['suivi','Mon suivi'],['savoirs','Apprendre'],['vitalite','Vitalité'],['hommes','Pour lui']];
+const GROUPS={suivi:[['bilan','Bilan'],['journal','Journal']],savoirs:[['fiches','Fiches'],['ecouter','Écouter'],['conseils','Conseils']],vitalite:[['cuisine','Cuisine'],['bouger','Bouger']]};
+const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
+ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -1051,7 +1059,9 @@ function show(){
  if(gs)gsClose();
  closeRd();const v=V.includes(h)?h:'accueil';
  V.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
- document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+ const gv=groupOf(v),sn=$('subnav');
+ document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===gv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+ if(GROUPS[gv]){st.sub=st.sub||{};st.sub[gv]=v;save();sn.hidden=false;sn.style.gridTemplateColumns='repeat('+GROUPS[gv].length+',minmax(0,1fr))';sn.innerHTML=GROUPS[gv].map(x=>'<button data-go="'+x[0]+'" aria-pressed="'+(x[0]===v)+'">'+esc(x[1])+'</button>').join('')}else{sn.hidden=true;sn.innerHTML=''}
  ({accueil:home,bilan,fiches:lib,ecouter,journal,cuisine,bouger,hommes,conseils,accompagnement})[v]();miniUp();window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{
  const ep=ev.target.closest('[data-ep]');if(ep){playEp(+ep.dataset.ep);return}
@@ -1067,7 +1077,7 @@ document.addEventListener('click',ev=>{
  const s=ev.target.closest('[data-s]');if(s){score(+s.dataset.s,+s.dataset.v);return}
  const c=ev.target.closest('[data-cat]');if(c){cat=c.dataset.cat;lib();return}
  const d=ev.target.closest('[data-d]');if(d){dk=d.dataset.d;conseils();return}
- const g=ev.target.closest('[data-go]');if(g){if(g.dataset.dk)dk=g.dataset.dk;if(g.dataset.go==='bilan'){qi=0;qa=[]}if(location.hash==='#'+g.dataset.go)show();else location.hash=g.dataset.go}});
+ const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if($('gsv').classList.contains('on'))$('gsx').click();else if($('rd').classList.contains('on'))$('rdx').click()});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 show();

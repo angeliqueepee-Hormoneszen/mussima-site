@@ -1,5 +1,5 @@
 // Mafo — mode hors-ligne. Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'mafo-2026-12-08f';
+const VERSION = 'mafo-2026-12-08g';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'images/icon-180.png', 'images/icon-192.png', 'images/icon-512.png', 'images/mafo-logo.webp',
