@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /neoney/
+Disallow: /telechargements/
+
+Sitemap: https://mussima.fr/sitemap.xml
