@@ -1,5 +1,5 @@
 // Nyango — mode hors-ligne. Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'nyango-2026-12-05b';
+const VERSION = 'nyango-2026-12-10';
 const CORE = ["./", "index.html", "manifest.webmanifest", "images/icon-180.png", "images/icon-192.png", "images/icon-512.png", "images/nyango-embleme.webp", "fonts/nunito-latin-500-normal.woff2", "fonts/nunito-latin-700-normal.woff2", "fonts/nunito-latin-800-normal.woff2", "fonts/nunito-latin-900-normal.woff2"];
 const AUDIO = 'nyango-audio-v1';
 
