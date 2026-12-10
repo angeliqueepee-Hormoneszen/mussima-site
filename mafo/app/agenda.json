@@ -1,1 +1,94 @@
-{"events":[]}
+{
+ "events": [
+  {
+   "id": "live-01",
+   "type": "live",
+   "titre": "Suis-je en périménopause ? Les premiers signes",
+   "d": "2027-01-07T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 1 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-02",
+   "type": "live",
+   "titre": "L’épuisement, le symptôme dont on ne parle pas",
+   "d": "2027-01-14T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 2 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-03",
+   "type": "live",
+   "titre": "Le sommeil et les réveils à 3 h du matin",
+   "d": "2027-01-21T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 3 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-04",
+   "type": "live",
+   "titre": "Le brouillard mental",
+   "d": "2027-01-28T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 4 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-05",
+   "type": "live",
+   "titre": "L’humeur, l’anxiété et la colère",
+   "d": "2027-02-04T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 5 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-06",
+   "type": "live",
+   "titre": "Intimité et libido",
+   "d": "2027-02-11T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 6 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-07",
+   "type": "live",
+   "titre": "La prise de poids et le métabolisme",
+   "d": "2027-02-18T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 7 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-08",
+   "type": "live",
+   "titre": "Muscle, os et renforcement",
+   "d": "2027-02-25T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 8 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-09",
+   "type": "live",
+   "titre": "Le traitement hormonal (THS), où en est-on vraiment ?",
+   "d": "2027-03-04T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 9 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  },
+  {
+   "id": "live-10",
+   "type": "live",
+   "titre": "Plantes et compléments : ce qui marche vraiment",
+   "d": "2027-03-11T20:30:00+01:00",
+   "min": 60,
+   "anime": "Angélique Epée, naturopathe",
+   "desc": "Live 10 sur 10 du cycle « Périménopause et ménopause », chaque jeudi à 20 h 30. Gratuit : comprendre, poser vos questions en direct, repartir avec des repères concrets."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mussima//Lives//FR
+BEGIN:VEVENT
+UID:lives-jeudi-2027@mussima.fr
+DTSTAMP:20261210T200000Z
+DTSTART;TZID=Europe/Paris:20270107T203000
+DTEND;TZID=Europe/Paris:20270107T213000
+RRULE:FREQ=WEEKLY;COUNT=10
+SUMMARY:Live Mussima : périménopause et ménopause
+DESCRIPTION:Le live du jeudi avec Angélique Epée, naturopathe. Programme : https://mussima.fr/accompagnements.html#lives
+URL:https://mussima.fr/accompagnements.html#lives
+END:VEVENT
+END:VCALENDAR
