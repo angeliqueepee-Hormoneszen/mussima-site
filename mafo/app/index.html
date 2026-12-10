@@ -917,7 +917,7 @@ function accompagnement(){
  '<label class="gest"><input type="checkbox" id="a-r"><span>J’accepte que ces informations soient utilisées pour me répondre. *</span></label>'+
  '<button class="btn" id="a-s" style="margin-top:12px">Envoyer ma demande</button><div class="saved" id="a-msg" role="status"></div>'+
  (st.pend&&st.pend.length?'<p class="muted" style="font-size:14px;margin:8px 0 0">Une demande attend le réseau : elle partira automatiquement dès que vous serez connectée.</p>':'')+
- '<p class="muted" style="font-size:14px;margin:14px 0 8px">Vous préférez écrire directement ? WhatsApp au <b>+33 7 63 56 25 15</b>, ou par e-mail : <a href="mailto:angeliqueepee@gmail.com?subject=Accompagnement%20Mafo" style="color:var(--g)">angeliqueepee@gmail.com</a></p><a class="btn wa" href="https://wa.me/33763562515?text='+encodeURIComponent('Bonjour Angélique, je vous écris depuis l’appli Mafo. ')+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z"/></svg>Écrire sur WhatsApp</a></div>'+
+ '<p class="muted" style="font-size:14px;margin:14px 0 8px">Vous préférez écrire directement ? WhatsApp au <b>+33 7 63 56 25 15</b>, ou par e-mail : <a href="mailto:mafo@mussima.fr?subject=Accompagnement%20Mafo" style="color:var(--g)">mafo@mussima.fr</a></p><a class="btn wa" href="https://wa.me/33763562515?text='+encodeURIComponent('Bonjour Angélique, je vous écris depuis l’appli Mafo. ')+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z"/></svg>Écrire sur WhatsApp</a></div>'+
  '<div class="card"><div class="qth">Pour aller plus loin</div><h2>Les livres et le podcast</h2>'+LIVRES.map(l=>'<a class="book" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'</b><span class="muted">'+esc(l[1])+'</span></a>').join('')+
  '<a class="book" href="'+SPOTIFY+'" target="_blank" rel="noopener"><b>Le podcast Hormones Zen</b><span class="muted">Le livre lu par l’autrice, gratuit sur Spotify.</span></a></div>'+
  '<p class="note">La naturopathie ne remplace pas un avis médical. En cas de symptôme inquiétant, consultez un médecin ou une sage-femme.</p>';
@@ -949,7 +949,7 @@ function accFlush(){if(!st.pend||!st.pend.length||!navigator.onLine)return;const
 addEventListener('online',accFlush);setTimeout(accFlush,3000);
 
 /* ---------- Pour lui ---------- */
-const APP_URL='https://angeliqueepee-hormoneszen.github.io/mussima-site/mafo/app/';
+const APP_URL='https://mussima.fr/mafo/app/';
 const HM=[
  {t:'Ce qui se passe dans son corps',i:'Ce n’est ni une maladie ni une fin. C’est une transition hormonale, aussi importante que la puberté, et elle dure plusieurs années.',
   b:[['La périménopause','Elle commence le plus souvent vers 40-45 ans, parfois dès 35 ans. Les hormones (œstrogènes et progestérone) ne baissent pas tranquillement : elles montent et descendent de façon désordonnée, parfois d’un jour à l’autre. Cette phase dure en moyenne 4 à 8 ans.'],
@@ -1004,7 +1004,7 @@ function hommes(){
  document.querySelectorAll('[data-hg]').forEach(c=>c.onchange=()=>{st.done[gk][c.dataset.hg]=c.checked;save()})}
 
 /* ---------- Communauté et agenda ---------- */
-const AG_URL='https://angeliqueepee-hormoneszen.github.io/mussima-site/mafo/app/agenda.json';
+const AG_URL='https://mussima.fr/mafo/app/agenda.json';
 const AGT={atelier:'Atelier',live:'Live',debat:'Débat',parole:'Groupe de parole'};
 let AG=(()=>{try{const j=JSON.parse(localStorage.getItem('mafo-agenda')||'null');return Array.isArray(j)?j:[]}catch(e){return[]}})(),agf='tout';
 function agLoad(){try{fetch(AG_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.events)){AG=j.events;try{localStorage.setItem('mafo-agenda',JSON.stringify(AG))}catch(e){}if($('v-communaute').classList.contains('on'))communaute();if($('v-accueil').classList.contains('on'))home()}}).catch(()=>{})}catch(e){}}
