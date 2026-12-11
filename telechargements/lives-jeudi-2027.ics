@@ -8,7 +8,7 @@ DTSTART;TZID=Europe/Paris:20270107T203000
 DTEND;TZID=Europe/Paris:20270107T213000
 RRULE:FREQ=WEEKLY;COUNT=10
 SUMMARY:Live Mussima : périménopause et ménopause
-DESCRIPTION:Le live du jeudi avec Angélique Epée, naturopathe. Programme : https://mussima.fr/accompagnements.html#lives
+DESCRIPTION:Le live du jeudi avec Angélique Epee, naturopathe. Programme : https://mussima.fr/accompagnements.html#lives
 URL:https://mussima.fr/accompagnements.html#lives
 END:VEVENT
 END:VCALENDAR
