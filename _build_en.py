@@ -50,7 +50,7 @@ def alternates(fname):
 
 for p in PAGES:
     s = open(p, encoding='utf-8').read()
-    if 'class="lang"' in s:
+    if 'hreflang="en"' in s:
         continue
     s = s.replace('</head>', alternates(p) + '</head>', 1)
     s = re.sub(r'(</nav>)', r'\1\n  ' + switch(p, 'fr'), s, count=1)
