@@ -1,0 +1,468 @@
+ha	u.title	Nyango – Cikina
+ha	u.mname	Nyango, cikina a cikin tambayoyi
+ha	u.mdesc	Amsoshi 88 a rubuce don rakiyar ciki. Daga Angélique Epee, likitar magungunan halitta.
+ha	u.brand	manhajar Mussima
+ha	u.tagline	<b>Cikina, a cikin tambayoyi.</b> Ki taɓa tambaya don karanta amsar.
+ha	u.hello	Karanta gabatarwa
+ha	u.hellosub	Ki karanta wannan da farko
+ha	u.urg	Alamomin haɗari
+ha	u.urgp	Kina da ɗaya daga cikin waɗannan alamomi? Ki je cibiyar kiwon lafiya nan da nan.
+ha	u.cal	Kalandata
+ha	u.calp	Wata nawa nake ciki? Ki taɓa lambar.
+ha	u.mprev	‹ Watan baya
+ha	u.mnext	Wata mai zuwa ›
+ha	u.calnote	Ungozoma tana iya canza waɗannan ranaku. Ki bi abin da take gaya miki koyaushe.
+ha	u.search	Nema: zazzaɓi, nono, sauro…
+ha	u.searcha	Nemi tambaya
+ha	u.monthsa	Watannin ciki
+ha	u.themesa	Batutuwa
+ha	u.ed	Mussima ce take wallafa Nyango
+ha	u.priv	Sirri
+ha	u.mois	wata
+ha	u.nsp	ban sani ba
+ha	u.nais	haihuwa
+ha	u.res	Sakamako
+ha	u.nq	tambayoyi
+ha	u.none	Babu tambayar da ta dace.
+ha	t.0	Gaggawa
+ha	t.1	Ganin likita
+ha	t.2	Fahimta
+ha	t.3	Abinci
+ha	t.4	Rayuwar yau da kullum
+ha	t.5	Jaririna a cikina
+ha	t.6	Ji da zaman aure
+ha	t.7	Haihuwa
+ha	t.8	Bayan haihuwa
+ha	t.9	'Yan mata ƙanana sosai
+ha	t.10	Iyali
+ha	t.11	Rasa jariri
+ha	c.0.l	Wata 1
+ha	c.0.s	Wata uku na 1
+ha	c.0.h	Al'adata ba ta zo ba
+ha	c.0.0	Ki je cibiyar kiwon lafiya da zarar kin yi tsammanin kina da ciki
+ha	c.0.1	Ki fara ƙwayoyin ƙarin jini da folic acid
+ha	c.0.2	Ki kwana a cikin gidan sauro kowane dare
+ha	c.0.3	Babu barasa. Babu magani ko ganye ba tare da shawara ba
+ha	c.1.l	Wata 2
+ha	c.1.s	Wata uku na 1
+ha	c.1.h	Ganin likita na farko a cibiya
+ha	c.1.0	Ganin likita na farko, kafin ƙarshen wata na 3
+ha	c.1.1	Gwajin jini: jini, HIV, sifilis
+ha	c.1.2	Ki ajiye katin lafiyarki. Ki riƙa kawo shi kowace ganawa
+ha	c.1.3	Tashin zuciya, amai: sau da yawa al'ada ne
+ha	c.2.l	Wata 3
+ha	c.2.s	Wata uku na 1
+ha	c.2.h	Ƙarshen watanni uku na farko
+ha	c.2.0	Ba ki je cibiya ba tukuna? Ki je yanzu
+ha	c.2.1	Allurar rigakafin tetanus, idan ungozoma ta ce
+ha	c.2.2	Hoton duban ciki idan zai yiwu, kafin wata na 6
+ha	c.2.3	Ki ci gaba da ƙwayoyin ƙarin jini kowace rana
+ha	c.3.l	Wata 4
+ha	c.3.s	Wata uku na 2
+ha	c.3.h	Ciki ya fara bayyana
+ha	c.3.0	A ganawa ta gaba: maganin zazzaɓin cizon sauro
+ha	c.3.1	Ki ci abinci iri-iri, da masu ƙara jini
+ha	c.3.2	Gidan sauro koyaushe, kowane dare
+ha	c.3.3	Ki yi magana game da cikinki da mijinki da iyalinki
+ha	c.4.l	Wata 5
+ha	c.4.s	Wata uku na 2
+ha	c.4.h	Ina jin jaririna yana motsi
+ha	c.4.0	Ganin likita a cibiya
+ha	c.4.1	Kin fara jin jaririnki yana motsi
+ha	c.4.2	Hoton duban ciki idan ba a yi ba tukuna
+ha	c.4.3	Ungozoma tana auna hawan jininki
+ha	c.5.l	Wata 6
+ha	c.5.s	Wata uku na 2
+ha	c.5.h	Jaririn yana girma
+ha	c.5.0	Ganin likita a cibiya
+ha	c.5.1	Sabon magani na hana zazzaɓin cizon sauro
+ha	c.5.2	Ki ci gaba da ƙwayoyin ƙarin jini kowace rana
+ha	c.5.3	Shin jaririna yana girma da kyau?
+ha	c.6.l	Wata 7
+ha	c.6.s	Wata uku na 3
+ha	c.6.h	Ina shirin haihuwa
+ha	c.6.0	Ganin likita a cibiya
+ha	c.6.1	Kowace rana, ki tabbatar jaririnki yana motsi
+ha	c.6.2	Ki zaɓi inda za ki haihu
+ha	c.6.3	Ki ajiye kuɗi don haihuwa
+ha	c.7.l	Wata 8
+ha	c.7.s	Wata uku na 3
+ha	c.7.h	Komai ya shirya
+ha	c.7.0	Ganin likita a cibiya
+ha	c.7.1	Ki shirya jakarki ta haihuwa
+ha	c.7.2	Ki zaɓi wanda zai raka ki
+ha	c.7.3	Ki shirya shirinki idan matsala ta faru
+ha	c.8.l	Wata 9
+ha	c.8.s	Wata uku na 3
+ha	c.8.h	Jaririna yana zuwa
+ha	c.8.0	Ganin likita a cibiya kowane mako biyu
+ha	c.8.1	Ki gane naƙuda ta gaskiya
+ha	c.8.2	Yaushe za ki tafi cibiya don haihuwa
+ha	c.8.3	Ruwa yana fitowa? Ki je cibiya nan da nan
+ha	c.9.l	Bayan
+ha	c.9.s	haihuwa
+ha	c.9.h	Bayan haihuwa
+ha	c.9.0	Ki ba da nono a cikin awa ta farko
+ha	c.9.1	Ganin likita a cibiya: ranar farko, a cikin mako, sannan kusan makonni 6
+ha	c.9.2	Allurar rigakafin jaririnki
+ha	c.9.3	Alamomin haɗari a gare ki
+ha	c.9.4	Alamomin haɗari a jariri
+ha	c.9.5	Ki jira kafin ki sake samun wani jariri
+ha	c.10.l	?
+ha	c.10.s	ban sani ba
+ha	c.10.h	Ban san wata nawa nake ciki ba
+ha	c.10.0	Ki je cibiya: ungozoma za ta gano watanki
+ha	c.10.1	Ta yaya zan san ko ina da ciki?
+ha	c.10.2	Har tsawon wane lokaci ciki yake ɗauka?
+ha	c.10.3	Na gano cikina a makare, me zan yi?
+mg	u.title	Nyango – Ny fitondrako vohoka
+mg	u.mname	Nyango, ny fitondrako vohoka amin'ny fanontaniana
+mg	u.mdesc	Valiny voasoratra 88 hanohanana ny fitondrana vohoka. Avy amin'i Angélique Epee, naturopathe.
+mg	u.brand	rindranasa Mussima
+mg	u.tagline	<b>Ny fitondrako vohoka, amin'ny fanontaniana.</b> Tsindrio ny fanontaniana iray hamakiana ny valiny.
+mg	u.hello	Vakio ny fampidirana
+mg	u.hellosub	Vakio aloha ity
+mg	u.urg	Famantarana loza
+mg	u.urgp	Misy iray amin'ireo famantarana ireo ve? Mandehana avy hatrany any amin'ny toeram-pahasalamana.
+mg	u.cal	Ny tetiandroko
+mg	u.calp	Amin'ny volana fahafiry aho? Tsindrio ny isa.
+mg	u.mprev	‹ Volana teo aloha
+mg	u.mnext	Volana manaraka ›
+mg	u.calnote	Mety hanova ireo daty ireo ny mpampivelona. Araho foana izay lazainy aminao.
+mg	u.search	Hitady: tazo, ronono, tazomoka…
+mg	u.searcha	Hitady fanontaniana
+mg	u.monthsa	Volana amin'ny fitondrana vohoka
+mg	u.themesa	Lohahevitra
+mg	u.ed	Mussima no namoaka an'i Nyango
+mg	u.priv	Tsiambaratelo
+mg	u.mois	volana
+mg	u.nsp	tsy haiko
+mg	u.nais	fiterahana
+mg	u.res	Valiny
+mg	u.nq	fanontaniana
+mg	u.none	Tsy misy fanontaniana mifanaraka.
+mg	t.0	Vonjy maika
+mg	t.1	Fizahana
+mg	t.2	Hahatakatra
+mg	t.3	Sakafo
+mg	t.4	Isan'andro
+mg	t.5	Ny zanako ao an-kibo
+mg	t.6	Fihetseham-po sy mpivady
+mg	t.7	Ny fiterahana
+mg	t.8	Aorian'ny fahaterahana
+mg	t.9	Tovovavy mbola kely be
+mg	t.10	Ny fianakaviana
+mg	t.11	Famoizana zaza
+mg	c.0.l	Volana 1
+mg	c.0.s	telovolana 1
+mg	c.0.h	Tsy tonga ny fadimbolako
+mg	c.0.0	Mandehana any amin'ny toeram-pahasalamana raha vao mihevitra ianao fa bevohoka
+mg	c.0.1	Atombohy ny vy sy ny asidra folika
+mg	c.0.2	Matoria ao anaty lay isan'alina
+mg	c.0.3	Tsy misy toaka. Tsy misy fanafody na zava-maniry raha tsy misy torohevitra
+mg	c.1.l	Volana 2
+mg	c.1.s	telovolana 1
+mg	c.1.h	Fizahana voalohany
+mg	c.1.0	Fizahana voalohany, alohan'ny faran'ny volana faha-3
+mg	c.1.1	Fitiliana ra: ny ra, ny VIH, ny sifilisy
+mg	c.1.2	Tehirizo ny karinem-pahasalamanao. Ento isaky ny fizahana
+mg	c.1.3	Maloiloy, mandoa: matetika ara-dalàna izany
+mg	c.2.l	Volana 3
+mg	c.2.s	telovolana 1
+mg	c.2.h	Faran'ny telovolana voalohany
+mg	c.2.0	Mbola tsy nandeha tany amin'ny toeram-pahasalamana? Mandehana izao
+mg	c.2.1	Vakisiny manohitra ny tetanosy, raha milaza izany ny mpampivelona
+mg	c.2.2	Échographie raha azo atao, alohan'ny volana faha-6
+mg	c.2.3	Tohizo isan'andro ny vy
+mg	c.3.l	Volana 4
+mg	c.3.s	telovolana 2
+mg	c.3.h	Manomboka hita ny kibo
+mg	c.3.0	Amin'ny fizahana manaraka: fanafody manohitra ny tazomoka
+mg	c.3.1	Mihinàna sakafo isan-karazany, ao anatin'izany ny manome ra
+mg	c.3.2	Lay foana, isan'alina
+mg	c.3.3	Resaho amin'ny vadinao sy ny fianakavianao ny fitondranao vohoka
+mg	c.4.l	Volana 5
+mg	c.4.s	telovolana 2
+mg	c.4.h	Tsapako mihetsika ny zanako
+mg	c.4.0	Fizahana
+mg	c.4.1	Manomboka mahatsapa ny fihetsiky ny zanakao ianao
+mg	c.4.2	Échographie raha mbola tsy natao
+mg	c.4.3	Refesin'ny mpampivelona ny tosidranao
+mg	c.5.l	Volana 6
+mg	c.5.s	telovolana 2
+mg	c.5.h	Mitombo ny zaza
+mg	c.5.0	Fizahana
+mg	c.5.1	Fatra vaovao manohitra ny tazomoka
+mg	c.5.2	Tohizo isan'andro ny vy
+mg	c.5.3	Mitombo tsara ve ny zanako?
+mg	c.6.l	Volana 7
+mg	c.6.s	telovolana 3
+mg	c.6.h	Miomana amin'ny fiterahana aho
+mg	c.6.0	Fizahana
+mg	c.6.1	Isan'andro, jereo fa mihetsika ny zanakao
+mg	c.6.2	Fidio izay toerana hiterahanao
+mg	c.6.3	Manangona vola ho an'ny fiterahana
+mg	c.7.l	Volana 8
+mg	c.7.s	telovolana 3
+mg	c.7.h	Vonona ny zava-drehetra
+mg	c.7.0	Fizahana
+mg	c.7.1	Omano ny kitaponao ho an'ny fiterahana
+mg	c.7.2	Fidio izay hanaraka anao
+mg	c.7.3	Omano ny drafitrao raha misy olana
+mg	c.8.l	Volana 9
+mg	c.8.s	telovolana 3
+mg	c.8.h	Ho avy ny zanako
+mg	c.8.0	Fizahana isaky ny tapa-bolana
+mg	c.8.1	Fantaro ny tena fanaintainan'ny fiterahana
+mg	c.8.2	Rahoviana no hiainga ho any amin'ny toeram-pahasalamana hiteraka
+mg	c.8.3	Misy rano mivoaka? Mandehana avy hatrany any amin'ny toeram-pahasalamana
+mg	c.9.l	Aorian'ny
+mg	c.9.s	fahaterahana
+mg	c.9.h	Aorian'ny fahaterahana
+mg	c.9.0	Ampinono ao anatin'ny ora voalohany
+mg	c.9.1	Fizahana: amin'ny andro voalohany, ao anatin'ny herinandro, avy eo eo amin'ny 6 herinandro eo
+mg	c.9.2	Ny vakisinin'ny zanakao
+mg	c.9.3	Famantarana loza aminao
+mg	c.9.4	Famantarana loza amin'ny zaza
+mg	c.9.5	Miandrasa alohan'ny hananana zaza hafa
+mg	c.10.l	?
+mg	c.10.s	tsy haiko
+mg	c.10.h	Tsy fantatro hoe amin'ny volana fahafiry aho
+mg	c.10.0	Mandehana any amin'ny toeram-pahasalamana: ny mpampivelona no hahita ny volanao
+mg	c.10.1	Ahoana no hahafantarako raha bevohoka aho?
+mg	c.10.2	Hafiriana ny faharetan'ny fitondrana vohoka?
+mg	c.10.3	Tara vao hitako ny vohoko, inona no hataoko?
+am	u.title	Nyango – እርግዝናዬ
+am	u.mname	Nyango፣ እርግዝናዬ በጥያቄዎች
+am	u.mdesc	እርግዝናን የሚያግዙ 88 የጽሑፍ መልሶች። በAngélique Epee፣ ናቹሮፓት።
+am	u.brand	የMussima መተግበሪያ
+am	u.tagline	<b>እርግዝናዬ በጥያቄዎች።</b> መልሱን ለማንበብ ጥያቄውን ንኪ።
+am	u.hello	መግቢያውን አንብቢ
+am	u.hellosub	መጀመሪያ ይህን አንብቢ
+am	u.urg	የአደጋ ምልክቶች
+am	u.urgp	ከእነዚህ ምልክቶች አንዱ አለብሽ? ወዲያውኑ ወደ ጤና ጣቢያ ሂጂ።
+am	u.cal	የእኔ ቀን መቁጠሪያ
+am	u.calp	ስንተኛ ወር ላይ ነኝ? ቁጥሩን ንኪ።
+am	u.mprev	‹ ያለፈው ወር
+am	u.mnext	የሚቀጥለው ወር ›
+am	u.calnote	አዋላጇ እነዚህን ቀኖች ልትቀይር ትችላለች። ሁልጊዜ የምትነግርሽን ተከተዪ።
+am	u.search	ፈልጊ፦ ትኩሳት፣ ወተት፣ ወባ…
+am	u.searcha	ጥያቄ ፈልጊ
+am	u.monthsa	የእርግዝና ወራት
+am	u.themesa	ርዕሶች
+am	u.ed	Nyango በMussima የታተመ ነው
+am	u.priv	ግላዊነት
+am	u.mois	ወር
+am	u.nsp	አላውቅም
+am	u.nais	ከወሊድ
+am	u.res	ውጤቶች
+am	u.nq	ጥያቄዎች
+am	u.none	የሚዛመድ ጥያቄ የለም።
+am	t.0	ድንገተኛ
+am	t.1	ክትትል
+am	t.2	መረዳት
+am	t.3	መመገብ
+am	t.4	የዕለት ተዕለት ሕይወት
+am	t.5	በሆዴ ያለው ልጄ
+am	t.6	ስሜትና ትዳር
+am	t.7	ወሊድ
+am	t.8	ከወሊድ በኋላ
+am	t.9	በጣም ወጣት ልጃገረዶች
+am	t.10	ቤተሰብ
+am	t.11	ልጅ ማጣት
+am	c.0.l	ወር 1
+am	c.0.s	1ኛ ሦስት ወር
+am	c.0.h	የወር አበባዬ አልመጣም
+am	c.0.0	ማርገዝሽን እንደጠረጠርሽ ወደ ጤና ጣቢያ ሂጂ
+am	c.0.1	አይረንና ፎሊክ አሲድ ጀምሪ
+am	c.0.2	በየሌሊቱ በአጎበር ውስጥ ተኚ
+am	c.0.3	አልኮል የለም። ያለ ምክር መድኃኒትም ቅጠልም የለም
+am	c.1.l	ወር 2
+am	c.1.s	1ኛ ሦስት ወር
+am	c.1.h	የመጀመሪያ ክትትል
+am	c.1.0	የመጀመሪያ ክትትል፣ ከ3ኛው ወር መጨረሻ በፊት
+am	c.1.1	የደም ምርመራ፦ ደም፣ ኤች አይ ቪ፣ ቂጥኝ
+am	c.1.2	የጤና ካርድሽን ጠብቂ። ወደ እያንዳንዱ ክትትል ይዘሽው ሂጂ
+am	c.1.3	ማቅለሽለሽ፣ ማስመለስ፦ ብዙ ጊዜ የተለመደ ነው
+am	c.2.l	ወር 3
+am	c.2.s	1ኛ ሦስት ወር
+am	c.2.h	የመጀመሪያው ሦስት ወር መጨረሻ
+am	c.2.0	እስካሁን ጤና ጣቢያ አልሄድሽም? አሁኑኑ ሂጂ
+am	c.2.1	የቴታነስ ክትባት፣ አዋላጇ ካለች
+am	c.2.2	ከተቻለ አልትራሳውንድ፣ ከ6ኛው ወር በፊት
+am	c.2.3	አይረኑን በየቀኑ ቀጥዪ
+am	c.3.l	ወር 4
+am	c.3.s	2ኛ ሦስት ወር
+am	c.3.h	ሆዱ መታየት ይጀምራል
+am	c.3.0	በሚቀጥለው ክትትል፦ የወባ መከላከያ መድኃኒት
+am	c.3.1	የተለያየ ምግብ ብዪ፣ ደም የሚጨምሩትንም
+am	c.3.2	ሁልጊዜ አጎበር፣ በየሌሊቱ
+am	c.3.3	ስለ እርግዝናሽ ከባልሽና ከቤተሰብሽ ጋር ተነጋገሪ
+am	c.4.l	ወር 5
+am	c.4.s	2ኛ ሦስት ወር
+am	c.4.h	ልጄ ሲንቀሳቀስ ይሰማኛል
+am	c.4.0	ክትትል
+am	c.4.1	ልጅሽ ሲንቀሳቀስ መሰማት ትጀምሪያለሽ
+am	c.4.2	ገና ካልተነሳሽ አልትራሳውንድ
+am	c.4.3	አዋላጇ የደም ግፊትሽን ትለካለች
+am	c.5.l	ወር 6
+am	c.5.s	2ኛ ሦስት ወር
+am	c.5.h	ልጁ እያደገ ነው
+am	c.5.0	ክትትል
+am	c.5.1	አዲስ የወባ መከላከያ መጠን
+am	c.5.2	አይረኑን በየቀኑ ቀጥዪ
+am	c.5.3	ልጄ በደንብ እያደገ ነው?
+am	c.6.l	ወር 7
+am	c.6.s	3ኛ ሦስት ወር
+am	c.6.h	ለወሊድ እዘጋጃለሁ
+am	c.6.0	ክትትል
+am	c.6.1	በየቀኑ ልጅሽ እየተንቀሳቀሰ መሆኑን አረጋግጪ
+am	c.6.2	የት እንደምትወልጂ ምረጪ
+am	c.6.3	ለወሊድ ገንዘብ አስቀምጪ
+am	c.7.l	ወር 8
+am	c.7.s	3ኛ ሦስት ወር
+am	c.7.h	ሁሉም ተዘጋጅቷል
+am	c.7.0	ክትትል
+am	c.7.1	የወሊድ ቦርሳሽን አዘጋጂ
+am	c.7.2	አብሮሽ የሚሄደውን ሰው ምረጪ
+am	c.7.3	ችግር ቢፈጠር ዕቅድሽን አዘጋጂ
+am	c.8.l	ወር 9
+am	c.8.s	3ኛ ሦስት ወር
+am	c.8.h	ልጄ እየመጣ ነው
+am	c.8.0	በየሁለት ሳምንቱ ክትትል
+am	c.8.1	እውነተኛ ምጥን ለይተሽ እወቂ
+am	c.8.2	ለመውለድ ወደ ጤና ጣቢያ መቼ እንደሚኬድ
+am	c.8.3	ውሃ እየፈሰሰ ነው? ወዲያውኑ ወደ ጤና ጣቢያ ሂጂ
+am	c.9.l	በኋላ
+am	c.9.s	ከወሊድ
+am	c.9.h	ከወሊድ በኋላ
+am	c.9.0	በመጀመሪያው ሰዓት ጡት አጥቢ
+am	c.9.1	ክትትል፦ በመጀመሪያው ቀን፣ በሳምንቱ ውስጥ፣ ከዚያም በ6ኛው ሳምንት አካባቢ
+am	c.9.2	የልጅሽ ክትባቶች
+am	c.9.3	ባንቺ ላይ የአደጋ ምልክቶች
+am	c.9.4	በሕፃኑ ላይ የአደጋ ምልክቶች
+am	c.9.5	ሌላ ልጅ ከመውለድሽ በፊት ጠብቂ
+am	c.10.l	?
+am	c.10.s	አላውቅም
+am	c.10.h	ስንተኛ ወር ላይ እንዳለሁ አላውቅም
+am	c.10.0	ወደ ጤና ጣቢያ ሂጂ፦ አዋላጇ ወርሽን ታገኘዋለች
+am	c.10.1	ማርገዜን እንዴት ማወቅ እችላለሁ?
+am	c.10.2	እርግዝና ምን ያህል ጊዜ ይቆያል?
+am	c.10.3	ማርገዜን ዘግይቼ ነው ያወቅሁት፣ ምን ላድርግ?
+so	u.title	Nyango – Uurkayga
+so	u.mname	Nyango, uurkayga oo su'aalo ah
+so	u.mdesc	88 jawaab oo qoran oo lagu taageerayo uurka. Waxaa sameysay Angélique Epee, takhtarad dabiici ah.
+so	u.brand	barnaamij Mussima
+so	u.tagline	<b>Uurkayga, oo su'aalo ah.</b> Taabo su'aal si aad u akhrido jawaabta.
+so	u.hello	Akhri hordhaca
+so	u.hellosub	Marka hore tan akhri
+so	u.urg	Calaamadaha khatarta
+so	u.urgp	Mid ka mid ah calaamadahan ma leedahay? Isla markiiba u tag xarunta caafimaadka.
+so	u.cal	Jadwalkayga
+so	u.calp	Bishee ayaan ku jiraa? Taabo lambarka.
+so	u.mprev	‹ Bishii hore
+so	u.mnext	Bisha xigta ›
+so	u.calnote	Umulisadu way beddeli kartaa taariikhahan. Had iyo jeer raac waxa ay kuu sheegto.
+so	u.search	Raadi: qandho, caano, duumo…
+so	u.searcha	Raadi su'aal
+so	u.monthsa	Bilaha uurka
+so	u.themesa	Mawduucyada
+so	u.ed	Nyango waxaa daabacday Mussima
+so	u.priv	Qarsoodiga
+so	u.mois	bil
+so	u.nsp	ma garanayo
+so	u.nais	dhalmada
+so	u.res	Natiijooyinka
+so	u.nq	su'aalood
+so	u.none	Ma jirto su'aal ku habboon.
+so	t.0	Xaaladaha degdegga
+so	t.1	Baaritaannada
+so	t.2	Fahmid
+so	t.3	Cunto
+so	t.4	Nolosha maalinlaha
+so	t.5	Ilmahayga caloosha ku jira
+so	t.6	Dareenka iyo lammaanaha
+so	t.7	Dhalmada
+so	t.8	Dhalmada ka dib
+so	t.9	Gabdho aad u yar
+so	t.10	Qoyska
+so	t.11	Ilmo waayid
+so	c.0.l	Bisha 1
+so	c.0.s	saddexda bilood ee 1aad
+so	c.0.h	Caadadaydii ma imanin
+so	c.0.0	U tag xarunta caafimaadka isla marka aad u malayso inaad uur leedahay
+so	c.0.1	Bilow birta iyo folic acid
+so	c.0.2	Habeen kasta ku seexo shabaqa kaneecada
+so	c.0.3	Khamri ma jiro. Dawo ama geed talo la'aan ma jiro
+so	c.1.l	Bisha 2
+so	c.1.s	saddexda bilood ee 1aad
+so	c.1.h	Baaritaanka ugu horreeya
+so	c.1.0	Baaritaanka ugu horreeya, ka hor dhammaadka bisha 3aad
+so	c.1.1	Baaritaannada dhiigga: dhiigga, HIV, waraabowga
+so	c.1.2	Hay kaarkaaga caafimaadka. U qaado baaritaan kasta
+so	c.1.3	Lallabbo, matag: inta badan waa caadi
+so	c.2.l	Bisha 3
+so	c.2.s	saddexda bilood ee 1aad
+so	c.2.h	Dhammaadka saddexda bilood ee ugu horreeya
+so	c.2.0	Weli ma aadin xarunta? Hadda tag
+so	c.2.1	Tallaalka teetanada, haddii umulisadu tidhaahdo
+so	c.2.2	Sawirka caloosha haddii ay suurtagal tahay, ka hor bisha 6aad
+so	c.2.3	Maalin kasta sii wad birta
+so	c.3.l	Bisha 4
+so	c.3.s	saddexda bilood ee 2aad
+so	c.3.h	Calooshu waxay bilowdaa inay muuqato
+so	c.3.0	Baaritaanka xiga: dawada duumada
+so	c.3.1	Cun cunto kala duwan, oo ay ku jiraan kuwa dhiigga bixiya
+so	c.3.2	Had iyo jeer shabaqa kaneecada, habeen kasta
+so	c.3.3	Uurkaaga kala hadal ninkaaga iyo qoyskaaga
+so	c.4.l	Bisha 5
+so	c.4.s	saddexda bilood ee 2aad
+so	c.4.h	Waxaan dareemayaa ilmahayga oo dhaqdhaqaaqaya
+so	c.4.0	Baaritaan xarunta
+so	c.4.1	Waxaad bilaabaysaa inaad dareento ilmahaaga oo dhaqdhaqaaqaya
+so	c.4.2	Sawirka caloosha haddii aan weli la samayn
+so	c.4.3	Umulisadu waxay cabbirtaa dhiig-karkaaga
+so	c.5.l	Bisha 6
+so	c.5.s	saddexda bilood ee 2aad
+so	c.5.h	Ilmuhu wuu korayaa
+so	c.5.0	Baaritaan xarunta
+so	c.5.1	Qiyaas cusub oo dawada duumada ah
+so	c.5.2	Maalin kasta sii wad birta
+so	c.5.3	Ilmahaygu si fiican ma u korayaa?
+so	c.6.l	Bisha 7
+so	c.6.s	saddexda bilood ee 3aad
+so	c.6.h	Waxaan u diyaargaroobayaa dhalmada
+so	c.6.0	Baaritaan xarunta
+so	c.6.1	Maalin kasta, hubi in ilmahaagu dhaqdhaqaaqayo
+so	c.6.2	Dooro meesha aad ku dhali doonto
+so	c.6.3	Lacag u dhig dhalmada
+so	c.7.l	Bisha 8
+so	c.7.s	saddexda bilood ee 3aad
+so	c.7.h	Wax walba waa diyaar
+so	c.7.0	Baaritaan xarunta
+so	c.7.1	Diyaari boorsadaada dhalmada
+so	c.7.2	Dooro qofka ku raacaya
+so	c.7.3	Diyaari qorshahaaga haddii dhibaato dhacdo
+so	c.8.l	Bisha 9
+so	c.8.s	saddexda bilood ee 3aad
+so	c.8.h	Ilmahaygu wuu soo socdaa
+so	c.8.0	Baaritaan xarunta labadii toddobaadba mar
+so	c.8.1	Garo foolasha dhabta ah
+so	c.8.2	Goorta loo ambabaxo xarunta si loo dhalo
+so	c.8.3	Biyo ma soo baxayaan? Isla markiiba u tag xarunta
+so	c.9.l	Ka dib
+so	c.9.s	dhalmada
+so	c.9.h	Dhalmada ka dib
+so	c.9.0	Naaska sii saacadda ugu horreysa
+so	c.9.1	Baaritaan xarunta: maalinta koowaad, toddobaadka gudihiisa, kadibna qiyaastii 6 toddobaad
+so	c.9.2	Tallaallada ilmahaaga
+so	c.9.3	Calaamadaha khatarta adiga
+so	c.9.4	Calaamadaha khatarta ilmaha
+so	c.9.5	Sug ka hor intaadan yeelan ilmo kale
+so	c.10.l	?
+so	c.10.s	ma garanayo
+so	c.10.h	Ma garanayo bisha aan ku jiro
+so	c.10.0	U tag xarunta: umulisadu waxay ogaan doontaa bishaada
+so	c.10.1	Sideen ku ogaadaa inaan uur leeyahay?
+so	c.10.2	Intee in le'eg ayuu uurku socdaa?
+so	c.10.3	Uurkayga si daahsan ayaan u ogaaday, maxaan sameeyaa?

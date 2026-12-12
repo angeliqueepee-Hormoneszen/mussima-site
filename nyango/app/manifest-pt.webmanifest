@@ -1,0 +1,25 @@
+{
+ "name": "Nyango, a minha gravidez em perguntas",
+ "short_name": "Nyango",
+ "description": "88 respostas escritas para acompanhar a gravidez. Por Angélique Epee, naturopata.",
+ "lang": "pt",
+ "start_url": "index-pt.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFAF3",
+ "theme_color": "#C55A28",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

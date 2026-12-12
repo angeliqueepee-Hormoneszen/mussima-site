@@ -1,0 +1,25 @@
+{
+ "name": "Nyango, uurkayga oo su'aalo ah",
+ "short_name": "Nyango",
+ "description": "88 jawaab oo qoran oo lagu taageerayo uurka. Waxaa sameysay Angélique Epee, takhtarad dabiici ah.",
+ "lang": "so",
+ "start_url": "index-so.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFFAF3",
+ "theme_color": "#C55A28",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

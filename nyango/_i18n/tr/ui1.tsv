@@ -1,0 +1,470 @@
+en	u.title	Nyango – My pregnancy
+en	u.mname	Nyango, my pregnancy in questions
+en	u.mdesc	88 written answers to support pregnancy. By Angélique Epee, naturopath.
+en	u.brand	a Mussima app
+en	u.tagline	<b>My pregnancy, in questions.</b> Tap a question to read the answer.
+en	u.hello	Read the introduction
+en	u.hellosub	Read this first
+en	u.urg	Danger signs
+en	u.urgp	One of these signs? Go to the health centre straight away.
+en	u.cal	My calendar
+en	u.calp	Which month am I in? Tap the number.
+en	u.mprev	‹ Month before
+en	u.mnext	Month after ›
+en	u.calnote	The midwife may change these dates. Always follow what she tells you.
+en	u.search	Search: fever, milk, malaria…
+en	u.searcha	Search for a question
+en	u.monthsa	Months of pregnancy
+en	u.themesa	Topics
+en	u.hz	Nyango with the <b>Hormones Zen</b> association
+en	u.hzsub	Become a relay, share the app, support the project. You need internet to open the website.
+en	u.ed	Nyango is published by Mussima
+en	u.priv	Privacy
+en	u.mois	month
+en	u.nsp	I don't know
+en	u.nais	the birth
+en	u.res	Results
+en	u.nq	questions
+en	u.none	No question matches.
+en	t.0	Emergencies
+en	t.1	Check-ups
+en	t.2	Understanding
+en	t.3	Eating
+en	t.4	Everyday life
+en	t.5	My baby in my belly
+en	t.6	Feelings and couple
+en	t.7	Giving birth
+en	t.8	After the birth
+en	t.9	Very young girls
+en	t.10	The family
+en	t.11	Losing a baby
+en	c.0.l	Month 1
+en	c.0.s	1st trimester
+en	c.0.h	My period does not come
+en	c.0.0	Go to the health centre as soon as you think you are pregnant
+en	c.0.1	Start iron and folic acid
+en	c.0.2	Sleep under the mosquito net every night
+en	c.0.3	No alcohol. No medicine or plant without advice
+en	c.1.l	Month 2
+en	c.1.s	1st trimester
+en	c.1.h	First visit to the centre
+en	c.1.0	First visit to the centre, before the end of the 3rd month
+en	c.1.1	Blood tests: blood count, HIV, syphilis
+en	c.1.2	Keep your health book. Bring it to every visit
+en	c.1.3	Nausea, vomiting: it is often normal
+en	c.2.l	Month 3
+en	c.2.s	1st trimester
+en	c.2.h	End of the first trimester
+en	c.2.0	Not been to the centre yet? Go now
+en	c.2.1	Tetanus vaccine, if the midwife says so
+en	c.2.2	Ultrasound scan if possible, before the 6th month
+en	c.2.3	Keep taking iron every day
+en	c.3.l	Month 4
+en	c.3.s	2nd trimester
+en	c.3.h	The belly starts to show
+en	c.3.0	At the next visit: medicine against malaria
+en	c.3.1	Eat a variety of foods, including foods that give blood
+en	c.3.2	Always the mosquito net, every night
+en	c.3.3	Talk about your pregnancy with your husband and your family
+en	c.4.l	Month 5
+en	c.4.s	2nd trimester
+en	c.4.h	I feel my baby move
+en	c.4.0	Visit to the centre
+en	c.4.1	You start to feel your baby move
+en	c.4.2	Ultrasound scan if not done yet
+en	c.4.3	The midwife takes your blood pressure
+en	c.5.l	Month 6
+en	c.5.s	2nd trimester
+en	c.5.h	The baby is growing
+en	c.5.0	Visit to the centre
+en	c.5.1	New dose against malaria
+en	c.5.2	Keep taking iron every day
+en	c.5.3	Is my baby growing well?
+en	c.6.l	Month 7
+en	c.6.s	3rd trimester
+en	c.6.h	I prepare for the birth
+en	c.6.0	Visit to the centre
+en	c.6.1	Every day, check that your baby is moving
+en	c.6.2	Choose where you will give birth
+en	c.6.3	Put money aside for the birth
+en	c.7.l	Month 8
+en	c.7.s	3rd trimester
+en	c.7.h	Everything is ready
+en	c.7.0	Visit to the centre
+en	c.7.1	Pack your bag for the birth
+en	c.7.2	Choose who will go with you
+en	c.7.3	Make your plan in case a problem happens
+en	c.8.l	Month 9
+en	c.8.s	3rd trimester
+en	c.8.h	My baby is coming
+en	c.8.0	Visits to the centre every two weeks
+en	c.8.1	Recognise real contractions
+en	c.8.2	When to leave for the centre to give birth
+en	c.8.3	Water flowing? Go to the centre straight away
+en	c.9.l	After
+en	c.9.s	the birth
+en	c.9.h	After the birth
+en	c.9.0	Breastfeed in the first hour
+en	c.9.1	Visits to the centre: the first day, within the week, then at around 6 weeks
+en	c.9.2	Your baby's vaccines
+en	c.9.3	Danger signs in you
+en	c.9.4	Danger signs in the baby
+en	c.9.5	Wait before having another baby
+en	c.10.l	?
+en	c.10.s	I don't know
+en	c.10.h	I don't know which month I am in
+en	c.10.0	Go to the centre: the midwife will find your month
+en	c.10.1	How do I know if I am pregnant?
+en	c.10.2	How long does a pregnancy last?
+en	c.10.3	I find out about my pregnancy late, what should I do?
+pt	u.title	Nyango – A minha gravidez
+pt	u.mname	Nyango, a minha gravidez em perguntas
+pt	u.mdesc	88 respostas escritas para acompanhar a gravidez. Por Angélique Epee, naturopata.
+pt	u.brand	uma aplicação Mussima
+pt	u.tagline	<b>A minha gravidez, em perguntas.</b> Toca numa pergunta para ler a resposta.
+pt	u.hello	Ler a introdução
+pt	u.hellosub	Para ler primeiro
+pt	u.urg	Sinais de perigo
+pt	u.urgp	Um destes sinais? Vai logo ao centro de saúde.
+pt	u.cal	O meu calendário
+pt	u.calp	Em que mês estou? Toca no número.
+pt	u.mprev	‹ Mês anterior
+pt	u.mnext	Mês seguinte ›
+pt	u.calnote	A parteira pode mudar estas datas. Segue sempre o que ela te diz.
+pt	u.search	Procurar: febre, leite, malária…
+pt	u.searcha	Procurar uma pergunta
+pt	u.monthsa	Meses de gravidez
+pt	u.themesa	Temas
+pt	u.ed	A Nyango é editada pela Mussima
+pt	u.priv	Privacidade
+pt	u.mois	mês
+pt	u.nsp	não sei
+pt	u.nais	o nascimento
+pt	u.res	Resultados
+pt	u.nq	perguntas
+pt	u.none	Nenhuma pergunta corresponde.
+pt	t.0	Urgências
+pt	t.1	Consultas no centro
+pt	t.2	Compreender
+pt	t.3	Comer
+pt	t.4	No dia a dia
+pt	t.5	O meu bebé na barriga
+pt	t.6	Emoções e casal
+pt	t.7	O parto
+pt	t.8	Depois do nascimento
+pt	t.9	Raparigas muito novas
+pt	t.10	A família
+pt	t.11	Perda de um bebé
+pt	c.0.l	Mês 1
+pt	c.0.s	1.º trimestre
+pt	c.0.h	A menstruação não vem
+pt	c.0.0	Vai ao centro de saúde logo que pensares que estás grávida
+pt	c.0.1	Começa o ferro e o ácido fólico
+pt	c.0.2	Dorme todas as noites debaixo da rede mosquiteira
+pt	c.0.3	Nada de álcool. Nenhum remédio nem planta sem conselho
+pt	c.1.l	Mês 2
+pt	c.1.s	1.º trimestre
+pt	c.1.h	Primeira consulta no centro
+pt	c.1.0	Primeira consulta no centro, antes do fim do 3.º mês
+pt	c.1.1	Análises ao sangue: o sangue, o VIH, a sífilis
+pt	c.1.2	Guarda o teu cartão de saúde. Leva-o a cada consulta
+pt	c.1.3	Enjoos, vómitos: muitas vezes é normal
+pt	c.2.l	Mês 3
+pt	c.2.s	1.º trimestre
+pt	c.2.h	Fim do primeiro trimestre
+pt	c.2.0	Ainda não foste ao centro? Vai agora
+pt	c.2.1	Vacina contra o tétano, se a parteira disser
+pt	c.2.2	Ecografia se for possível, antes do 6.º mês
+pt	c.2.3	Continua o ferro todos os dias
+pt	c.3.l	Mês 4
+pt	c.3.s	2.º trimestre
+pt	c.3.h	A barriga começa a notar-se
+pt	c.3.0	Na próxima consulta: remédio contra a malária
+pt	c.3.1	Come variado, com alimentos que dão sangue
+pt	c.3.2	Sempre a rede mosquiteira, todas as noites
+pt	c.3.3	Fala da tua gravidez com o teu marido e a tua família
+pt	c.4.l	Mês 5
+pt	c.4.s	2.º trimestre
+pt	c.4.h	Sinto o meu bebé mexer
+pt	c.4.0	Consulta no centro
+pt	c.4.1	Começas a sentir o teu bebé mexer
+pt	c.4.2	Ecografia se ainda não foi feita
+pt	c.4.3	A parteira mede a tua tensão
+pt	c.5.l	Mês 6
+pt	c.5.s	2.º trimestre
+pt	c.5.h	O bebé está a crescer
+pt	c.5.0	Consulta no centro
+pt	c.5.1	Nova dose contra a malária
+pt	c.5.2	Continua o ferro todos os dias
+pt	c.5.3	O meu bebé está a crescer bem?
+pt	c.6.l	Mês 7
+pt	c.6.s	3.º trimestre
+pt	c.6.h	Preparo o parto
+pt	c.6.0	Consulta no centro
+pt	c.6.1	Todos os dias, verifica se o teu bebé se mexe
+pt	c.6.2	Escolhe onde vais ter o bebé
+pt	c.6.3	Põe dinheiro de lado para o parto
+pt	c.7.l	Mês 8
+pt	c.7.s	3.º trimestre
+pt	c.7.h	Está tudo pronto
+pt	c.7.0	Consulta no centro
+pt	c.7.1	Prepara o teu saco para o parto
+pt	c.7.2	Escolhe quem vai contigo
+pt	c.7.3	Prepara o teu plano se surgir um problema
+pt	c.8.l	Mês 9
+pt	c.8.s	3.º trimestre
+pt	c.8.h	O meu bebé está a chegar
+pt	c.8.0	Consultas no centro de duas em duas semanas
+pt	c.8.1	Reconhece as verdadeiras contrações
+pt	c.8.2	Quando partir para o centro para ter o bebé
+pt	c.8.3	Sai água? Vai logo ao centro
+pt	c.9.l	Depois
+pt	c.9.s	do nascimento
+pt	c.9.h	Depois do nascimento
+pt	c.9.0	Dá de mamar na primeira hora
+pt	c.9.1	Consultas no centro: no primeiro dia, durante a semana, depois por volta das 6 semanas
+pt	c.9.2	As vacinas do teu bebé
+pt	c.9.3	Sinais de perigo em ti
+pt	c.9.4	Sinais de perigo no bebé
+pt	c.9.5	Espera antes de ter outro bebé
+pt	c.10.l	?
+pt	c.10.s	não sei
+pt	c.10.h	Não sei em que mês estou
+pt	c.10.0	Vai ao centro: a parteira vai descobrir o teu mês
+pt	c.10.1	Como saber se estou grávida?
+pt	c.10.2	Quanto tempo dura uma gravidez?
+pt	c.10.3	Descobri a gravidez tarde, o que fazer?
+es	u.title	Nyango – Mi embarazo
+es	u.mname	Nyango, mi embarazo en preguntas
+es	u.mdesc	88 respuestas escritas para acompañar el embarazo. Por Angélique Epee, naturópata.
+es	u.brand	una aplicación Mussima
+es	u.tagline	<b>Mi embarazo, en preguntas.</b> Toca una pregunta para leer la respuesta.
+es	u.hello	Leer la introducción
+es	u.hellosub	Para leer primero
+es	u.urg	Señales de peligro
+es	u.urgp	¿Una de estas señales? Ve enseguida al centro de salud.
+es	u.cal	Mi calendario
+es	u.calp	¿En qué mes estoy? Toca el número.
+es	u.mprev	‹ Mes anterior
+es	u.mnext	Mes siguiente ›
+es	u.calnote	La partera puede cambiar estas fechas. Sigue siempre lo que ella te diga.
+es	u.search	Buscar: fiebre, leche, malaria…
+es	u.searcha	Buscar una pregunta
+es	u.monthsa	Meses de embarazo
+es	u.themesa	Temas
+es	u.ed	Nyango es una aplicación de Mussima
+es	u.priv	Privacidad
+es	u.mois	mes
+es	u.nsp	no sé
+es	u.nais	el nacimiento
+es	u.res	Resultados
+es	u.nq	preguntas
+es	u.none	Ninguna pregunta coincide.
+es	t.0	Urgencias
+es	t.1	Consultas en el centro
+es	t.2	Entender
+es	t.3	Comer
+es	t.4	En el día a día
+es	t.5	Mi bebé en la barriga
+es	t.6	Emociones y pareja
+es	t.7	El parto
+es	t.8	Después del nacimiento
+es	t.9	Chicas muy jóvenes
+es	t.10	La familia
+es	t.11	Pérdida de un bebé
+es	c.0.l	Mes 1
+es	c.0.s	1.er trimestre
+es	c.0.h	No me viene la regla
+es	c.0.0	Ve al centro de salud en cuanto pienses que estás embarazada
+es	c.0.1	Empieza el hierro y el ácido fólico
+es	c.0.2	Duerme cada noche bajo el mosquitero
+es	c.0.3	Nada de alcohol. Ninguna medicina ni planta sin consejo
+es	c.1.l	Mes 2
+es	c.1.s	1.er trimestre
+es	c.1.h	Primera visita al centro
+es	c.1.0	Primera visita al centro, antes del final del 3.er mes
+es	c.1.1	Análisis de sangre: la sangre, el VIH, la sífilis
+es	c.1.2	Guarda tu carné de salud. Llévalo a cada visita
+es	c.1.3	Náuseas, vómitos: a menudo es normal
+es	c.2.l	Mes 3
+es	c.2.s	1.er trimestre
+es	c.2.h	Fin del primer trimestre
+es	c.2.0	¿Todavía no has ido al centro? Ve ahora
+es	c.2.1	Vacuna contra el tétanos, si la partera lo dice
+es	c.2.2	Ecografía si es posible, antes del 6.º mes
+es	c.2.3	Sigue con el hierro cada día
+es	c.3.l	Mes 4
+es	c.3.s	2.º trimestre
+es	c.3.h	La barriga empieza a notarse
+es	c.3.0	En la próxima visita: medicina contra la malaria
+es	c.3.1	Come variado, con alimentos que dan sangre
+es	c.3.2	Siempre el mosquitero, cada noche
+es	c.3.3	Habla de tu embarazo con tu marido y tu familia
+es	c.4.l	Mes 5
+es	c.4.s	2.º trimestre
+es	c.4.h	Siento moverse a mi bebé
+es	c.4.0	Visita al centro
+es	c.4.1	Empiezas a sentir moverse a tu bebé
+es	c.4.2	Ecografía si todavía no se ha hecho
+es	c.4.3	La partera te toma la tensión
+es	c.5.l	Mes 6
+es	c.5.s	2.º trimestre
+es	c.5.h	El bebé crece
+es	c.5.0	Visita al centro
+es	c.5.1	Nueva dosis contra la malaria
+es	c.5.2	Sigue con el hierro cada día
+es	c.5.3	¿Mi bebé crece bien?
+es	c.6.l	Mes 7
+es	c.6.s	3.er trimestre
+es	c.6.h	Preparo el parto
+es	c.6.0	Visita al centro
+es	c.6.1	Cada día, comprueba que tu bebé se mueve
+es	c.6.2	Elige dónde vas a dar a luz
+es	c.6.3	Guarda dinero para el parto
+es	c.7.l	Mes 8
+es	c.7.s	3.er trimestre
+es	c.7.h	Todo está listo
+es	c.7.0	Visita al centro
+es	c.7.1	Prepara tu bolsa para el parto
+es	c.7.2	Elige quién te va a acompañar
+es	c.7.3	Prepara tu plan por si surge un problema
+es	c.8.l	Mes 9
+es	c.8.s	3.er trimestre
+es	c.8.h	Mi bebé llega
+es	c.8.0	Visitas al centro cada dos semanas
+es	c.8.1	Reconoce las verdaderas contracciones
+es	c.8.2	Cuándo salir hacia el centro para dar a luz
+es	c.8.3	¿Sale agua? Ve enseguida al centro
+es	c.9.l	Después
+es	c.9.s	del nacimiento
+es	c.9.h	Después del nacimiento
+es	c.9.0	Da el pecho en la primera hora
+es	c.9.1	Visitas al centro: el primer día, durante la semana, y hacia las 6 semanas
+es	c.9.2	Las vacunas de tu bebé
+es	c.9.3	Señales de peligro en ti
+es	c.9.4	Señales de peligro en el bebé
+es	c.9.5	Espera antes de tener otro bebé
+es	c.10.l	?
+es	c.10.s	no sé
+es	c.10.h	No sé en qué mes estoy
+es	c.10.0	Ve al centro: la partera va a encontrar tu mes
+es	c.10.1	¿Cómo saber si estoy embarazada?
+es	c.10.2	¿Cuánto dura un embarazo?
+es	c.10.3	Descubro mi embarazo tarde, ¿qué hago?
+sw	u.title	Nyango – Ujauzito wangu
+sw	u.mname	Nyango, ujauzito wangu kwa maswali
+sw	u.mdesc	Majibu 88 ya maandishi kuambatana na ujauzito. Na Angélique Epee, mtaalamu wa tiba asilia.
+sw	u.brand	programu ya Mussima
+sw	u.tagline	<b>Ujauzito wangu, kwa maswali.</b> Gusa swali ili usome jibu.
+sw	u.hello	Soma utangulizi
+sw	u.hellosub	Soma hii kwanza
+sw	u.urg	Dalili za hatari
+sw	u.urgp	Una mojawapo ya dalili hizi? Nenda kituo cha afya mara moja.
+sw	u.cal	Kalenda yangu
+sw	u.calp	Niko mwezi wa ngapi? Gusa namba.
+sw	u.mprev	‹ Mwezi uliopita
+sw	u.mnext	Mwezi unaofuata ›
+sw	u.calnote	Mkunga anaweza kubadilisha tarehe hizi. Fuata kila mara anachokuambia.
+sw	u.search	Tafuta: homa, maziwa, malaria…
+sw	u.searcha	Tafuta swali
+sw	u.monthsa	Miezi ya ujauzito
+sw	u.themesa	Mada
+sw	u.ed	Nyango inachapishwa na Mussima
+sw	u.priv	Faragha
+sw	u.mois	mwezi
+sw	u.nsp	sijui
+sw	u.nais	kujifungua
+sw	u.res	Matokeo
+sw	u.nq	maswali
+sw	u.none	Hakuna swali linalolingana.
+sw	t.0	Dharura
+sw	t.1	Kliniki
+sw	t.2	Kuelewa
+sw	t.3	Chakula
+sw	t.4	Maisha ya kila siku
+sw	t.5	Mtoto wangu tumboni
+sw	t.6	Hisia na wanandoa
+sw	t.7	Kujifungua
+sw	t.8	Baada ya kujifungua
+sw	t.9	Wasichana wadogo sana
+sw	t.10	Familia
+sw	t.11	Kupoteza mtoto
+sw	c.0.l	Mwezi 1
+sw	c.0.s	Miezi mitatu ya 1
+sw	c.0.h	Hedhi yangu haiji
+sw	c.0.0	Nenda kituo cha afya mara tu unapodhani una mimba
+sw	c.0.1	Anza vidonge vya madini ya chuma na foliki asidi
+sw	c.0.2	Lala ndani ya chandarua kila usiku
+sw	c.0.3	Hakuna pombe. Hakuna dawa wala mitishamba bila ushauri
+sw	c.1.l	Mwezi 2
+sw	c.1.s	Miezi mitatu ya 1
+sw	c.1.h	Kliniki ya kwanza
+sw	c.1.0	Kliniki ya kwanza, kabla ya mwisho wa mwezi wa 3
+sw	c.1.1	Vipimo vya damu: damu, VVU, kaswende
+sw	c.1.2	Tunza kadi yako ya kliniki. Ibebe kila kliniki
+sw	c.1.3	Kichefuchefu, kutapika: mara nyingi ni kawaida
+sw	c.2.l	Mwezi 3
+sw	c.2.s	Miezi mitatu ya 1
+sw	c.2.h	Mwisho wa miezi mitatu ya kwanza
+sw	c.2.0	Bado hujaenda kituoni? Nenda sasa
+sw	c.2.1	Chanjo ya pepopunda, kama mkunga atasema
+sw	c.2.2	Ultrasound ikiwezekana, kabla ya mwezi wa 6
+sw	c.2.3	Endelea na madini ya chuma kila siku
+sw	c.3.l	Mwezi 4
+sw	c.3.s	Miezi mitatu ya 2
+sw	c.3.h	Tumbo linaanza kuonekana
+sw	c.3.0	Kliniki inayofuata: dawa ya kuzuia malaria
+sw	c.3.1	Kula vyakula mbalimbali, vikiwemo vinavyoongeza damu
+sw	c.3.2	Chandarua kila wakati, kila usiku
+sw	c.3.3	Zungumza kuhusu ujauzito wako na mume wako na familia yako
+sw	c.4.l	Mwezi 5
+sw	c.4.s	Miezi mitatu ya 2
+sw	c.4.h	Namhisi mtoto wangu akicheza
+sw	c.4.0	Kliniki
+sw	c.4.1	Unaanza kumhisi mtoto wako akicheza
+sw	c.4.2	Ultrasound kama bado haijafanyika
+sw	c.4.3	Mkunga anapima shinikizo la damu yako
+sw	c.5.l	Mwezi 6
+sw	c.5.s	Miezi mitatu ya 2
+sw	c.5.h	Mtoto anakua
+sw	c.5.0	Kliniki
+sw	c.5.1	Dozi mpya ya kuzuia malaria
+sw	c.5.2	Endelea na madini ya chuma kila siku
+sw	c.5.3	Je, mtoto wangu anakua vizuri?
+sw	c.6.l	Mwezi 7
+sw	c.6.s	Miezi mitatu ya 3
+sw	c.6.h	Najiandaa kujifungua
+sw	c.6.0	Kliniki
+sw	c.6.1	Kila siku, hakikisha mtoto wako anacheza
+sw	c.6.2	Chagua utakapojifungulia
+sw	c.6.3	Weka akiba ya pesa kwa ajili ya kujifungua
+sw	c.7.l	Mwezi 8
+sw	c.7.s	Miezi mitatu ya 3
+sw	c.7.h	Kila kitu kiko tayari
+sw	c.7.0	Kliniki
+sw	c.7.1	Andaa begi lako la kujifungua
+sw	c.7.2	Chagua nani atakusindikiza
+sw	c.7.3	Andaa mpango wako kama tatizo likitokea
+sw	c.8.l	Mwezi 9
+sw	c.8.s	Miezi mitatu ya 3
+sw	c.8.h	Mtoto wangu anakuja
+sw	c.8.0	Kliniki kila baada ya wiki mbili
+sw	c.8.1	Tambua uchungu wa kweli
+sw	c.8.2	Wakati wa kwenda kituoni kujifungua
+sw	c.8.3	Maji yanatoka? Nenda kituoni mara moja
+sw	c.9.l	Baada
+sw	c.9.s	ya kujifungua
+sw	c.9.h	Baada ya kujifungua
+sw	c.9.0	Nyonyesha ndani ya saa ya kwanza
+sw	c.9.1	Kliniki: siku ya kwanza, ndani ya wiki, kisha karibu wiki 6
+sw	c.9.2	Chanjo za mtoto wako
+sw	c.9.3	Dalili za hatari kwako
+sw	c.9.4	Dalili za hatari kwa mtoto
+sw	c.9.5	Subiri kabla ya kupata mtoto mwingine
+sw	c.10.l	?
+sw	c.10.s	sijui
+sw	c.10.h	Sijui niko mwezi wa ngapi
+sw	c.10.0	Nenda kituoni: mkunga atajua mwezi wako
+sw	c.10.1	Nitajuaje kama nina mimba?
+sw	c.10.2	Ujauzito unachukua muda gani?
+sw	c.10.3	Nimegundua mimba yangu kwa kuchelewa, nifanye nini?
