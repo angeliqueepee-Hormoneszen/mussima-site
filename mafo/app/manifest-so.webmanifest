@@ -1,0 +1,25 @@
+{
+ "name": "Mafo, app-ka joogsiga caadada",
+ "short_name": "Mafo",
+ "description": "Perimenopause iyo joogsiga caadada: qiimeyn, warqado, xusuusqor, cuntooyin Afrikaan ah, xawaash, jimicsiyo iyo taxane maqal ah. Waxaa sameeyay Angélique Epee, daaweeye dabiici ah.",
+ "lang": "so",
+ "start_url": "./index-so.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F7F3EA",
+ "theme_color": "#1B3D33",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
