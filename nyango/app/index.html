@@ -279,8 +279,7 @@ render();
 }
 </script>
 <script>(function(){var b=document.getElementById('lgbtn'),m=document.getElementById('lgm'),cur=window.NY_LANG;
-var t=null;try{t=localStorage.getItem('nyango-test')||localStorage.getItem('nyango-lang')}catch(e){}
-if(window.NY_OFFLINE||(cur==='fr'&&window.NY_PUBLIC.length<2&&!t)){b.hidden=true;return}
+if(window.NY_OFFLINE){b.hidden=true;return}
 document.getElementById('lgcur').textContent=cur.toUpperCase();
 m.querySelectorAll('[data-lang]').forEach(function(x){if(window.NY_LANGS.indexOf(x.dataset.lang)<0)x.hidden=true;if(x.dataset.lang===cur)x.setAttribute('aria-current','true');x.onclick=function(){var c=x.dataset.lang;try{localStorage.setItem('nyango-lang',c)}catch(e){}if(c===cur){m.hidden=true;return}location.href=(c==='fr'?'index.html':'index-'+c+'.html')+location.hash}});
 b.onclick=function(e){e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))};
