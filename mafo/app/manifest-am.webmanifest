@@ -1,0 +1,25 @@
+{
+ "name": "Mafo፣ የማረጥ መተግበሪያ",
+ "short_name": "Mafo",
+ "description": "ቅድመ ማረጥና ማረጥ፦ ግምገማ፣ የመረጃ ገጾች፣ ማስታወሻ፣ የአፍሪካ የምግብ አሠራሮች፣ ቅመሞች፣ ልምምዶችና የድምፅ ተከታታይ። በAngélique Epee፣ የተፈጥሮ ሕክምና ባለሙያ።",
+ "lang": "am",
+ "start_url": "./index-am.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F7F3EA",
+ "theme_color": "#1B3D33",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
