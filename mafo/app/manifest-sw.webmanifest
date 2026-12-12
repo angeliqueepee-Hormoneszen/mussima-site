@@ -1,0 +1,25 @@
+{
+ "name": "Mafo, programu ya menopausi",
+ "short_name": "Mafo",
+ "description": "Perimenopausi na menopausi: tathmini, kadi, shajara, mapishi ya Kiafrika, viungo, mazoezi na mfululizo wa sauti. Na Angélique Epee, mtaalamu wa tiba asili.",
+ "lang": "sw",
+ "start_url": "./index-sw.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F7F3EA",
+ "theme_color": "#1B3D33",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
