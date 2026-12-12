@@ -1997,6 +1997,7 @@
  "<p class=\"muted\" style=\"font-size:14px\">Les épisodes reprennent là où vous vous êtes arrêtée.</p><div class=\"row\"><a class=\"btn alt\" href=\"https://www.amazon.fr/dp/B0GX2Z2MYL\" target=\"_blank\" rel=\"noopener\">Le livre sur Amazon</a><a class=\"btn alt\" href=\"https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED\" target=\"_blank\" rel=\"noopener\">Le podcast sur Spotify</a></div><div class=\"card mist\" style=\"margin-top:14px\"><p style=\"margin:0 0 8px;font-weight:600\">Envie d’aller plus loin que le livre ?</p><button class=\"btn\" data-go=\"accompagnement\">Être accompagnée par Angélique</button></div>",
  "Épisode ",
  " sur 10",
+ "DOMContentLoaded",
  "repeat(",
  ",minmax(0,1fr))",
  "<button data-go=\"",

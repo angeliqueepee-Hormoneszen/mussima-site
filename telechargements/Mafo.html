@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <script>window.MAFO_OFFLINE=true;</script>
-<script>window.MAFO_LANG='fr';window.MAFO_LANGS=['fr','en'];
+<script>window.MAFO_LANG='fr';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so'];
 (function(){if(window.MAFO_OFFLINE)return;var cur=window.MAFO_LANG,L=window.MAFO_LANGS,saved=null;try{saved=localStorage.getItem('mafo-lang')}catch(e){}
 var want=saved;if(!want&&cur==='fr'){var nl=(navigator.languages||[navigator.language||'fr']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0){want=c;break}}}
 if(want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
@@ -1132,10 +1132,20 @@ au.addEventListener('timeupdate',()=>{if(cur<0)return;st.au[cur]=au.currentTime;
 ['play','pause'].forEach(x=>au.addEventListener(x,()=>{save();epUp()}));
 au.addEventListener('ended',()=>{st.done=st.done||{};st.done[cur]=1;st.au[cur]=0;save();if(cur<9){const n=cur+1;cur=-1;playEp(n)}else epUp()});
 
+/* ---------- Contact : seulement fr et en ---------- */
+const CONTACT=['fr','en'].indexOf(window.MAFO_LANG||'fr')>=0;
+function noContact(){if(CONTACT)return;
+ document.querySelectorAll('[data-acc],[data-go="accompagnement"],a[href*="wa.me/33763562515"],a[href^="https://mussima.fr"],a[href^="mailto:"]').forEach(el=>{if(!el.isConnected)return;const c=el.closest('.card');
+  if(c&&(c.classList.contains('mist')||c.classList.contains('acc-mini')||el.dataset.acc==='commu')){c.remove();return}
+  if(el.dataset.acc==='agenda'){const pr=el.previousElementSibling;if(pr&&pr.tagName==='P')pr.remove()}
+  const n=el.closest('p.note');if(n){n.remove();return}
+  el.remove()})}
+if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
 /* ---------- Navigation ---------- */
 const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement'];
 function show(){
  const h=location.hash.slice(1);
+ if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
  if(h.startsWith('epice-')){if(gs)gsClose();epice(h.slice(6));return}
