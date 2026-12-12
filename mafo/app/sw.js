@@ -1,5 +1,5 @@
 // Mafo — mode hors-ligne. Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'mafo-2026-12-11a';
+const VERSION = 'mafo-2026-12-12a';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'images/icon-180.png', 'images/icon-192.png', 'images/icon-512.png', 'images/mafo-logo.webp',
@@ -41,8 +41,9 @@ self.addEventListener('fetch', e => {
   }
   // Page : réseau d'abord (pour recevoir les mises à jour), copie hors-ligne sinon
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put('index.html', cp)); return r; })
-      .catch(() => caches.match('index.html')));
+    const page = /\/index(-[a-z]{2})?\.html$/.test(url.pathname) ? url.pathname.split('/').pop() : 'index.html';
+    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put(page, cp)); return r; })
+      .catch(() => caches.match(page).then(h => h || caches.match('index.html'))));
     return;
   }
   // Agenda : toujours depuis le réseau (l'appli garde sa propre copie)

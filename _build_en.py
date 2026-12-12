@@ -136,7 +136,7 @@ JS = [  # contact form messages
     # structured data
     ('"Santé hormonale féminine, de l’adolescence à la ménopause : consultations de naturopathie, ateliers, livres Hormones Zen et applications Nyango et Mafo."', '"Women’s hormonal health, from adolescence to menopause: naturopathy consultations, workshops, Hormones Zen books and the Nyango and Mafo apps."'),
     ('"Naturopathe spécialisée en santé hormonale féminine"', '"Naturopath specialising in women’s hormonal health"'),
-    ('"Application gratuite d’accompagnement de la périménopause et de la ménopause : bilan personnalisé, fiches, journal des symptômes, recettes et exercices."', '"Free app supporting perimenopause and menopause: personalised assessment, cards, symptom journal, recipes and exercises (in French)."'),
+    ('"Application gratuite d’accompagnement de la périménopause et de la ménopause : bilan personnalisé, fiches, journal des symptômes, recettes et exercices."', '"Free app supporting perimenopause and menopause: personalised assessment, cards, symptom journal, recipes and exercises."'),
     ('"Application gratuite de suivi de grossesse en audio, utilisable sans internet : 88 réponses audio, calendrier de grossesse illustré et signes d’alerte."', '"Free audio pregnancy app that works without internet: 88 audio answers (in French), illustrated pregnancy calendar and warning signs."'),
     ('"inLanguage": "fr", "publisher": {"@id": "https://mussima.fr/#mussima"}', '"inLanguage": "en", "publisher": {"@id": "https://mussima.fr/#mussima"}'),
 ]
@@ -166,6 +166,10 @@ for p in PAGES:
     e = re.sub(r'<link rel="alternate" hreflang="fr"[^>]*>\n<link rel="alternate" hreflang="en"[^>]*>\n<link rel="alternate" hreflang="x-default"[^>]*>\n', alternates(p), e)
     for a, b in JS:
         e = e.replace(a, b)
+    # Mafo exists in English: point to the English app and offline file
+    e = e.replace('href="../mafo/app/index.html"', 'href="../mafo/app/index-en.html"')
+    e = e.replace('href="https://mussima.fr/mafo/app/#', 'href="https://mussima.fr/mafo/app/index-en.html#')
+    e = e.replace('href="../telechargements/Mafo.html"', 'href="../telechargements/Mafo-EN.html"')
     open(os.path.join('en', p), 'w', encoding='utf-8').write(e)
 
 if missing:

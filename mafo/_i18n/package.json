@@ -1,0 +1,1 @@
+{"name":"mafo-i18n","private":true,"description":"Mafo multilingue : node i18n.js extract | check <lang> | build","dependencies":{"acorn":"^8.14.0","acorn-walk":"^8.3.4"}}

@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>window.MAFO_LANG='fr';window.MAFO_LANGS=['fr','en'];
+(function(){if(window.MAFO_OFFLINE)return;var cur=window.MAFO_LANG,L=window.MAFO_LANGS,saved=null;try{saved=localStorage.getItem('mafo-lang')}catch(e){}
+var want=saved;if(!want&&cur==='fr'){var nl=(navigator.languages||[navigator.language||'fr']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0){want=c;break}}}
+if(want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mafo · Ménopause</title>
@@ -258,6 +262,12 @@ body{background:#6B1F31}
 .subnav{background:var(--card);margin:26px 16px 0;box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .subnav:not([hidden])~.view .wrap{margin-top:14px}
 @media(min-width:660px){.wrap,.hsheet{margin-left:0;margin-right:0}}
+.lgbtn{position:absolute;top:14px;right:14px;z-index:4;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #D9A453;background:var(--card);color:var(--ink);font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+.lgm{position:absolute;top:60px;right:14px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:6px;display:grid;min-width:180px}
+.lgm[hidden]{display:none}
+.lgm button{border:0;background:none;text-align:left;padding:11px 14px;border-radius:10px;font:600 15px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.lgm button[aria-current=true]{background:var(--chip);font-weight:800}
+.hero{position:relative}
 </style>
 </head>
 <body>
@@ -267,6 +277,8 @@ body{background:#6B1F31}
 
 <section class="view" id="v-accueil">
  <header class="hero wx">
+  <button class="lgbtn" id="lgbtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue · Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="lgcur">FR</span></button>
+  <div class="lgm" id="lgm" hidden><button data-lang="fr" lang="fr">Français</button><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt">Português</button><button data-lang="es" lang="es">Español</button><button data-lang="sw" lang="sw">Kiswahili</button><button data-lang="ha" lang="ha">Hausa</button><button data-lang="mg" lang="mg">Malagasy</button><button data-lang="am" lang="am">አማርኛ</button><button data-lang="so" lang="so">Soomaali</button></div>
   <img class="logo" src="images/mafo-logo.webp" alt="Mafo" width="489" height="700">
   <div class="hsheet"><h1>Comprendre ce qui se passe en vous</h1>
   <p>Votre transition</p></div>
@@ -285,7 +297,7 @@ body{background:#6B1F31}
  <div id="list"></div>
 </div></section>
 
-<section class="view" id="v-ecouter"><div class="wrap" id="ecouter"></div></section>
+<section class="view" id="v-ecouter"><p class="note wrap" id="aunote" hidden style="margin:16px auto 0">Les épisodes audio sont en français pour le moment.</p><div class="wrap" id="ecouter"></div></section>
 
 <section class="view" id="v-journal"><div class="wrap" id="journal"></div></section>
 
@@ -395,7 +407,7 @@ function lib(){
  let r=ALL.filter(f=>cat==='tout'||(cat==='fav'?st.fav.includes(f.id):f.c===cat));
  if(q)r=r.filter(f=>q.split(/\s+/).every(w=>IDX[f.id].includes(w)));
  document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
- $('count').textContent=r.length+' fiche'+(r.length>1?'s':'');
+ $('count').textContent=r.length+(r.length>1?' fiches':' fiche');
  $('list').innerHTML=r.length?r.map(card).join(''):'<div class="card muted">'+(cat==='fav'?'Touchez ☆ dans une fiche pour la retrouver ici.':'Aucune fiche ne correspond. Essayez un autre mot.')+'</div>'}
 $('q').addEventListener('input',lib);
 
@@ -430,7 +442,7 @@ function journal(){
  '<div class="card"><div class="day"><button id="jp" aria-label="Jour précédent">‹</button><b>'+(jo===0?'Aujourd’hui':esc(fmtDay(k)))+'</b><button id="jn" aria-label="Jour suivant" '+(jo>=0?'disabled style="opacity:.35"':'')+'>›</button></div>'+
  JS.map((s,i)=>'<div class="sc"><span>'+esc(s)+'</span><div class="g" role="group" aria-label="'+esc(s)+'">'+[0,1,2,3].map(v=>'<button data-s="'+i+'" data-v="'+v+'" aria-pressed="'+(e.s[i]===v)+'">'+v+'</button>').join('')+'</div></div>').join('')+
  '<label style="display:block;margin-top:12px;font-weight:700">Notes du jour<textarea id="jnote" placeholder="Stress, repas, activité, émotions, règles…">'+esc(e.n||'')+'</textarea></label><div class="saved" id="jsv"></div></div>'+
- '<div class="card"><h2>Mes 4 dernières semaines</h2><p class="muted" style="margin:0 0 6px">'+filled+' jour'+(filled>1?'s':'')+' noté'+(filled>1?'s':'')+' sur 28.</p><div class="legend"><span><i style="background:'+C[0]+'"></i>non noté</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
+ '<div class="card"><h2>Mes 4 dernières semaines</h2><p class="muted" style="margin:0 0 6px">'+filled+(filled>1?' jours':' jour')+' noté'+(filled>1?'s':'')+' sur 28.</p><div class="legend"><span><i style="background:'+C[0]+'"></i>non noté</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
  JS.map((s,i)=>'<div class="r"><span title="'+esc(s)+'">'+esc(s)+'</span>'+days.map(d=>{const v=st.j[d]&&st.j[d].s[i];return'<i style="background:'+C[v==null?0:v+1]+'"></i>'}).join('')+'</div>').join('')+'</div>'+
  (avg.length?'<h3 style="margin:14px 0 4px">Vos signes les plus présents</h3><ul class="cl">'+avg.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x.s)+'</span><span class="muted" style="font-weight:700">'+x.a.toFixed(1).replace('.',',')+' / 3</span></li>').join('')+'</ul>':'')+'</div>'+
  '<div class="card"><h2>Mes observations</h2><p class="muted" style="margin:0 0 8px">À relire après 4 semaines, comme dans le livre.</p>'+
@@ -807,7 +819,7 @@ function cuisine(){
   $('cuisine').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Cuisine</h2>'+seg+
   '<p class="muted" style="margin:0 0 12px">Les épices et condiments de nos marchés, ce que la science en sait vraiment, et les recettes où les utiliser.</p>'+
   '<div class="card mist"><h2 style="font-size:18px">Comment lire le niveau de preuve</h2><ul class="cl nvl">'+Object.entries(NV).map(([k,v])=>'<li><span class="nv '+k+'">'+esc(v[0])+'</span><span>'+esc(v[1])+'</span></li>').join('')+'</ul><p class="muted" style="margin:8px 0 0;font-size:14px">Beaucoup d’épices africaines sont encore peu étudiées chez l’humain. Utilisées en cuisine, elles parfument sans sel ni gras ajouté : c’est déjà un bénéfice.</p></div>'+
-  '<div class="rgrid">'+SP.map(s=>'<button class="rc" data-sp="'+s.id+'"><img class="th ct" src="'+IMG('SP-'+s.id)+'" alt="" loading="lazy" width="120" height="96"><span><span class="c"><span class="nv '+s.n+'">'+esc(NV[s.n][0])+'</span>'+(SPR[s.id].length?' · '+SPR[s.id].length+' recette'+(SPR[s.id].length>1?'s':''):'')+'</span><h3>'+esc(s.t)+'</h3><span class="muted">'+esc(s.r)+'</span></span></button>').join('')+'</div>'+
+  '<div class="rgrid">'+SP.map(s=>'<button class="rc" data-sp="'+s.id+'"><img class="th ct" src="'+IMG('SP-'+s.id)+'" alt="" loading="lazy" width="120" height="96"><span><span class="c"><span class="nv '+s.n+'">'+esc(NV[s.n][0])+'</span>'+(SPR[s.id].length?' · '+SPR[s.id].length+(SPR[s.id].length>1?' recettes':' recette'):'')+'</span><h3>'+esc(s.t)+'</h3><span class="muted">'+esc(s.r)+'</span></span></button>').join('')+'</div>'+
   '<p class="note">Ces informations ne remplacent pas un avis médical. Les études citées portent souvent sur des extraits concentrés, plus forts que les quantités utilisées en cuisine.</p>';
   return}
  const R=RC.filter(r=>rk==='tout'||r.k===rk);
@@ -819,7 +831,7 @@ function cuisine(){
 function recipe(id){
  const r=RC.find(x=>x.id===id);if(!r)return;open=null;
  const sps=SP.filter(s=>SPR[s.id].includes(r));
- $('rda').innerHTML='<div class="rpic">'+(r.ph===0?pic(r,true):'<img src="'+IMG(r.id)+'" alt="'+esc(r.t)+'" width="1200" height="800">')+'</div><div class="src">'+esc(RK[r.k])+' · '+r.m+' min · '+r.p+' portion'+(r.p>1?'s':'')+(r.rg?' · '+esc(r.rg):'')+'</div><h1 id="rdt">'+esc(r.t)+'</h1><p class="lead">'+esc(r.b)+'</p><h2 class="rh">Ingrédients</h2><ul class="cl">'+r.i.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h2 class="rh">Préparation</h2><ol class="steps">'+r.e.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="call"><p><b>Le conseil</b> · '+esc(r.tip)+'</p></div>'+
+ $('rda').innerHTML='<div class="rpic">'+(r.ph===0?pic(r,true):'<img src="'+IMG(r.id)+'" alt="'+esc(r.t)+'" width="1200" height="800">')+'</div><div class="src">'+esc(RK[r.k])+' · '+r.m+' min · '+r.p+(r.p>1?' portions':' portion')+(r.rg?' · '+esc(r.rg):'')+'</div><h1 id="rdt">'+esc(r.t)+'</h1><p class="lead">'+esc(r.b)+'</p><h2 class="rh">Ingrédients</h2><ul class="cl">'+r.i.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h2 class="rh">Préparation</h2><ol class="steps">'+r.e.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="call"><p><b>Le conseil</b> · '+esc(r.tip)+'</p></div>'+
  (sps.length?'<h2 class="rh">Les épices de cette recette</h2><div class="spl">'+sps.map(s=>'<button class="chip" data-sp="'+s.id+'">'+esc(s.t)+'</button>').join('')+'</div>':'');
  $('rdf').style.visibility='hidden';$('rd').classList.add('on');$('rd').scrollTop=0;
  if(location.hash!=='#recette-'+id)history.pushState(null,'','#recette-'+id)}
@@ -850,7 +862,7 @@ function bouger(){
  '<nav class="chips" aria-label="Jour">'+JOURS.map((j,k)=>'<button class="chip" data-sk="'+k+'" aria-pressed="'+(k===i)+'">'+j+(k===di?' · auj.':'')+'</button>').join('')+'</nav>'+
  '<div class="card prof"><div class="k">'+(i===di?'Séance du jour':'Séance du '+['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'][i])+' · '+Math.round(secs(S)/60)+' min</div><h2>'+esc(S.t)+'</h2><p>'+esc(S.d)+'</p><button class="btn o" data-gs="'+i+'">'+(i===di&&td?'Refaire la séance':'Commencer la séance')+'</button></div>'+
  '<div class="card"><h2>Le déroulé</h2><p class="muted" style="margin:0 0 6px">Touchez un exercice pour voir comment le faire.</p>'+S.s.map(([x,t])=>'<details class="exd"><summary><span><b>'+esc(EX[x].t)+'</b><small>'+esc(EX[x].z)+'</small></span><span class="muted">'+dur(t)+'</span></summary><ol class="steps">'+EX[x].d.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol><p class="adapt"><b>Adapter</b> · '+esc(EX[x].a)+'</p></details>').join('')+'</div>'+
- '<div class="card"><h2>Mon suivi</h2><p class="muted" style="margin:0 0 8px">'+done+' séance'+(done>1?'s':'')+' sur les 28 derniers jours'+(streak>1?' · '+streak+' jours d’affilée':'')+'.</p><div class="mvg">'+days.map(d=>'<i title="'+esc(fmtDay(d))+'" class="'+(st.mv[d]?'on':'')+(d===today()?' td':'')+'"></i>').join('')+'</div>'+
+ '<div class="card"><h2>Mon suivi</h2><p class="muted" style="margin:0 0 8px">'+done+(done>1?' séances':' séance')+' sur les 28 derniers jours'+(streak>1?' · '+streak+' jours d’affilée':'')+'.</p><div class="mvg">'+days.map(d=>'<i title="'+esc(fmtDay(d))+'" class="'+(st.mv[d]?'on':'')+(d===today()?' td':'')+'"></i>').join('')+'</div>'+
  (td?'<p style="margin:10px 0 0;font-weight:700;color:var(--g)">Séance faite aujourd’hui. Bravo.</p>':'<button class="btn alt" id="mvd" style="margin-top:12px">J’ai bougé 30 minutes aujourd’hui</button>')+'</div>'+
  '<div class="card mist"><h2>Pourquoi bouger, en 4 points</h2>'+BOUGER_ESS.map((e,k)=>'<details class="ess"'+(k<1?' open':'')+'><summary><b>'+(k+1)+'</b>'+esc(e.t)+'</summary><p>'+esc(e.d)+'</p><small>Source : '+esc(e.s)+'</small></details>').join('')+'</div>'+
  '<div class="card" style="border-color:var(--t)"><h2>Avant de commencer</h2><ul class="cl"><li>Demandez l’avis de votre médecin si vous avez une maladie du cœur, une tension mal contrôlée, une ostéoporose avec fracture ou des douleurs articulaires importantes.</li><li>Arrêtez-vous en cas de douleur dans la poitrine, d’essoufflement inhabituel, de vertige ou de douleur vive.</li><li>Buvez de l’eau, portez des chaussures stables, aérez la pièce : l’effort peut déclencher une bouffée de chaleur.</li><li>Les premiers jours, faites la moitié des répétitions. Le corps progresse vite.</li></ul></div>'+
@@ -935,7 +947,7 @@ function accSend(){
  if(dem.some(d=>d[0]==='rappel')&&t.replace(/\D/g,'').length<8)return say(1,'Pour être rappelée, indiquez votre numéro de téléphone ou WhatsApp.');
  if(!$('a-r').checked)return say(1,'Merci de cocher la case d’accord pour qu’Angélique puisse vous répondre.');
  st.prof={p,e,t,v};
- const L=['Source : appli Mafo'];
+ const L=['Source : appli Mafo','Langue : '+window.MAFO_LANG];
  if(dem.length)L.push('Demande : '+dem.map(d=>d[1]).join(', '));
  if(t)L.push('Téléphone/WhatsApp : '+t);if(v)L.push('Ville : '+v);
  L.push('Nouvelles par e-mail : '+($('a-o').checked?'oui':'non'));
@@ -1041,7 +1053,7 @@ function rdv(id){
  const b=$('r-s');if(b)b.onclick=()=>{const m=$('r-msg'),say=(c,x)=>{m.textContent=x;m.style.color=c?'var(--t)':'var(--g)'};const p=$('r-p').value.trim(),em=$('r-e').value.trim(),t=$('r-t').value.trim();
   if(!p)return say(1,'Merci d’indiquer votre prénom.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return say(1,'Merci de vérifier votre adresse e-mail.');if(!$('r-r').checked)return say(1,'Merci de cocher la case d’accord.');
   st.prof=Object.assign({},st.prof||{},{p,e:em,t});st.ins=st.ins||{};
-  const d={EMAIL:em,PRENOM:p,NOM:'',MESSAGE:['Source : appli Mafo','Inscription : '+(AGT[e.type]||'')+' « '+e.titre+' » le '+agDate(e,true),t?'Téléphone/WhatsApp : '+t:''].filter(Boolean).join(' | '),email_address_check:'',locale:'fr'};
+  const d={EMAIL:em,PRENOM:p,NOM:'',MESSAGE:['Source : appli Mafo','Langue : '+window.MAFO_LANG,'Inscription : '+(AGT[e.type]||'')+' « '+e.titre+' » le '+agDate(e,true),t?'Téléphone/WhatsApp : '+t:''].filter(Boolean).join(' | '),email_address_check:'',locale:'fr'};
   if(!navigator.onLine){st.pend=(st.pend||[]).concat([d]);st.ins[id]=1;save();rdv(id);return}
   b.disabled=true;say(0,'Envoi…');accPost(d).then(()=>{st.ins[id]=1;save();rdv(id);try{fetch('https://mussima.goatcounter.com/count?e=true&p=mafo-inscription-'+encodeURIComponent(id)+'&rnd='+Math.random(),{mode:'no-cors'}).catch(()=>{})}catch(x){}}).catch(()=>{st.pend=(st.pend||[]).concat([d]);st.ins[id]=1;save();rdv(id)})};
  $('rdf').style.visibility='hidden';$('rd').classList.add('on');$('rd').scrollTop=0;
@@ -1170,5 +1182,12 @@ if(ls('gc-'+A+'-day')!==day)send(A+'-actif-jour-'+ctx,function(){ls('gc-'+A+'-da
 if(ls('gc-'+A+'-mon')!==mon)send(A+'-actif-mois-'+ctx,function(){ls('gc-'+A+'-mon',mon)});
 })();
 </script>
+<script>(function(){var b=document.getElementById('lgbtn'),m=document.getElementById('lgm'),cur=window.MAFO_LANG;
+if(window.MAFO_OFFLINE){b.hidden=true;return}
+document.getElementById('lgcur').textContent=cur.toUpperCase();
+m.querySelectorAll('[data-lang]').forEach(function(x){if(window.MAFO_LANGS.indexOf(x.dataset.lang)<0)x.hidden=true;if(x.dataset.lang===cur)x.setAttribute('aria-current','true');x.onclick=function(){var c=x.dataset.lang;try{localStorage.setItem('mafo-lang',c)}catch(e){}if(c===cur){m.hidden=true;return}location.href=(c==='fr'?'index.html':'index-'+c+'.html')+location.hash}});
+b.onclick=function(e){e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))};
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}});
+if(cur!=='fr'){var n=document.getElementById('aunote');if(n)n.hidden=false}})();</script>
 </body>
 </html>
