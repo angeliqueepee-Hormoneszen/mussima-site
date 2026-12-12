@@ -1,0 +1,25 @@
+{
+ "name": "Mafo, manhajar menopause",
+ "short_name": "Mafo",
+ "description": "Perimenopause da menopause: bita, takardu, littafin bin diddigi, girke-girken Afirka, kayan yaji, atisaye da jerin sauti. Daga Angélique Epee, masaniyar maganin halitta.",
+ "lang": "ha",
+ "start_url": "./index-ha.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F7F3EA",
+ "theme_color": "#1B3D33",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
