@@ -141,6 +141,8 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1px solid var(--li
 .hm .r{display:grid;grid-template-columns:7.5em repeat(28,minmax(0,1fr));gap:2px;align-items:center}
 .hm .r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-weight:600}
 .hm .r i{display:block;aspect-ratio:1;border-radius:3px;background:var(--chip)}
+.sc button[data-tv="0"][aria-pressed=true]{background:#A9BDA9;color:#26332E}.sc button[data-tv="1"][aria-pressed=true]{background:#D0B47C;color:#26332E}.sc button[data-tv="2"][aria-pressed=true]{background:#B8735D}.sc button[data-tv="3"][aria-pressed=true]{background:#7e3f2d}
+.axh{font-size:15px;margin:16px 0 4px;color:var(--t);font-family:inherit}
 .saved{font-size:14px;color:var(--g);font-weight:700;min-height:20px}
 /* conseils */
 .dom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
@@ -351,7 +353,7 @@ const ICON={
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','Inicio'],['suivi','Mi seguimiento'],['savoirs','Aprender'],['vitalite','Vitalidad'],['communaute','Comunidad'],['hommes','Para él']];
-const GROUPS={suivi:[['bilan','Evaluación'],['journal','Diario']],savoirs:[['fiches','Fichas'],['ecouter','Escuchar'],['conseils','Consejos']],vitalite:[['cuisine','Cocina'],['bouger','Moverse']]};
+const GROUPS={suivi:[['bilan','Evaluación'],['journal','Mis 90 días']],savoirs:[['fiches','Fichas'],['ecouter','Escuchar'],['conseils','Consejos']],vitalite:[['cuisine','Cocina'],['bouger','Moverse']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -429,35 +431,159 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
-/* ---------- Journal ---------- */
-const JS=['Sofocos','Sudores nocturnos','Trastornos del sueño','Cansancio, falta de energía','Humor bajo','Irritabilidad, ansiedad','Niebla mental','Dolores articulares','Sequedad vaginal','Bajada de la libido','Palpitaciones','Retención de líquidos'];
-let jo=0;
+/* ---------- Mes 90 jours : suivi des symptômes ---------- */
+const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
+const SY=[
+ {k:'bouf',a:'chaleur',t:'Sofocos'},{k:'sueur',a:'chaleur',t:'Sudores nocturnos'},{k:'palpi',a:'chaleur',t:'Palpitaciones'},
+ {k:'endor',a:'sommeil',t:'Dificultad para dormirse'},{k:'reveil',a:'sommeil',t:'Despertares nocturnos'},{k:'fatig',a:'sommeil',t:'Cansancio al despertar'},{k:'coup',a:'sommeil',t:'Bajón de energía durante el día'},
+ {k:'irrit',a:'emotions',t:'Irritabilidad'},{k:'anx',a:'emotions',t:'Ansiedad'},{k:'humeur',a:'emotions',t:'Humor bajo'},{k:'saute',a:'emotions',t:'Cambios de humor'},
+ {k:'brouil',a:'tete',t:'Niebla mental'},{k:'memo',a:'tete',t:'Lagunas de memoria'},
+ {k:'artic',a:'corps',t:'Dolores articulares'},{k:'muscl',a:'corps',t:'Dolores musculares'},{k:'migr',a:'corps',t:'Dolores de cabeza'},{k:'peau',a:'corps',t:'Piel seca o picor'},{k:'cheveu',a:'corps',t:'Caída del cabello'},
+ {k:'ballon',a:'digestion',t:'Hinchazón abdominal'},{k:'transit',a:'digestion',t:'Tránsito intestinal alterado'},{k:'fringale',a:'digestion',t:'Antojos de dulce'},{k:'ventre',a:'digestion',t:'Aumento de peso en el vientre'},{k:'reten',a:'digestion',t:'Retención de líquidos'},
+ {k:'sech',a:'intime',t:'Sequedad vaginal'},{k:'desir',a:'intime',t:'Menos deseo'},{k:'fuite',a:'intime',t:'Pérdidas de orina o ganas urgentes'},{k:'infect',a:'intime',t:'Infecciones íntimas o urinarias'},
+ {k:'irreg',a:'cycle',t:'Reglas irregulares'},{k:'abond',a:'cycle',t:'Reglas abundantes'},{k:'seins',a:'cycle',t:'Pechos doloridos'}];
+const SYB=Object.fromEntries(SY.map(s=>[s.k,s]));
+const AX=[
+ {k:'chaleur',te:'alim',t:'Calor',p:'Empiece por la alimentación: menos desencadenantes (café por la tarde, alcohol, azúcar, platos muy picantes), más semillas de lino, soja fermentada y agua tibia.',dk:'nutrition',f:['S00','S01','L26']},
+ {k:'sommeil',te:'phys',t:'Sueño y energía',p:'Empiece por el ritmo: acostarse a la misma hora, cena ligera antes de las 20 h, sin pantallas por la noche, luz del día por la mañana.',dk:'sommeil',f:['S02','S03','L27']},
+ {k:'emotions',te:'psy',t:'Emociones',p:'Empiece por calmar el sistema nervioso: respiración lenta, caminar, hablar con una persona de confianza, plantas calmantes.',dk:'stress',f:['S04','S06','L33']},
+ {k:'tete',te:'psy',t:'Concentración',p:'Empiece por nutrir el cerebro: sueño, pescado azul, glucemia estable, listas y pausas de verdad.',dk:'nutrition',f:['S05','L29']},
+ {k:'corps',te:'phys',t:'Cuerpo y piel',p:'Empiece por el movimiento: 30 minutos al día, fortalecimiento muscular, estiramientos, masajes con aceites vegetales.',go:'bouger',f:['S09','S11','L40']},
+ {k:'digestion',te:'alim',t:'Digestión y peso',p:'Empiece por el plato: proteínas en cada comida, verduras y fibra, menos azúcar, comidas a horas regulares.',dk:'nutrition',f:['S07','S16','L23']},
+ {k:'intime',te:'int',t:'Íntimo y urinario',p:'Empiece por el bienestar íntimo: cuidados naturales, hidratación, diálogo en pareja y consulta médica si la molestia persiste.',f:['S13','S14','L79']},
+ {k:'cycle',te:'int',t:'Ciclo',p:'Empiece por observar sus reglas, haga controlar su nivel de hierro y prevea una revisión médica si son muy abundantes.',f:['L01','L04','L94']}];
+const AXB=Object.fromEntries(AX.map(a=>[a.k,a]));
+const TE={alim:'Tendencia alimentaria',psy:'Tendencia psicoemocional',phys:'Tendencia física',int:'Tendencia hormonal e íntima'};
+const CX=[['cafe','Café por la tarde'],['alcool','Alcohol'],['sucre','Azúcar o picoteo'],['epice','Comida picante o copiosa'],['stress','Día estresante'],['sport','Actividad física'],['nuit','Noche corta'],['regles','Regla']];
+const RF=[['sang','Sangrado cuando sus reglas se habían detenido hace 12 meses o más'],['abond','Reglas muy abundantes (protección cambiada cada hora) o gran agotamiento'],['poitr','Dolor u opresión en el pecho, falta de aire inusual'],['sein','Un bulto o un cambio inusual en un pecho'],['noir','Pensamientos oscuros o ganas de no seguir viviendo']];
+const MRS=[['bouf','sueur'],['palpi'],['endor','reveil'],['humeur'],['irrit'],['anx'],['fatig','coup','brouil'],['desir'],['fuite'],['sech'],['artic','muscl']];
+const MS=[7,30,60,90];
+st.t=st.t||{s0:null,top:[],d:{},w:{},rf:{}};const T=st.t;
+if(!T.mig){const OLD=['bouf','sueur','reveil','fatig','humeur','anx','brouil','artic','sech','desir','palpi','reten'];
+ Object.entries(st.j||{}).forEach(([k,e])=>{const s={};Object.entries(e.s||{}).forEach(([i,v])=>{if(OLD[i])s[OLD[i]]=v});if(Object.keys(s).length||e.n)T.d[k]={s,x:[],n:e.n||''}});T.mig=1;save()}
+const kd=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const dd=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const addK=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tDay=()=>T.s0?dd(T.s0,today())+1:0;
+const tWk=()=>Math.floor((tDay()-1)/7);
+const has=k=>T.d[k]&&Object.keys(T.d[k].s).length>0;
+const dAvg=k=>{if(!has(k))return null;const v=T.top.map(x=>T.d[k].s[x]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+function tStreak(){if(!T.s0)return 0;let k=has(today())?today():addK(today(),-1),n=0,gap=0;
+ while(dd(T.s0,k)>=0){if(has(k)){n++;gap=0}else if(++gap>1)break;k=addK(k,-1)}return n}
+const axPct=s=>Object.fromEntries(AX.map(a=>{const it=SY.filter(x=>x.a===a.k);return[a.k,Math.round(it.reduce((p,x)=>p+(s[x.k]||0),0)/(3*it.length)*100)]}));
+const wAt=n=>{const ks=Object.keys(T.w).map(Number).filter(x=>x<=n).sort((a,b)=>b-a);return ks.length?T.w[ks[0]]:null};
+const mrs=s=>{const v=Math.round(MRS.reduce((p,g)=>p+Math.max(...g.map(x=>s[x]||0))*4/3,0));return[v,v<=4?'Signos ausentes o muy leves':v<=8?'Signos leves':v<=16?'Signos moderados':'Signos marcados']};
+function infl(upto){const days=Object.keys(T.d).filter(k=>T.s0&&dd(T.s0,k)>=0&&(!upto||dd(k,upto)>=0)&&dAvg(k)!=null);const out=[];
+ CX.forEach(c=>{const a=days.filter(k=>(T.d[k].x||[]).includes(c[0])).map(dAvg),b=days.filter(k=>!(T.d[k].x||[]).includes(c[0])).map(dAvg);
+  if(a.length<3||b.length<3)return;const m=x=>x.reduce((p,y)=>p+y,0)/x.length,df=m(a)-m(b);if(Math.abs(df)>=.3)out.push([c[1],df])});
+ return out.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))}
+function alerts(){const out=RF.filter(r=>Object.values(T.rf||{}).some(w=>w[r[0]])).map(r=>r[1]);
+ const ks=Object.keys(T.w).map(Number).sort((a,b)=>b-a),l=T.w[ks[0]],p=T.w[ks[1]];
+ if(l&&l.s.palpi===3)out.push('Palpitaciones intensas');
+ if(l&&p&&l.s.humeur===3&&p.s.humeur===3)out.push('Ánimo muy bajo desde hace más de dos semanas');
+ if(l&&l.s.abond===3)out.push('Reglas muy abundantes');
+ return[...new Set(out)]}
+const n1=v=>v.toFixed(1).replace('.',',');
+let tv='main',jo=0,ob={},sel=[],wk={},rfw={},rst=0;
+const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" role="group" aria-label="'+esc(s.t)+'">'+[0,1,2,3].map(x=>'<button data-ts="'+s.k+'" data-tv="'+x+'" data-tm="'+m+'" aria-pressed="'+(v===x)+'">'+x+'</button>').join('')+'</div></div>';
+const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
+const SCL='<p class="muted" style="margin:0 0 6px">0 = ausente, 1 = leve, 2 = moderado, 3 = intenso.</p>';
 function journal(){
- const k=dayKey(jo),e=st.j[k]||{s:{},n:''};
- const days=[...Array(28)].map((_,i)=>dayKey(i-27));
- const filled=days.filter(d=>st.j[d]).length;
- const avg=JS.map((s,i)=>{const v=days.map(d=>st.j[d]&&st.j[d].s[i]).filter(x=>x!=null);return{s,i,a:v.length?v.reduce((p,x)=>p+x,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
- const C=['var(--chip)','#A9BDA9','#D0B47C','#B8735D','#7e3f2d'];
- $('journal').innerHTML='<h2 style="font-size:26px;margin:4px 0 4px">Mi diario de transición</h2><p class="muted" style="margin:0 0 12px">Cada noche, en 2 minutos, anote la intensidad de cada señal. 0 = ausente, 1 = leve, 2 = moderada, 3 = intensa.</p>'+
- '<div class="card"><div class="day"><button id="jp" aria-label="Jour précédent">‹</button><b>'+(jo===0?'Hoy':esc(fmtDay(k)))+'</b><button id="jn" aria-label="Día siguiente" '+(jo>=0?'disabled style="opacity:.35"':'')+'>›</button></div>'+
- JS.map((s,i)=>'<div class="sc"><span>'+esc(s)+'</span><div class="g" role="group" aria-label="'+esc(s)+'">'+[0,1,2,3].map(v=>'<button data-s="'+i+'" data-v="'+v+'" aria-pressed="'+(e.s[i]===v)+'">'+v+'</button>').join('')+'</div></div>').join('')+
- '<label style="display:block;margin-top:12px;font-weight:700">Notas del día<textarea id="jnote" placeholder="Estrés, comidas, actividad, emociones, regla…">'+esc(e.n||'')+'</textarea></label><div class="saved" id="jsv"></div></div>'+
- '<div class="card"><h2>Mis últimas 4 semanas</h2><p class="muted" style="margin:0 0 6px">'+filled+(filled>1?' días':' día')+' anotado'+(filled>1?'s':'')+' de 28.</p><div class="legend"><span><i style="background:'+C[0]+'"></i>sin anotar</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
- JS.map((s,i)=>'<div class="r"><span title="'+esc(s)+'">'+esc(s)+'</span>'+days.map(d=>{const v=st.j[d]&&st.j[d].s[i];return'<i style="background:'+C[v==null?0:v+1]+'"></i>'}).join('')+'</div>').join('')+'</div>'+
- (avg.length?'<h3 style="margin:14px 0 4px">Sus señales más presentes</h3><ul class="cl">'+avg.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x.s)+'</span><span class="muted" style="font-weight:700">'+x.a.toFixed(1).replace('.',',')+' / 3</span></li>').join('')+'</ul>':'')+'</div>'+
+ const J=$('journal');
+ if(!T.s0){
+  if(tv==='top')return tTop(true);
+  J.innerHTML='<div class="card prof"><div class="k">Mis 90 días</div><h2>Comprender lo que pasa en su cuerpo</h2><p>20 segundos al día para sus 5 signos principales, 2 minutos a la semana para la lista completa. Mini balances los días 7, 30 y 60, y su balance completo el día 90: su tendencia (alimentaria, psicoemocional, física u hormonal) y por dónde empezar sus cuidados.</p><p style="margin:0;font-size:14px">Sus respuestas se quedan en su teléfono.</p></div>'+
+  '<div class="card"><h2>Paso 1 de 2 · ¿Dónde está usted?</h2><p class="muted" style="margin:0 0 6px">Puntúe cada uno de los 30 signos según lo que vive en este momento.</p>'+SCL+fullList(ob,'o')+'<div class="row" style="margin-top:14px"><button class="btn" id="tgo">Continuar</button></div></div>';
+  $('tgo').onclick=()=>{sel=SY.filter(x=>ob[x.k]>0).sort((a,b)=>ob[b.k]-ob[a.k]).slice(0,5).map(x=>x.k);tv='top';journal();scrollTo(0,0)};return}
+ if(tv==='top')return tTop(false);
+ if(tv==='week')return tWeekV();
+ if(tv[0]==='b')return tBilan(+tv.slice(1));
+ const day=tDay(),k=dayKey(jo),e=T.d[k]||{s:{},x:[],n:''},sk=tStreak(),w=tWk(),wd=!!T.w[w],done=MS.filter(m=>day>=m),nx=MS.find(m=>day<m);
+ const days=[...Array(28)].map((_,i)=>dayKey(i-27)),C=['var(--chip)','#A9BDA9','#D0B47C','#B8735D','#7e3f2d'];
+ const all=Object.keys(T.d).filter(x=>dd(T.s0,x)>=0&&dAvg(x)!=null).length,al=alerts(),inf=infl();
+ J.innerHTML='<div class="card prof"><div class="k">Mis 90 días</div><h2>'+esc(day>90?'Sus 90 días han terminado':fm('Día {0} de 90',day))+'</h2><div class="prog" style="margin:4px 0 8px"><i style="width:'+Math.min(100,day/90*100)+'%"></i></div><p style="margin:0">'+esc(fm(sk===1?'Racha: {0} día':'Racha: {0} días',sk))+' · <span style="font-size:14px">'+esc('Un día olvidado no rompe su racha.')+'</span></p></div>'+
+ (al.length?alertCard(al):'')+
+ '<div class="card"><div class="day"><button id="jp" aria-label="Día anterior" '+(dd(T.s0,dayKey(jo-1))<0?'disabled style="opacity:.35"':'')+'>‹</button><b>'+(jo===0?'Hoy':esc(fmtDay(k)))+'</b><button id="jn" aria-label="Día siguiente" '+(jo>=0?'disabled style="opacity:.35"':'')+'>›</button></div>'+SCL+
+ T.top.map(x=>scRow(SYB[x],e.s[x],'d')).join('')+
+ '<h3 class="axh">Lo que marcó el día</h3><div class="row" style="gap:8px">'+CX.map(c=>'<button class="chip" data-cx="'+c[0]+'" aria-pressed="'+(e.x||[]).includes(c[0])+'">'+esc(c[1])+'</button>').join('')+'</div>'+
+ '<label style="display:block;margin-top:12px;font-weight:700">Notas del día<textarea id="jnote" placeholder="Comidas, emociones, acontecimientos…">'+esc(e.n||'')+'</textarea></label><div class="saved" id="jsv"></div><button class="btn alt" id="ttop" style="margin-top:4px">Cambiar mis 5 signos</button></div>'+
+ '<div class="card"><div class="qth">'+esc(fm('Semana {0}',w+1))+'</div>'+(wd?'<p style="font-weight:600;margin:4px 0 8px">'+esc('Su revisión semanal está hecha ✓')+'</p><button class="btn alt" id="twk">Modificarla</button>':'<h2 style="margin:4px 0 6px">Su revisión semanal</h2><p class="muted" style="margin:0 0 10px">2 minutos para puntuar los 30 signos: es lo que hace aparecer su tendencia.</p><button class="btn" id="twk">Hacer mi revisión</button>')+'</div>'+
+ '<div class="card"><h2>Mis balances</h2>'+(done.length?'<div class="row">'+done.map(m=>'<button class="btn'+(m===done[done.length-1]?'':' alt')+'" data-tb="'+m+'">'+esc(m===90?'Balance de los 90 días':fm('Balance del día {0}',m))+'</button>').join('')+'</div>':'')+(nx?'<p class="muted" style="margin:10px 0 0">'+esc(nx-day===1?fm(nx===90?'Su balance completo llega mañana.':'Próximo balance mañana, el día {0}.',nx):fm(nx===90?'Su balance completo llega el día 90, dentro de {0} días.':'Próximo balance el día {1}, dentro de {0} días.',nx-day,nx))+'</p>':'')+'</div>'+
+ '<div class="card"><h2>Mis últimas 4 semanas</h2><p class="muted" style="margin:0 0 6px">'+esc(fm('Días anotados: {0}',all))+'</p><div class="legend"><span><i style="background:'+C[0]+'"></i>sin anotar</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
+ T.top.map(x=>'<div class="r"><span title="'+esc(SYB[x].t)+'">'+esc(SYB[x].t)+'</span>'+days.map(d=>{const v=T.d[d]&&T.d[d].s[x];return'<i style="background:'+C[v==null?0:v+1]+'"></i>'}).join('')+'</div>').join('')+'</div>'+curve()+'</div>'+
+ (inf.length?'<div class="card"><h2>Lo que parece influir en sus signos</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>Mis observaciones</h2><p class="muted" style="margin:0 0 8px">Para releer al cabo de 4 semanas, como en el libro.</p>'+
  [['f','Los factores que parecen empeorar mis síntomas'],['m','Los factores que parecen mejorarlos'],['p','Lo que quiero explorar o comentar con un profesional']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">Copiar un resumen para mi consulta</button><button class="btn alt" data-acc="consult" data-join="1">Enviar a Angélique</button></div><div class="saved" id="jcs"></div></div>';
- $('jp').onclick=()=>{jo--;journal()};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
- $('jnote').oninput=ev=>{const k=dayKey(jo);st.j[k]=st.j[k]||{s:{},n:''};st.j[k].n=ev.target.value;save();$('jsv').textContent='Guardado'};
+ '<div class="row"><button class="btn" id="jcopy">Copiar un resumen para mi consulta</button><button class="btn alt" data-acc="consult" data-join="1">Enviar a Angélique</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">Empezar un nuevo ciclo de 90 días</button></div>';
+ $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
+ $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='Guardado'};
  document.querySelectorAll('[data-o]').forEach(t=>t.oninput=()=>{st.obs[t.dataset.o]=t.value;save()});
- $('jcopy').onclick=async()=>{
-  const q=st.quiz;let txt='Resumen de seguimiento: '+new Date().toLocaleDateString('es-ES')+'\n';
-  if(q){const tot=q.a.reduce((s,x)=>s+x,0);txt+='Evaluación: '+QZ.P[tot<=34?0:tot<=49?1:2].n+' ('+tot+'/60), ciclo: '+['regla regular','regla irregular','regla ausente o muy escasa desde hace más de 6 meses'][q.a[0]-1]+'\n'}
-  txt+='Diario: '+filled+' días anotados de 28\n\n';avg.forEach(x=>txt+='- '+x.s+' : '+x.a.toFixed(1).replace('.',',')+'/3 de media\n\n');
-  if(st.obs.f)txt+='Lo que empeora: '+st.obs.f+'\n';if(st.obs.m)txt+='Lo que mejora: '+st.obs.m+'\n';if(st.obs.p)txt+='Mis preguntas: '+st.obs.p+'\n';
-  try{await navigator.clipboard.writeText(txt);$('jcs').textContent='Copiado. Péguelo en un mensaje o en una nota.'}catch(e){$('jcs').textContent='No se puede copiar aquí. Copie a mano sus medias de arriba.'}}}
-function score(i,v){const k=dayKey(jo);st.j[k]=st.j[k]||{s:{},n:''};st.j[k].s[i]=v;save();journal();$('jsv').textContent='Guardado';home()}
+ $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
+ $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
+ $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='Toque otra vez para confirmar';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
+ $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='Copiado. Péguelo en un mensaje o en una nota.'}catch(e){$('jcs').textContent='No se puede copiar aquí. Copie a mano sus medias de arriba.'}}}
+function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>Mostrar pronto a un médico</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('Estos signos requieren una opinión médica, sin esperar al final de sus 90 días.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('Si tiene pensamientos oscuros, hable hoy mismo con un médico o llame a un servicio de urgencias o a una línea de ayuda. No está sola.')+'</p>':'')+'</div>'}
+const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'signos más fuertes (+{0})':'signos más leves (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('Comparación de los días con y sin este factor, en una escala de 0 a 3. Una tendencia, no una prueba.')+'</p>';
+function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
+ for(let i=0;i<n;i++){const v=[...Array(7)].map((_,j)=>dAvg(addK(T.s0,i-j))).filter((x,j)=>x!=null&&i-j>=0);if(v.length)pts.push([i,v.reduce((a,b)=>a+b,0)/v.length])}
+ if(pts.length<2)return'';const W=300,H=90,X=i=>8+i/(Math.max(n-1,1))*(W-16),Y=v=>H-8-v/3*(H-16);
+ return'<h3 class="axh" style="margin-top:16px">Intensidad media de sus 5 signos</h3><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Intensidad media de sus 5 signos"><line x1="8" x2="'+(W-8)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/><line x1="8" x2="'+(W-8)+'" y1="'+Y(3)+'" y2="'+Y(3)+'" stroke="var(--line)" stroke-dasharray="3 3"/><polyline fill="none" stroke="var(--o)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'"/></svg><div class="row muted" style="justify-content:space-between;font-size:13px"><span>'+esc(fm('Día {0}',1))+'</span><span>'+esc(fm('Día {0}',n))+'</span></div>'}
+function tTop(first){
+ const sc=first?ob:(wAt(tWk())||{s:{}}).s,L2=SY.slice().sort((a,b)=>(sc[b.k]||0)-(sc[a.k]||0));
+ $('journal').innerHTML='<div class="card"><h2>'+esc(first?'Paso 2 de 2 · Sus 5 signos del día a día':'Sus 5 signos del día a día')+'</h2><p class="muted" style="margin:0 0 10px">Elija los 5 signos que más le molestan. Los puntuará cada día en 20 segundos.</p><p style="font-weight:700;margin:0 0 8px" id="tcnt">'+esc(fm('{0} de 5 elegidos',sel.length))+'</p><div class="row" style="gap:8px">'+
+ L2.map(x=>'<button class="chip" data-tp="'+x.k+'" aria-pressed="'+sel.includes(x.k)+'">'+esc(x.t)+(sc[x.k]?' · '+sc[x.k]:'')+'</button>').join('')+'</div><div class="row" style="margin-top:14px">'+(first?'<button class="btn alt" id="tbk">‹ Volver</button>':'')+'<button class="btn" id="tok"'+(sel.length?'':' disabled style="opacity:.4"')+'>'+esc(first?'Empezar mis 90 días':'Guardar')+'</button></div></div>';
+ if(first)$('tbk').onclick=()=>{tv='main';journal()};
+ $('tok').onclick=()=>{if(!sel.length)return;T.top=sel.slice(0,5);if(first){T.s0=today();T.w={0:{s:Object.assign({},ob),d:today()}};T.rf={}}tv='main';jo=0;save();journal();home();scrollTo(0,0)}}
+function tWeekV(){const w=tWk();
+ $('journal').innerHTML='<div class="card"><h2>'+esc(fm('Revisión de la semana {0}',w+1))+'</h2><p class="muted" style="margin:0 0 6px">Puntúe cada signo según su semana.</p>'+SCL+fullList(wk,'w')+
+ '<h3 class="axh">Esta semana, ¿ha notado…</h3>'+RF.map(r=>'<label class="sc" style="grid-template-columns:auto minmax(0,1fr);cursor:pointer"><input type="checkbox" data-rf="'+r[0]+'"'+(rfw[r[0]]?' checked':'')+' style="width:22px;height:22px"><span>'+esc(r[1])+'</span></label>').join('')+
+ '<div class="row" style="margin-top:14px"><button class="btn alt" id="tbk">‹ Volver</button><button class="btn" id="tok">Guardar mi revisión</button></div></div>';
+ document.querySelectorAll('[data-rf]').forEach(c=>c.onchange=()=>{rfw[c.dataset.rf]=c.checked});
+ $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
+ $('tok').onclick=()=>{T.w[w]={s:Object.assign({},wk),d:today()};T.rf=T.rf||{};T.rf[w]=Object.fromEntries(Object.entries(rfw).filter(x=>x[1]));save();tv='main';journal();home();scrollTo(0,0)}}
+function tBilan(m){
+ const end=addK(T.s0,m-1),w0=T.w[0]?T.w[0].s:{},lw=wAt(Math.floor(m/7)),last=lw?lw.s:w0,p0=axPct(w0),p1=axPct(last),fin=m===90;
+ const noted=Object.keys(T.d).filter(k=>dd(T.s0,k)>=0&&dd(k,end)>=0&&has(k)).length;
+ const ws=Object.keys(T.w).map(Number).filter(x=>x<=Math.floor(m/7)).map(x=>axPct(T.w[x].s)),pa=Object.fromEntries(AX.map(a=>[a.k,Math.round(ws.reduce((s,x)=>s+x[a.k],0)/Math.max(1,ws.length))])),dom=AX.map(a=>[a,pa[a.k]]).filter(x=>x[1]>=20).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ const av=(a,b)=>{const v=[...Array(b-a+1)].map((_,i)=>dAvg(addK(T.s0,a-1+i))).filter(x=>x!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null};
+ const e0=av(1,7),e1=m>7?av(m-6,m):null,[mv,ml]=mrs(last),inf=infl(end),al=alerts();
+ const col=v=>v<25?'#A9BDA9':v<50?'#D0B47C':'#B8735D';
+ $('journal').innerHTML='<button class="btn alt" id="tbk" style="margin-bottom:12px">‹ Mis 90 días</button>'+
+ '<div class="card prof"><div class="k">'+esc(fm('{0} días anotados de {1}',noted,m))+'</div><h2>'+esc(fin?'Mi balance de los 90 días':fm('Balance del día {0}',m))+'</h2><p style="margin:0">'+esc(dom.length?fm('Su perfil: {0}',TE[dom[0][0].te])+(dom[1]&&dom[1][0].te!==dom[0][0].te?fm(', con un componente {0}',TE[dom[1][0].te].toLowerCase()):'')+'.':'Sus signos siguen siendo leves en todos los ejes. Siga anotando para afinar su perfil.')+'</p></div>'+
+ (al.length?alertCard(al):'')+
+ '<div class="card"><h2>Sus 8 ejes</h2><p class="muted" style="margin:0 0 8px">'+esc(m>7&&lw&&lw!==T.w[0]?'Intensidad al inicio y hoy, en porcentaje del máximo.':'Intensidad inicial, en porcentaje del máximo.')+'</p><div class="bars">'+
+ AX.map(a=>'<div class="bar"><span>'+esc(a.t)+'</span><small>'+(m>7&&lw&&lw!==T.w[0]?p0[a.k]+' % → '+p1[a.k]+' %':p1[a.k]+' %')+'</small><div class="tr"><i style="width:'+Math.max(4,p1[a.k])+'%;background:'+col(p1[a.k])+'"></i></div></div>').join('')+'</div></div>'+
+ (e1!=null&&e0!=null?'<div class="card"><h2>Sus 5 signos del día a día</h2><p style="margin:0">'+esc(fm('Media de la primera semana: {0} de 3. Media de los últimos 7 días: {1} de 3.',n1(e0),n1(e1)))+'</p><p class="muted" style="margin:6px 0 0">'+esc(e1<e0-.2?'Sus signos se alivian. Lo que hace funciona: siga así.':e1>e0+.2?'Sus signos se intensifican. Es una información valiosa: mire qué ha cambiado y hable con un profesional si dura.':'Sus signos están estables por ahora.')+'</p>'+curve(m)+'</div>':'')+
+ dom.map(x=>'<div class="card"><div class="qth">'+esc(TE[x[0].te])+' · '+esc(x[0].t)+' · '+x[1]+' %</div><h2 style="margin:4px 0 6px">Por dónde empezar</h2><p style="margin:0 0 10px">'+esc(x[0].p)+'</p>'+(x[0].go?'<button class="btn alt" data-go="'+x[0].go+'" style="margin-bottom:10px">Mi sesión del día</button>':x[0].dk?'<button class="btn alt" data-go="conseils" data-dk="'+x[0].dk+'" style="margin-bottom:10px">Ver los consejos</button>':'')+x[0].f.filter(id=>byId[id]).slice(0,2).map(id=>card(byId[id])).join('')+'</div>').join('')+
+ (inf.length?'<div class="card"><h2>Lo que parece influir en sus signos</h2>'+inflList(inf)+'</div>':'')+
+ (m>=30?'<div class="card"><h2>Referencia internacional</h2><p style="margin:0">'+esc(fm('Estimación inspirada en la Menopause Rating Scale: {0} de 44, {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">Una escala utilizada por médicos de todo el mundo. Puede enseñarles esta cifra.</p></div>':'')+
+ (fin?'<div class="card mist"><h2 style="font-size:19px">Hablar de su evaluación con Angélique</h2><p class="muted" style="margin:0 0 10px">Su evaluación es un punto de partida. En consulta, Angélique la repasa con usted y construye su plan personalizado (consultas en francés).</p><button class="btn" data-acc="consult" data-join="1">Pedir una consulta</button></div>':'')+
+ '<div class="warn">Este balance describe un perfil, no un diagnóstico. No sustituye la opinión de un médico.</div><div class="row"><button class="btn alt" id="jcopy">Copiar mi balance</button></div><div class="saved" id="jcs"></div>';
+ $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
+ $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='Copiado. Péguelo en un mensaje o en una nota.'}catch(e){$('jcs').textContent='No se puede copiar aquí. Copie a mano sus medias de arriba.'}};
+ scrollTo(0,0)}
+function summary(m){
+ const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='Mafo · Mis 90 días · '+new Date().toLocaleDateString('es-ES')+'\n'+fm('Día {0} de 90',day)+'\n';
+ t+='Por eje:\n\n'+AX.map(a=>'- '+a.t+' : '+p[a.k]+' %').join('\n')+'\n';
+ t+='Signos del día a día:\n\n'+T.top.map(x=>{const v=Object.keys(T.d).filter(k=>T.d[k].s[x]!=null).map(k=>T.d[k].s[x]);return'- '+SYB[x].t+' : '+(v.length?n1(v.reduce((a,b)=>a+b,0)/v.length)+'/3':'–')}).join('\n')+'\n';
+ const [mv,ml]=mrs(s);t+=fm('Estimación inspirada en la Menopause Rating Scale: {0} de 44, {1}.',mv,ml.toLowerCase())+'\n';
+ infl().forEach(x=>t+='- '+x[0]+' : '+fm(x[1]>0?'signos más fuertes (+{0})':'signos más leves (−{0})',n1(Math.abs(x[1])))+'\n');
+ if(st.obs.f)t+='Lo que empeora: '+st.obs.f+'\n';if(st.obs.m)t+='Lo que mejora: '+st.obs.m+'\n';if(st.obs.p)t+='Mis preguntas: '+st.obs.p+'\n';
+ return t}
+function tScore(k,v,m){
+ if(m==='o'){ob[k]=v}else if(m==='w'){wk[k]=v}else{const d=dayKey(jo);T.d[d]=T.d[d]||{s:{},x:[],n:''};T.d[d].s[k]=v;save();home()}
+ const y=scrollY;document.querySelectorAll('[data-ts="'+k+'"][data-tm="'+m+'"]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tv===v));
+ if(m==='d'){journal();const s=$('jsv');if(s)s.textContent='Guardado'}scrollTo(0,y)}
+function tCx(c){const d=dayKey(jo);T.d[d]=T.d[d]||{s:{},x:[],n:''};const x=T.d[d].x=T.d[d].x||[],i=x.indexOf(c);if(i>-1)x.splice(i,1);else x.push(c);save();
+ document.querySelectorAll('[data-cx="'+c+'"]').forEach(b=>b.setAttribute('aria-pressed',x.includes(c)))}
+function tPick(k){const i=sel.indexOf(k);if(i>-1)sel.splice(i,1);else if(sel.length<5)sel.push(k);
+ document.querySelectorAll('[data-tp]').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.tp)));$('tcnt').textContent=fm('{0} de 5 elegidos',sel.length);
+ const o=$('tok');o.disabled=!sel.length;o.style.opacity=sel.length?'':'.4'}
+function homeT(){
+ if(!T.s0)return'<div class="card"><div class="qth">Nuevo · Mis 90 días</div><h2 style="margin:4px 0 6px">Siga sus signos durante 90 días</h2><p class="muted" style="margin:0 0 10px">20 segundos al día. Al cabo de 90 días, su balance completo: su tendencia y por dónde empezar sus cuidados.</p><button class="btn" data-go="journal">Empezar</button></div>';
+ const k=today(),e=T.d[k],nj=e?T.top.filter(x=>e.s[x]!=null).length:0,day=tDay(),wd=!!T.w[tWk()],bm=MS.filter(m=>day>=m).pop();
+ return'<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">'+esc(day>90?'Mis 90 días':fm('Día {0} de 90',Math.max(1,day)))+'</h2><span class="muted" style="font-size:14px;font-weight:600">'+esc(fm(tStreak()===1?'Racha: {0} día':'Racha: {0} días',tStreak()))+'</span></div><p class="muted" style="margin:6px 0 10px">'+esc(fm('{0} de 5 signos anotados hoy',nj))+(wd?'':' · '+esc('Revisión semanal pendiente'))+'</p><div class="row"><button class="btn" data-go="journal">'+(nj?'Completar':'Anotar mi día')+'</button>'+(bm?'<button class="btn alt" data-tb="'+bm+'">'+esc(bm===90?'Balance de los 90 días':fm('Balance del día {0}',bm))+'</button>':'')+'</div></div>'}
 
 /* ---------- Conseils ---------- */
 const DOM=[
@@ -899,11 +1025,11 @@ const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','Una consulta individual','Saber más sobre las consultas'],['rappel','Que me llamen para hablarlo','Que me llamen'],['prog','El programa de grupo «8 semanas»','La aplicación Mafo (menopausia)'],['atelier','Un taller o una conferencia','Organizar un taller (ayuntamiento, asociación, empresa)'],['commu','Unirme a la comunidad WhatsApp Mafo','La aplicación Mafo (menopausia)'],['agenda','Recibir aviso de los próximos talleres y directos','Participar en un taller']];
 let accPre=null,accJoin=false;
 function resume(){
- const q=st.quiz,days=[...Array(28)].map((_,i)=>dayKey(i-27)),filled=days.filter(d=>st.j[d]).length;
- const avg=JS.map((s,i)=>{const v=days.map(d=>st.j[d]&&st.j[d].s[i]).filter(x=>x!=null);return{s,a:v.length?v.reduce((p,x)=>p+x,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
+ const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
+ const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
  if(q){const tot=q.a.reduce((s,x)=>s+x,0);t+='Bilan Mafo : '+QZ.P[tot<=34?0:tot<=49?1:2].n+' ('+tot+'/60), hecha el '+new Date(q.d).toLocaleDateString('es-ES')+'. '}
- if(filled){t+='Diario: '+filled+' días anotados de 28. Señales más presentes: '+avg.slice(0,5).map(x=>x.s+' '+x.a.toFixed(1).replace('.',',')+'/3').join(', ')+'. '}
+ if(filled){t+=fm('Mis 90 días: {0} días anotados. Signos del día a día: ',filled)+''+avg.slice(0,5).map(x=>x.s+' '+x.a.toFixed(1).replace('.',',')+'/3').join(', ')+'. '}
  if(st.obs&&st.obs.p)t+='Mis preguntas: '+st.obs.p;
  return t.trim()}
 function accompagnement(){
@@ -1069,9 +1195,9 @@ function home(){
  const nj=e?Object.keys(e.s).length:0;
  $('home').innerHTML=(q?'<div class="card prof"><div class="k">Su perfil</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">Mi protocolo</button><button class="btn alt" data-go="bilan">Ver mi evaluación</button></div></div>'
   :'<div class="card prof"><div class="k">Primer paso</div><h2 style="font-size:24px">Haga su evaluación en 5 minutos</h2><p>20 preguntas para situar su transición y recibir una primera síntesis personalizada.</p><button class="btn o" data-go="bilan">Empezar la evaluación</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">Acompañamiento</div><p style="font-weight:600;margin:2px 0 8px">¿Prefiere que la guíen personalmente? Angélique la acompaña por videollamada (en francés), esté donde esté, de forma individual o en grupo.</p><div class="row"><button class="btn alt" data-go="accompagnement">Descubrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+'<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Mi diario de hoy</h2><span class="muted" style="font-size:14px;font-weight:600">'+nj+' / 12 señales anotadas</span></div><p class="muted" style="margin:6px 0 10px">2 minutos, cada noche. Al cabo de 4 semanas, aparecen sus tendencias.</p><button class="btn" data-go="journal">'+(nj?'Completar':'Anotar mi día')+'</button></div>'+
+ '<div class="card acc-mini nop"><div><div class="qth">Acompañamiento</div><p style="font-weight:600;margin:2px 0 8px">¿Prefiere que la guíen personalmente? Angélique la acompaña por videollamada (en francés), esté donde esté, de forma individual o en grupo.</p><div class="row"><button class="btn alt" data-go="accompagnement">Descubrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+homeT()+
  '<div class="card"><div class="qth">Gesto del día · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Todos los consejos '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">Moverse · '+(st.mv&&st.mv[k]?'hecho hoy ✓':'30 minutos')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ver mi seguimiento':'Mi sesión de hoy')+'</button></div>')(SE[dIdx()])+(n0=>n0?'<div class="qth" style="margin:4px 0 6px">Próxima cita</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Para él</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ayude a su compañero a entender lo que está viviendo.</p><button class="btn alt" data-go="hommes">Ver la página «Para él»</button></div>'+'<div class="card mist"><div class="qth">Nuevo · Serie de audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausia y renacimiento, el libro en 10 episodios de 4 minutos (en francés)</p><button class="btn alt" data-go="ecouter">Escuchar la serie</button></div>'+
+ (S0=>'<div class="card"><div class="qth">Moverse · '+(st.mv&&st.mv[k]?'hecho hoy ✓':'30 minutos')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ver mi seguimiento':'Mi sesión de hoy')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Próxima cita</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Para él</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ayude a su compañero a entender lo que está viviendo.</p><button class="btn alt" data-go="hommes">Ver la página «Para él»</button></div>'+'<div class="card mist"><div class="qth">Nuevo · Serie de audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausia y renacimiento, el libro en 10 episodios de 4 minutos (en francés)</p><button class="btn alt" data-go="ecouter">Escuchar la serie</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Receta del día</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Ficha del día</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">Mafo es una aplicación Mussima</div><p style="margin:4px 0 10px">Consultas, talleres, libros y directos de Angélique Epee: todo está en la web (en francés).</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visitar mussima.fr</a></div>'}
 
@@ -1167,10 +1293,13 @@ document.addEventListener('click',ev=>{
  const af=ev.target.closest('[data-agf]');if(af){agf=af.dataset.agf;communaute();return}
  const aq=ev.target.closest('[data-acc]');if(aq){accPre=aq.dataset.acc;accJoin=aq.dataset.join==='1';if(location.hash==='#accompagnement')accompagnement();else location.hash='accompagnement';return}
  const o=ev.target.closest('.opt');if(o){answer(+o.dataset.a);return}
- const s=ev.target.closest('[data-s]');if(s){score(+s.dataset.s,+s.dataset.v);return}
+ const ts=ev.target.closest('[data-ts]');if(ts){tScore(ts.dataset.ts,+ts.dataset.tv,ts.dataset.tm);return}
+ const cx=ev.target.closest('[data-cx]');if(cx){tCx(cx.dataset.cx);return}
+ const tp=ev.target.closest('[data-tp]');if(tp){tPick(tp.dataset.tp);return}
+ const tb=ev.target.closest('[data-tb]');if(tb){tv='b'+tb.dataset.tb;if(location.hash==='#journal')journal();else location.hash='journal';return}
  const c=ev.target.closest('[data-cat]');if(c){cat=c.dataset.cat;lib();return}
  const d=ev.target.closest('[data-d]');if(d){dk=d.dataset.d;conseils();return}
- const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
+ const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if($('gsv').classList.contains('on'))$('gsx').click();else if($('rd').classList.contains('on'))$('rdx').click()});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 show();

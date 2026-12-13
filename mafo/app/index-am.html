@@ -141,6 +141,8 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1px solid var(--li
 .hm .r{display:grid;grid-template-columns:7.5em repeat(28,minmax(0,1fr));gap:2px;align-items:center}
 .hm .r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-weight:600}
 .hm .r i{display:block;aspect-ratio:1;border-radius:3px;background:var(--chip)}
+.sc button[data-tv="0"][aria-pressed=true]{background:#A9BDA9;color:#26332E}.sc button[data-tv="1"][aria-pressed=true]{background:#D0B47C;color:#26332E}.sc button[data-tv="2"][aria-pressed=true]{background:#B8735D}.sc button[data-tv="3"][aria-pressed=true]{background:#7e3f2d}
+.axh{font-size:15px;margin:16px 0 4px;color:var(--t);font-family:inherit}
 .saved{font-size:14px;color:var(--g);font-weight:700;min-height:20px}
 /* conseils */
 .dom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
@@ -351,7 +353,7 @@ const ICON={
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','መነሻ'],['suivi','ክትትሌ'],['savoirs','መማር'],['vitalite','ብርታት'],['communaute','ማኅበረሰብ'],['hommes','ለእሱ']];
-const GROUPS={suivi:[['bilan','ግምገማ'],['journal','ማስታወሻ']],savoirs:[['fiches','ገጾች'],['ecouter','ማዳመጥ'],['conseils','ምክሮች']],vitalite:[['cuisine','ምግብ'],['bouger','እንቅስቃሴ']]};
+const GROUPS={suivi:[['bilan','ግምገማ'],['journal','የእኔ 90 ቀናት']],savoirs:[['fiches','ገጾች'],['ecouter','ማዳመጥ'],['conseils','ምክሮች']],vitalite:[['cuisine','ምግብ'],['bouger','እንቅስቃሴ']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -429,35 +431,159 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
-/* ---------- Journal ---------- */
-const JS=['ድንገተኛ ሙቀት','የሌሊት ላብ','የእንቅልፍ ችግሮች','ድካም፣ የኃይል እጥረት','ዝቅተኛ ስሜት','ቁጣ፣ ጭንቀት','የአእምሮ ጭጋግ','የመገጣጠሚያ ሕመም','የብልት መድረቅ','የፍትወት ፍላጎት መቀነስ','የልብ ምት መፍጠን','የውሃ መቋጠር'];
-let jo=0;
+/* ---------- Mes 90 jours : suivi des symptômes ---------- */
+const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
+const SY=[
+ {k:'bouf',a:'chaleur',t:'ድንገተኛ ሙቀት'},{k:'sueur',a:'chaleur',t:'የሌሊት ላብ'},{k:'palpi',a:'chaleur',t:'የልብ ምት መፍጠን'},
+ {k:'endor',a:'sommeil',t:'እንቅልፍ ለመተኛት መቸገር'},{k:'reveil',a:'sommeil',t:'ሌሊት መንቃት'},{k:'fatig',a:'sommeil',t:'ሲነቁ ድካም'},{k:'coup',a:'sommeil',t:'በቀን ውስጥ የኃይል መቀነስ'},
+ {k:'irrit',a:'emotions',t:'ቶሎ መበሳጨት'},{k:'anx',a:'emotions',t:'ጭንቀት'},{k:'humeur',a:'emotions',t:'ዝቅተኛ ስሜት'},{k:'saute',a:'emotions',t:'የስሜት መለዋወጥ'},
+ {k:'brouil',a:'tete',t:'የአእምሮ ጭጋግ'},{k:'memo',a:'tete',t:'የማስታወስ ችግር'},
+ {k:'artic',a:'corps',t:'የመገጣጠሚያ ሕመም'},{k:'muscl',a:'corps',t:'የጡንቻ ህመም'},{k:'migr',a:'corps',t:'ራስ ምታት'},{k:'peau',a:'corps',t:'ደረቅ ቆዳ ወይም ማሳከክ'},{k:'cheveu',a:'corps',t:'የፀጉር መርገፍ'},
+ {k:'ballon',a:'digestion',t:'የሆድ መነፋት'},{k:'transit',a:'digestion',t:'የአንጀት እንቅስቃሴ መዛባት'},{k:'fringale',a:'digestion',t:'የጣፋጭ ምግብ ፍላጎት'},{k:'ventre',a:'digestion',t:'በሆድ አካባቢ ክብደት መጨመር'},{k:'reten',a:'digestion',t:'የውሃ መቋጠር'},
+ {k:'sech',a:'intime',t:'የብልት መድረቅ'},{k:'desir',a:'intime',t:'የፍላጎት መቀነስ'},{k:'fuite',a:'intime',t:'የሽንት መፍሰስ ወይም አስቸኳይ የሽንት ፍላጎት'},{k:'infect',a:'intime',t:'የብልት ወይም የሽንት ቧንቧ ኢንፌክሽን'},
+ {k:'irreg',a:'cycle',t:'መደበኛ ያልሆነ የወር አበባ'},{k:'abond',a:'cycle',t:'ብዙ የወር አበባ'},{k:'seins',a:'cycle',t:'የጡት ህመም'}];
+const SYB=Object.fromEntries(SY.map(s=>[s.k,s]));
+const AX=[
+ {k:'chaleur',te:'alim',t:'ሙቀት',p:'በምግብ ይጀምሩ፦ ቀስቃሾችን ይቀንሱ (ከሰዓት በኋላ ቡና፣ አልኮል፣ ስኳር፣ በጣም ቅመም ያላቸው ምግቦች)፣ የተልባ ዘር፣ የተቦካ አኩሪ አተር እና ለብ ያለ ውሃ ይጨምሩ።',dk:'nutrition',f:['S00','S01','L26']},
+ {k:'sommeil',te:'phys',t:'እንቅልፍ እና ኃይል',p:'በሥርዓት ይጀምሩ፦ በተመሳሳይ ሰዓት መተኛት፣ ከምሽቱ 2 ሰዓት በፊት ቀላል እራት፣ ምሽት ላይ ስክሪን አለመጠቀም፣ ጠዋት የቀን ብርሃን።',dk:'sommeil',f:['S02','S03','L27']},
+ {k:'emotions',te:'psy',t:'ስሜቶች',p:'የነርቭ ሥርዓትን በማረጋጋት ይጀምሩ፦ ቀስ ያለ አተነፋፈስ፣ የእግር ጉዞ፣ ከሚያምኑት ሰው ጋር መነጋገር፣ የሚያረጋጉ ዕፅዋት።',dk:'stress',f:['S04','S06','L33']},
+ {k:'tete',te:'psy',t:'ትኩረት',p:'አእምሮን በመመገብ ይጀምሩ፦ እንቅልፍ፣ ቅባታማ ዓሳ፣ የተረጋጋ የደም ስኳር፣ ዝርዝሮች እና እውነተኛ እረፍቶች።',dk:'nutrition',f:['S05','L29']},
+ {k:'corps',te:'phys',t:'ሰውነት እና ቆዳ',p:'በእንቅስቃሴ ይጀምሩ፦ በቀን 30 ደቂቃ፣ ጡንቻን ማጠናከር፣ መዘርጋት፣ በዕፅዋት ዘይት መታሸት።',go:'bouger',f:['S09','S11','L40']},
+ {k:'digestion',te:'alim',t:'የምግብ መፈጨት እና ክብደት',p:'በሳህንዎ ይጀምሩ፦ በእያንዳንዱ ምግብ ፕሮቲን፣ አትክልትና ፋይበር፣ ያነሰ ስኳር፣ በመደበኛ ሰዓት መመገብ።',dk:'nutrition',f:['S07','S16','L23']},
+ {k:'intime',te:'int',t:'የብልት እና የሽንት',p:'በብልት ምቾት ይጀምሩ፦ ተፈጥሯዊ እንክብካቤ፣ ውሃ መጠጣት፣ ከትዳር አጋር ጋር መነጋገር፣ እና ምቾት ማጣቱ ከቀጠለ የሕክምና ምክር።',f:['S13','S14','L79']},
+ {k:'cycle',te:'int',t:'የወር አበባ ዑደት',p:'የወር አበባዎን በመከታተል ይጀምሩ፣ የብረት መጠንዎን ያስመርምሩ፣ በጣም ብዙ ከሆነም የሕክምና ምርመራ ያቅዱ።',f:['L01','L04','L94']}];
+const AXB=Object.fromEntries(AX.map(a=>[a.k,a]));
+const TE={alim:'የምግብ ዝንባሌ',psy:'የሥነ ልቦና እና የስሜት ዝንባሌ',phys:'የአካል ዝንባሌ',int:'የሆርሞን እና የብልት ዝንባሌ'};
+const CX=[['cafe','ከሰዓት በኋላ ቡና'],['alcool','አልኮል'],['sucre','ስኳር ወይም መክሰስ'],['epice','ቅመም ያለው ወይም ከባድ ምግብ'],['stress','ውጥረት የበዛበት ቀን'],['sport','የአካል እንቅስቃሴ'],['nuit','አጭር ሌሊት'],['regles','የወር አበባ']];
+const RF=[['sang','የወር አበባዎ ለ12 ወራት ወይም ከዚያ በላይ ቆሞ ሳለ የደም መፍሰስ'],['abond','በጣም ብዙ የወር አበባ (በየሰዓቱ መከላከያ መቀየር) ወይም ከፍተኛ ድካም'],['poitr','የደረት ህመም ወይም መጨነቅ፣ ያልተለመደ የትንፋሽ ማጠር'],['sein','በጡት ላይ እብጠት ወይም ያልተለመደ ለውጥ'],['noir','ጨለማ ሐሳቦች ወይም ከእንግዲህ መኖር አለመፈለግ']];
+const MRS=[['bouf','sueur'],['palpi'],['endor','reveil'],['humeur'],['irrit'],['anx'],['fatig','coup','brouil'],['desir'],['fuite'],['sech'],['artic','muscl']];
+const MS=[7,30,60,90];
+st.t=st.t||{s0:null,top:[],d:{},w:{},rf:{}};const T=st.t;
+if(!T.mig){const OLD=['bouf','sueur','reveil','fatig','humeur','anx','brouil','artic','sech','desir','palpi','reten'];
+ Object.entries(st.j||{}).forEach(([k,e])=>{const s={};Object.entries(e.s||{}).forEach(([i,v])=>{if(OLD[i])s[OLD[i]]=v});if(Object.keys(s).length||e.n)T.d[k]={s,x:[],n:e.n||''}});T.mig=1;save()}
+const kd=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const dd=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const addK=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tDay=()=>T.s0?dd(T.s0,today())+1:0;
+const tWk=()=>Math.floor((tDay()-1)/7);
+const has=k=>T.d[k]&&Object.keys(T.d[k].s).length>0;
+const dAvg=k=>{if(!has(k))return null;const v=T.top.map(x=>T.d[k].s[x]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+function tStreak(){if(!T.s0)return 0;let k=has(today())?today():addK(today(),-1),n=0,gap=0;
+ while(dd(T.s0,k)>=0){if(has(k)){n++;gap=0}else if(++gap>1)break;k=addK(k,-1)}return n}
+const axPct=s=>Object.fromEntries(AX.map(a=>{const it=SY.filter(x=>x.a===a.k);return[a.k,Math.round(it.reduce((p,x)=>p+(s[x.k]||0),0)/(3*it.length)*100)]}));
+const wAt=n=>{const ks=Object.keys(T.w).map(Number).filter(x=>x<=n).sort((a,b)=>b-a);return ks.length?T.w[ks[0]]:null};
+const mrs=s=>{const v=Math.round(MRS.reduce((p,g)=>p+Math.max(...g.map(x=>s[x]||0))*4/3,0));return[v,v<=4?'ምልክቶች የሉም ወይም በጣም ቀላል ናቸው':v<=8?'ቀላል ምልክቶች':v<=16?'መካከለኛ ምልክቶች':'ጠንካራ ምልክቶች']};
+function infl(upto){const days=Object.keys(T.d).filter(k=>T.s0&&dd(T.s0,k)>=0&&(!upto||dd(k,upto)>=0)&&dAvg(k)!=null);const out=[];
+ CX.forEach(c=>{const a=days.filter(k=>(T.d[k].x||[]).includes(c[0])).map(dAvg),b=days.filter(k=>!(T.d[k].x||[]).includes(c[0])).map(dAvg);
+  if(a.length<3||b.length<3)return;const m=x=>x.reduce((p,y)=>p+y,0)/x.length,df=m(a)-m(b);if(Math.abs(df)>=.3)out.push([c[1],df])});
+ return out.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))}
+function alerts(){const out=RF.filter(r=>Object.values(T.rf||{}).some(w=>w[r[0]])).map(r=>r[1]);
+ const ks=Object.keys(T.w).map(Number).sort((a,b)=>b-a),l=T.w[ks[0]],p=T.w[ks[1]];
+ if(l&&l.s.palpi===3)out.push('ኃይለኛ የልብ ምት መፍጠን');
+ if(l&&p&&l.s.humeur===3&&p.s.humeur===3)out.push('ከሁለት ሳምንት በላይ በጣም ዝቅተኛ ስሜት');
+ if(l&&l.s.abond===3)out.push('በጣም ብዙ የወር አበባ');
+ return[...new Set(out)]}
+const n1=v=>v.toFixed(1).replace('.',',');
+let tv='main',jo=0,ob={},sel=[],wk={},rfw={},rst=0;
+const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" role="group" aria-label="'+esc(s.t)+'">'+[0,1,2,3].map(x=>'<button data-ts="'+s.k+'" data-tv="'+x+'" data-tm="'+m+'" aria-pressed="'+(v===x)+'">'+x+'</button>').join('')+'</div></div>';
+const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
+const SCL='<p class="muted" style="margin:0 0 6px">0 = የለም፣ 1 = ቀላል፣ 2 = መካከለኛ፣ 3 = ኃይለኛ።</p>';
 function journal(){
- const k=dayKey(jo),e=st.j[k]||{s:{},n:''};
- const days=[...Array(28)].map((_,i)=>dayKey(i-27));
- const filled=days.filter(d=>st.j[d]).length;
- const avg=JS.map((s,i)=>{const v=days.map(d=>st.j[d]&&st.j[d].s[i]).filter(x=>x!=null);return{s,i,a:v.length?v.reduce((p,x)=>p+x,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
- const C=['var(--chip)','#A9BDA9','#D0B47C','#B8735D','#7e3f2d'];
- $('journal').innerHTML='<h2 style="font-size:26px;margin:4px 0 4px">የሽግግሬ ማስታወሻ</h2><p class="muted" style="margin:0 0 12px">በየምሽቱ በ2 ደቂቃ የእያንዳንዱን ምልክት ጥንካሬ ይመዝግቡ። 0 = የለም፣ 1 = ቀላል፣ 2 = መካከለኛ፣ 3 = ኃይለኛ።</p>'+
- '<div class="card"><div class="day"><button id="jp" aria-label="Jour précédent">‹</button><b>'+(jo===0?'ዛሬ':esc(fmtDay(k)))+'</b><button id="jn" aria-label="ቀጣዩ ቀን" '+(jo>=0?'disabled style="opacity:.35"':'')+'>›</button></div>'+
- JS.map((s,i)=>'<div class="sc"><span>'+esc(s)+'</span><div class="g" role="group" aria-label="'+esc(s)+'">'+[0,1,2,3].map(v=>'<button data-s="'+i+'" data-v="'+v+'" aria-pressed="'+(e.s[i]===v)+'">'+v+'</button>').join('')+'</div></div>').join('')+
- '<label style="display:block;margin-top:12px;font-weight:700">የቀኑ ማስታወሻ<textarea id="jnote" placeholder="ውጥረት፣ ምግብ፣ እንቅስቃሴ፣ ስሜቶች፣ የወር አበባ…">'+esc(e.n||'')+'</textarea></label><div class="saved" id="jsv"></div></div>'+
- '<div class="card"><h2>ያለፉት 4 ሳምንታት</h2><p class="muted" style="margin:0 0 6px">'+filled+(filled>1?' ቀናት':' ቀን')+' ተመዝግቧል'+(filled>1?'s':'')+' ከ28።</p><div class="legend"><span><i style="background:'+C[0]+'"></i>ያልተመዘገበ</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
- JS.map((s,i)=>'<div class="r"><span title="'+esc(s)+'">'+esc(s)+'</span>'+days.map(d=>{const v=st.j[d]&&st.j[d].s[i];return'<i style="background:'+C[v==null?0:v+1]+'"></i>'}).join('')+'</div>').join('')+'</div>'+
- (avg.length?'<h3 style="margin:14px 0 4px">በጣም የሚታዩ ምልክቶችዎ</h3><ul class="cl">'+avg.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x.s)+'</span><span class="muted" style="font-weight:700">'+x.a.toFixed(1).replace('.',',')+' / 3</span></li>').join('')+'</ul>':'')+'</div>'+
+ const J=$('journal');
+ if(!T.s0){
+  if(tv==='top')return tTop(true);
+  J.innerHTML='<div class="card prof"><div class="k">የእኔ 90 ቀናት</div><h2>በሰውነትዎ ውስጥ የሚሆነውን ይረዱ</h2><p>ለ5 ዋና ምልክቶችዎ በቀን 20 ሰከንድ፣ ለሙሉ ዝርዝሩ በሳምንት 2 ደቂቃ። በ7ኛው፣ 30ኛው እና 60ኛው ቀን አጭር ግምገማ፣ ከዚያም በ90ኛው ቀን ሙሉ ግምገማዎ፦ ዝንባሌዎ (ምግብ፣ ሥነ ልቦና እና ስሜት፣ አካል ወይም ሆርሞን) እና እንክብካቤዎን ከየት እንደሚጀምሩ።</p><p style="margin:0;font-size:14px">መልሶችዎ በስልክዎ ላይ ይቆያሉ።</p></div>'+
+  '<div class="card"><h2>ደረጃ 1 ከ2 · አሁን የት ነዎት?</h2><p class="muted" style="margin:0 0 6px">እያንዳንዱን 30 ምልክቶች አሁን በሚሰማዎት መሠረት ይመዝኑ።</p>'+SCL+fullList(ob,'o')+'<div class="row" style="margin-top:14px"><button class="btn" id="tgo">ቀጥል</button></div></div>';
+  $('tgo').onclick=()=>{sel=SY.filter(x=>ob[x.k]>0).sort((a,b)=>ob[b.k]-ob[a.k]).slice(0,5).map(x=>x.k);tv='top';journal();scrollTo(0,0)};return}
+ if(tv==='top')return tTop(false);
+ if(tv==='week')return tWeekV();
+ if(tv[0]==='b')return tBilan(+tv.slice(1));
+ const day=tDay(),k=dayKey(jo),e=T.d[k]||{s:{},x:[],n:''},sk=tStreak(),w=tWk(),wd=!!T.w[w],done=MS.filter(m=>day>=m),nx=MS.find(m=>day<m);
+ const days=[...Array(28)].map((_,i)=>dayKey(i-27)),C=['var(--chip)','#A9BDA9','#D0B47C','#B8735D','#7e3f2d'];
+ const all=Object.keys(T.d).filter(x=>dd(T.s0,x)>=0&&dAvg(x)!=null).length,al=alerts(),inf=infl();
+ J.innerHTML='<div class="card prof"><div class="k">የእኔ 90 ቀናት</div><h2>'+esc(day>90?'90 ቀናትዎ ተጠናቀዋል':fm('ቀን {0} ከ90',day))+'</h2><div class="prog" style="margin:4px 0 8px"><i style="width:'+Math.min(100,day/90*100)+'%"></i></div><p style="margin:0">'+esc(fm(sk===1?'ተከታታይ፦ {0} ቀን':'ተከታታይ፦ {0} ቀናት',sk))+' · <span style="font-size:14px">'+esc('የተረሳ አንድ ቀን ተከታታይነትዎን አያቋርጥም።')+'</span></p></div>'+
+ (al.length?alertCard(al):'')+
+ '<div class="card"><div class="day"><button id="jp" aria-label="ያለፈው ቀን" '+(dd(T.s0,dayKey(jo-1))<0?'disabled style="opacity:.35"':'')+'>‹</button><b>'+(jo===0?'ዛሬ':esc(fmtDay(k)))+'</b><button id="jn" aria-label="ቀጣዩ ቀን" '+(jo>=0?'disabled style="opacity:.35"':'')+'>›</button></div>'+SCL+
+ T.top.map(x=>scRow(SYB[x],e.s[x],'d')).join('')+
+ '<h3 class="axh">ቀኑን ምን አሳለፈው</h3><div class="row" style="gap:8px">'+CX.map(c=>'<button class="chip" data-cx="'+c[0]+'" aria-pressed="'+(e.x||[]).includes(c[0])+'">'+esc(c[1])+'</button>').join('')+'</div>'+
+ '<label style="display:block;margin-top:12px;font-weight:700">የቀኑ ማስታወሻ<textarea id="jnote" placeholder="ምግብ፣ ስሜቶች፣ ክስተቶች…">'+esc(e.n||'')+'</textarea></label><div class="saved" id="jsv"></div><button class="btn alt" id="ttop" style="margin-top:4px">5 ምልክቶቼን ቀይር</button></div>'+
+ '<div class="card"><div class="qth">'+esc(fm('ሳምንት {0}',w+1))+'</div>'+(wd?'<p style="font-weight:600;margin:4px 0 8px">'+esc('የሳምንቱ ግምገማዎ ተጠናቋል ✓')+'</p><button class="btn alt" id="twk">አስተካክል</button>':'<h2 style="margin:4px 0 6px">የሳምንቱ ግምገማዎ</h2><p class="muted" style="margin:0 0 10px">30 ምልክቶችን ለመመዘን 2 ደቂቃ፦ ዝንባሌዎን የሚያሳየው ይህ ነው።</p><button class="btn" id="twk">ግምገማዬን አድርግ</button>')+'</div>'+
+ '<div class="card"><h2>ግምገማዎቼ</h2>'+(done.length?'<div class="row">'+done.map(m=>'<button class="btn'+(m===done[done.length-1]?'':' alt')+'" data-tb="'+m+'">'+esc(m===90?'የ90 ቀናት ግምገማ':fm('የቀን {0} ግምገማ',m))+'</button>').join('')+'</div>':'')+(nx?'<p class="muted" style="margin:10px 0 0">'+esc(nx-day===1?fm(nx===90?'ሙሉ ግምገማዎ ነገ ይደርሳል።':'ቀጣዩ ግምገማ ነገ፣ በቀን {0}።',nx):fm(nx===90?'ሙሉ ግምገማዎ በ90ኛው ቀን፣ ከ{0} ቀናት በኋላ ይደርሳል።':'ቀጣዩ ግምገማ በቀን {1}፣ ከ{0} ቀናት በኋላ።',nx-day,nx))+'</p>':'')+'</div>'+
+ '<div class="card"><h2>ያለፉት 4 ሳምንታት</h2><p class="muted" style="margin:0 0 6px">'+esc(fm('የተመዘገቡ ቀናት፦ {0}',all))+'</p><div class="legend"><span><i style="background:'+C[0]+'"></i>ያልተመዘገበ</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
+ T.top.map(x=>'<div class="r"><span title="'+esc(SYB[x].t)+'">'+esc(SYB[x].t)+'</span>'+days.map(d=>{const v=T.d[d]&&T.d[d].s[x];return'<i style="background:'+C[v==null?0:v+1]+'"></i>'}).join('')+'</div>').join('')+'</div>'+curve()+'</div>'+
+ (inf.length?'<div class="card"><h2>ምልክቶችዎን የሚነካ የሚመስለው</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>ምልከታዎቼ</h2><p class="muted" style="margin:0 0 8px">መጽሐፉ እንደሚለው ከ4 ሳምንት በኋላ እንደገና የሚነበብ።</p>'+
  [['f','ምልክቶቼን የሚያባብሱ የሚመስሉ ነገሮች'],['m','የሚያሻሽሏቸው የሚመስሉ ነገሮች'],['p','ከባለሙያ ጋር መመርመር ወይም መወያየት የምፈልገው']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">ለምክክሬ ማጠቃለያ ቅዳ</button><button class="btn alt" data-acc="consult" data-join="1">ለAngélique ላክ</button></div><div class="saved" id="jcs"></div></div>';
- $('jp').onclick=()=>{jo--;journal()};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
- $('jnote').oninput=ev=>{const k=dayKey(jo);st.j[k]=st.j[k]||{s:{},n:''};st.j[k].n=ev.target.value;save();$('jsv').textContent='ተቀምጧል'};
+ '<div class="row"><button class="btn" id="jcopy">ለምክክሬ ማጠቃለያ ቅዳ</button><button class="btn alt" data-acc="consult" data-join="1">ለAngélique ላክ</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">አዲስ የ90 ቀናት ዑደት ጀምር</button></div>';
+ $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
+ $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='ተቀምጧል'};
  document.querySelectorAll('[data-o]').forEach(t=>t.oninput=()=>{st.obs[t.dataset.o]=t.value;save()});
- $('jcopy').onclick=async()=>{
-  const q=st.quiz;let txt='የክትትል ማጠቃለያ — '+new Date().toLocaleDateString('am-ET')+'\n';
-  if(q){const tot=q.a.reduce((s,x)=>s+x,0);txt+='ግምገማ፦ '+QZ.P[tot<=34?0:tot<=49?1:2].n+' ('+tot+'/60)፣ ዑደት፦ '+['መደበኛ የወር አበባ','ያልተስተካከለ የወር አበባ','ከ6 ወር በላይ የቀረ ወይም በጣም አልፎ አልፎ የሚመጣ የወር አበባ'][q.a[0]-1]+'\n'}
-  txt+='ማስታወሻ፦ '+filled+' ቀናት ከ28 ተመዝግበዋል\n\n';avg.forEach(x=>txt+='- '+x.s+' : '+x.a.toFixed(1).replace('.',',')+'/3 በአማካይ\n\n');
-  if(st.obs.f)txt+='የሚያባብሰው፦ '+st.obs.f+'\n';if(st.obs.m)txt+='የሚያሻሽለው፦ '+st.obs.m+'\n';if(st.obs.p)txt+='ጥያቄዎቼ፦ '+st.obs.p+'\n';
-  try{await navigator.clipboard.writeText(txt);$('jcs').textContent='ተቀድቷል። በመልእክት ወይም በማስታወሻ ውስጥ ይለጥፉት።'}catch(e){$('jcs').textContent='እዚህ መቅዳት አይቻልም። ከላይ ያሉትን አማካዮች ይጻፉ።'}}}
-function score(i,v){const k=dayKey(jo);st.j[k]=st.j[k]||{s:{},n:''};st.j[k].s[i]=v;save();journal();$('jsv').textContent='ተቀምጧል';home()}
+ $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
+ $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
+ $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='ለማረጋገጥ እንደገና ይንኩ';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
+ $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='ተቀድቷል። በመልእክት ወይም በማስታወሻ ውስጥ ይለጥፉት።'}catch(e){$('jcs').textContent='እዚህ መቅዳት አይቻልም። ከላይ ያሉትን አማካዮች ይጻፉ።'}}}
+function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>በቶሎ ለሐኪም ያሳዩ</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('እነዚህ ምልክቶች የ90 ቀናትዎን መጨረሻ ሳይጠብቁ የሕክምና ምክር ያስፈልጋቸዋል።')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('ጨለማ ሐሳቦች ካሉዎት ዛሬውኑ ከሐኪም ጋር ይነጋገሩ፣ ወይም የአስቸኳይ አገልግሎት ወይም የእርዳታ መስመር ይደውሉ። ብቻዎን አይደሉም።')+'</p>':'')+'</div>'}
+const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'ጠንካራ ምልክቶች (+{0})':'ቀላል ምልክቶች (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('ይህ ምክንያት ያለባቸውና የሌለባቸው ቀናት ንጽጽር፣ ከ0 እስከ 3 ባለው መለኪያ። ዝንባሌ እንጂ ማስረጃ አይደለም።')+'</p>';
+function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
+ for(let i=0;i<n;i++){const v=[...Array(7)].map((_,j)=>dAvg(addK(T.s0,i-j))).filter((x,j)=>x!=null&&i-j>=0);if(v.length)pts.push([i,v.reduce((a,b)=>a+b,0)/v.length])}
+ if(pts.length<2)return'';const W=300,H=90,X=i=>8+i/(Math.max(n-1,1))*(W-16),Y=v=>H-8-v/3*(H-16);
+ return'<h3 class="axh" style="margin-top:16px">የ5 ምልክቶችዎ አማካይ ጥንካሬ</h3><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="የ5 ምልክቶችዎ አማካይ ጥንካሬ"><line x1="8" x2="'+(W-8)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/><line x1="8" x2="'+(W-8)+'" y1="'+Y(3)+'" y2="'+Y(3)+'" stroke="var(--line)" stroke-dasharray="3 3"/><polyline fill="none" stroke="var(--o)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'"/></svg><div class="row muted" style="justify-content:space-between;font-size:13px"><span>'+esc(fm('ቀን {0}',1))+'</span><span>'+esc(fm('ቀን {0}',n))+'</span></div>'}
+function tTop(first){
+ const sc=first?ob:(wAt(tWk())||{s:{}}).s,L2=SY.slice().sort((a,b)=>(sc[b.k]||0)-(sc[a.k]||0));
+ $('journal').innerHTML='<div class="card"><h2>'+esc(first?'ደረጃ 2 ከ2 · የዕለት ተዕለት 5 ምልክቶችዎ':'የዕለት ተዕለት 5 ምልክቶችዎ')+'</h2><p class="muted" style="margin:0 0 10px">በጣም የሚያስቸግሩዎትን 5 ምልክቶች ይምረጡ። በየቀኑ በ20 ሰከንድ ይመዝኗቸዋል።</p><p style="font-weight:700;margin:0 0 8px" id="tcnt">'+esc(fm('{0} ከ5 ተመርጠዋል',sel.length))+'</p><div class="row" style="gap:8px">'+
+ L2.map(x=>'<button class="chip" data-tp="'+x.k+'" aria-pressed="'+sel.includes(x.k)+'">'+esc(x.t)+(sc[x.k]?' · '+sc[x.k]:'')+'</button>').join('')+'</div><div class="row" style="margin-top:14px">'+(first?'<button class="btn alt" id="tbk">‹ ተመለስ</button>':'')+'<button class="btn" id="tok"'+(sel.length?'':' disabled style="opacity:.4"')+'>'+esc(first?'90 ቀናቴን ጀምር':'አስቀምጥ')+'</button></div></div>';
+ if(first)$('tbk').onclick=()=>{tv='main';journal()};
+ $('tok').onclick=()=>{if(!sel.length)return;T.top=sel.slice(0,5);if(first){T.s0=today();T.w={0:{s:Object.assign({},ob),d:today()}};T.rf={}}tv='main';jo=0;save();journal();home();scrollTo(0,0)}}
+function tWeekV(){const w=tWk();
+ $('journal').innerHTML='<div class="card"><h2>'+esc(fm('የሳምንት {0} ግምገማ',w+1))+'</h2><p class="muted" style="margin:0 0 6px">እያንዳንዱን ምልክት እንደ ሳምንትዎ ይመዝኑ።</p>'+SCL+fullList(wk,'w')+
+ '<h3 class="axh">በዚህ ሳምንት አስተውለዋል…</h3>'+RF.map(r=>'<label class="sc" style="grid-template-columns:auto minmax(0,1fr);cursor:pointer"><input type="checkbox" data-rf="'+r[0]+'"'+(rfw[r[0]]?' checked':'')+' style="width:22px;height:22px"><span>'+esc(r[1])+'</span></label>').join('')+
+ '<div class="row" style="margin-top:14px"><button class="btn alt" id="tbk">‹ ተመለስ</button><button class="btn" id="tok">ግምገማዬን አስቀምጥ</button></div></div>';
+ document.querySelectorAll('[data-rf]').forEach(c=>c.onchange=()=>{rfw[c.dataset.rf]=c.checked});
+ $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
+ $('tok').onclick=()=>{T.w[w]={s:Object.assign({},wk),d:today()};T.rf=T.rf||{};T.rf[w]=Object.fromEntries(Object.entries(rfw).filter(x=>x[1]));save();tv='main';journal();home();scrollTo(0,0)}}
+function tBilan(m){
+ const end=addK(T.s0,m-1),w0=T.w[0]?T.w[0].s:{},lw=wAt(Math.floor(m/7)),last=lw?lw.s:w0,p0=axPct(w0),p1=axPct(last),fin=m===90;
+ const noted=Object.keys(T.d).filter(k=>dd(T.s0,k)>=0&&dd(k,end)>=0&&has(k)).length;
+ const ws=Object.keys(T.w).map(Number).filter(x=>x<=Math.floor(m/7)).map(x=>axPct(T.w[x].s)),pa=Object.fromEntries(AX.map(a=>[a.k,Math.round(ws.reduce((s,x)=>s+x[a.k],0)/Math.max(1,ws.length))])),dom=AX.map(a=>[a,pa[a.k]]).filter(x=>x[1]>=20).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ const av=(a,b)=>{const v=[...Array(b-a+1)].map((_,i)=>dAvg(addK(T.s0,a-1+i))).filter(x=>x!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null};
+ const e0=av(1,7),e1=m>7?av(m-6,m):null,[mv,ml]=mrs(last),inf=infl(end),al=alerts();
+ const col=v=>v<25?'#A9BDA9':v<50?'#D0B47C':'#B8735D';
+ $('journal').innerHTML='<button class="btn alt" id="tbk" style="margin-bottom:12px">‹ የእኔ 90 ቀናት</button>'+
+ '<div class="card prof"><div class="k">'+esc(fm('{0} ቀናት ከ{1} ተመዝግበዋል',noted,m))+'</div><h2>'+esc(fin?'የእኔ የ90 ቀናት ግምገማ':fm('የቀን {0} ግምገማ',m))+'</h2><p style="margin:0">'+esc(dom.length?fm('የእርስዎ መገለጫ፦ {0}',TE[dom[0][0].te])+(dom[1]&&dom[1][0].te!==dom[0][0].te?fm('፣ ከ{0} ክፍል ጋር',TE[dom[1][0].te].toLowerCase()):'')+'.':'ምልክቶችዎ በሁሉም ዘርፎች ቀላል ሆነው ይቀጥላሉ። መገለጫዎን ለማጥራት መመዝገብዎን ይቀጥሉ።')+'</p></div>'+
+ (al.length?alertCard(al):'')+
+ '<div class="card"><h2>8ቱ ዘርፎችዎ</h2><p class="muted" style="margin:0 0 8px">'+esc(m>7&&lw&&lw!==T.w[0]?'ጥንካሬ በመጀመሪያ፣ ከዚያም ዛሬ፣ ከከፍተኛው በመቶኛ።':'የመጀመሪያ ጥንካሬ፣ ከከፍተኛው በመቶኛ።')+'</p><div class="bars">'+
+ AX.map(a=>'<div class="bar"><span>'+esc(a.t)+'</span><small>'+(m>7&&lw&&lw!==T.w[0]?p0[a.k]+' % → '+p1[a.k]+' %':p1[a.k]+' %')+'</small><div class="tr"><i style="width:'+Math.max(4,p1[a.k])+'%;background:'+col(p1[a.k])+'"></i></div></div>').join('')+'</div></div>'+
+ (e1!=null&&e0!=null?'<div class="card"><h2>የዕለት ተዕለት 5 ምልክቶችዎ</h2><p style="margin:0">'+esc(fm('የመጀመሪያው ሳምንት አማካይ፦ {0} ከ3። የመጨረሻዎቹ 7 ቀናት አማካይ፦ {1} ከ3።',n1(e0),n1(e1)))+'</p><p class="muted" style="margin:6px 0 0">'+esc(e1<e0-.2?'ምልክቶችዎ እየቀለሉ ነው። የሚያደርጉት ይሠራል፦ ይቀጥሉ።':e1>e0+.2?'ምልክቶችዎ እየጠነከሩ ነው። ይህ ጠቃሚ መረጃ ነው፦ ምን እንደተለወጠ ይመልከቱ፣ ከቀጠለም ከባለሙያ ጋር ይነጋገሩ።':'ምልክቶችዎ ለአሁን የተረጋጉ ናቸው።')+'</p>'+curve(m)+'</div>':'')+
+ dom.map(x=>'<div class="card"><div class="qth">'+esc(TE[x[0].te])+' · '+esc(x[0].t)+' · '+x[1]+' %</div><h2 style="margin:4px 0 6px">ከየት እንደሚጀመር</h2><p style="margin:0 0 10px">'+esc(x[0].p)+'</p>'+(x[0].go?'<button class="btn alt" data-go="'+x[0].go+'" style="margin-bottom:10px">የዛሬው እንቅስቃሴዬ</button>':x[0].dk?'<button class="btn alt" data-go="conseils" data-dk="'+x[0].dk+'" style="margin-bottom:10px">ምክሮቹን ይመልከቱ</button>':'')+x[0].f.filter(id=>byId[id]).slice(0,2).map(id=>card(byId[id])).join('')+'</div>').join('')+
+ (inf.length?'<div class="card"><h2>ምልክቶችዎን የሚነካ የሚመስለው</h2>'+inflList(inf)+'</div>':'')+
+ (m>=30?'<div class="card"><h2>ዓለም አቀፍ መለኪያ</h2><p style="margin:0">'+esc(fm('በMenopause Rating Scale ላይ የተመሠረተ ግምት፦ {0} ከ44፣ {1}።',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">በዓለም ዙሪያ ባሉ ሐኪሞች የሚጠቀሙበት መለኪያ። ይህን ቁጥር ሊያሳዩአቸው ይችላሉ።</p></div>':'')+
+ (fin?'<div class="card mist"><h2 style="font-size:19px">ስለ ግምገማዎ ከAngélique ጋር ይነጋገሩ</h2><p class="muted" style="margin:0 0 10px">ግምገማዎ መነሻ ነው። በምክክር ወቅት Angélique ከእርስዎ ጋር ያነበዋል፣ የግል እቅድዎንም ይገነባል (ምክክሩ በፈረንሳይኛ ነው)።</p><button class="btn" data-acc="consult" data-join="1">ምክክር ጠይቅ</button></div>':'')+
+ '<div class="warn">ይህ ግምገማ መገለጫን ይገልጻል እንጂ ምርመራ አይደለም። የሐኪምን ምክር አይተካም።</div><div class="row"><button class="btn alt" id="jcopy">ግምገማዬን ቅዳ</button></div><div class="saved" id="jcs"></div>';
+ $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
+ $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='ተቀድቷል። በመልእክት ወይም በማስታወሻ ውስጥ ይለጥፉት።'}catch(e){$('jcs').textContent='እዚህ መቅዳት አይቻልም። ከላይ ያሉትን አማካዮች ይጻፉ።'}};
+ scrollTo(0,0)}
+function summary(m){
+ const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='Mafo · የእኔ 90 ቀናት · '+new Date().toLocaleDateString('am-ET')+'\n'+fm('ቀን {0} ከ90',day)+'\n';
+ t+='በዘርፍ፦\n\n'+AX.map(a=>'- '+a.t+' : '+p[a.k]+' %').join('\n')+'\n';
+ t+='የዕለት ተዕለት ምልክቶች፦\n\n'+T.top.map(x=>{const v=Object.keys(T.d).filter(k=>T.d[k].s[x]!=null).map(k=>T.d[k].s[x]);return'- '+SYB[x].t+' : '+(v.length?n1(v.reduce((a,b)=>a+b,0)/v.length)+'/3':'–')}).join('\n')+'\n';
+ const [mv,ml]=mrs(s);t+=fm('በMenopause Rating Scale ላይ የተመሠረተ ግምት፦ {0} ከ44፣ {1}።',mv,ml.toLowerCase())+'\n';
+ infl().forEach(x=>t+='- '+x[0]+' : '+fm(x[1]>0?'ጠንካራ ምልክቶች (+{0})':'ቀላል ምልክቶች (−{0})',n1(Math.abs(x[1])))+'\n');
+ if(st.obs.f)t+='የሚያባብሰው፦ '+st.obs.f+'\n';if(st.obs.m)t+='የሚያሻሽለው፦ '+st.obs.m+'\n';if(st.obs.p)t+='ጥያቄዎቼ፦ '+st.obs.p+'\n';
+ return t}
+function tScore(k,v,m){
+ if(m==='o'){ob[k]=v}else if(m==='w'){wk[k]=v}else{const d=dayKey(jo);T.d[d]=T.d[d]||{s:{},x:[],n:''};T.d[d].s[k]=v;save();home()}
+ const y=scrollY;document.querySelectorAll('[data-ts="'+k+'"][data-tm="'+m+'"]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tv===v));
+ if(m==='d'){journal();const s=$('jsv');if(s)s.textContent='ተቀምጧል'}scrollTo(0,y)}
+function tCx(c){const d=dayKey(jo);T.d[d]=T.d[d]||{s:{},x:[],n:''};const x=T.d[d].x=T.d[d].x||[],i=x.indexOf(c);if(i>-1)x.splice(i,1);else x.push(c);save();
+ document.querySelectorAll('[data-cx="'+c+'"]').forEach(b=>b.setAttribute('aria-pressed',x.includes(c)))}
+function tPick(k){const i=sel.indexOf(k);if(i>-1)sel.splice(i,1);else if(sel.length<5)sel.push(k);
+ document.querySelectorAll('[data-tp]').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.tp)));$('tcnt').textContent=fm('{0} ከ5 ተመርጠዋል',sel.length);
+ const o=$('tok');o.disabled=!sel.length;o.style.opacity=sel.length?'':'.4'}
+function homeT(){
+ if(!T.s0)return'<div class="card"><div class="qth">አዲስ · የእኔ 90 ቀናት</div><h2 style="margin:4px 0 6px">ምልክቶችዎን ለ90 ቀናት ይከታተሉ</h2><p class="muted" style="margin:0 0 10px">በቀን 20 ሰከንድ። ከ90 ቀናት በኋላ ሙሉ ግምገማዎ፦ ዝንባሌዎ እና እንክብካቤዎን ከየት እንደሚጀምሩ።</p><button class="btn" data-go="journal">ጀምር</button></div>';
+ const k=today(),e=T.d[k],nj=e?T.top.filter(x=>e.s[x]!=null).length:0,day=tDay(),wd=!!T.w[tWk()],bm=MS.filter(m=>day>=m).pop();
+ return'<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">'+esc(day>90?'የእኔ 90 ቀናት':fm('ቀን {0} ከ90',Math.max(1,day)))+'</h2><span class="muted" style="font-size:14px;font-weight:600">'+esc(fm(tStreak()===1?'ተከታታይ፦ {0} ቀን':'ተከታታይ፦ {0} ቀናት',tStreak()))+'</span></div><p class="muted" style="margin:6px 0 10px">'+esc(fm('ዛሬ {0} ከ5 ምልክቶች ተመዝግበዋል',nj))+(wd?'':' · '+esc('የሳምንቱ ግምገማ ገና አልተደረገም'))+'</p><div class="row"><button class="btn" data-go="journal">'+(nj?'አሟላ':'ቀኔን መዝግብ')+'</button>'+(bm?'<button class="btn alt" data-tb="'+bm+'">'+esc(bm===90?'የ90 ቀናት ግምገማ':fm('የቀን {0} ግምገማ',bm))+'</button>':'')+'</div></div>'}
 
 /* ---------- Conseils ---------- */
 const DOM=[
@@ -899,11 +1025,11 @@ const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','የግል ምክክር','ስለ ምክክሮች የበለጠ ይወቁ'],['rappel','ለመነጋገር እንዲደወልልኝ','እንዲደወልልኝ'],['prog','የ«8 ሳምንት» የቡድን ፕሮግራም','የMafo መተግበሪያ (ማረጥ)'],['atelier','ዎርክሾፕ ወይም ጉባኤ','ዎርክሾፕ ማዘጋጀት (ማዘጋጃ ቤት፣ ማኅበር፣ ድርጅት)'],['commu','የMafo WhatsApp ማኅበረሰብን መቀላቀል','የMafo መተግበሪያ (ማረጥ)'],['agenda','ስለሚቀጥሉት ዎርክሾፖችና ቀጥታ ስርጭቶች መረጃ ማግኘት','በዎርክሾፕ መሳተፍ']];
 let accPre=null,accJoin=false;
 function resume(){
- const q=st.quiz,days=[...Array(28)].map((_,i)=>dayKey(i-27)),filled=days.filter(d=>st.j[d]).length;
- const avg=JS.map((s,i)=>{const v=days.map(d=>st.j[d]&&st.j[d].s[i]).filter(x=>x!=null);return{s,a:v.length?v.reduce((p,x)=>p+x,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
+ const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
+ const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
  if(q){const tot=q.a.reduce((s,x)=>s+x,0);t+='Bilan Mafo : '+QZ.P[tot<=34?0:tot<=49?1:2].n+' ('+tot+'/60)፣ የተደረገበት '+new Date(q.d).toLocaleDateString('am-ET')+'. '}
- if(filled){t+='ማስታወሻ፦ '+filled+' ቀናት ከ28 ተመዝግበዋል። በጣም የሚታዩ ምልክቶች፦ '+avg.slice(0,5).map(x=>x.s+' '+x.a.toFixed(1).replace('.',',')+'/3').join(', ')+'. '}
+ if(filled){t+=fm('የእኔ 90 ቀናት፦ {0} ቀናት ተመዝግበዋል። የዕለት ተዕለት ምልክቶች፦ ',filled)+''+avg.slice(0,5).map(x=>x.s+' '+x.a.toFixed(1).replace('.',',')+'/3').join(', ')+'. '}
  if(st.obs&&st.obs.p)t+='ጥያቄዎቼ፦ '+st.obs.p;
  return t.trim()}
 function accompagnement(){
@@ -1069,9 +1195,9 @@ function home(){
  const nj=e?Object.keys(e.s).length:0;
  $('home').innerHTML=(q?'<div class="card prof"><div class="k">የእርስዎ ሁኔታ</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">ፕሮቶኮሌ</button><button class="btn alt" data-go="bilan">ግምገማዬን አሳይ</button></div></div>'
   :'<div class="card prof"><div class="k">የመጀመሪያ ደረጃ</div><h2 style="font-size:24px">ግምገማዎን በ5 ደቂቃ ያድርጉ</h2><p>ሽግግርዎን ለማወቅና የመጀመሪያ የግል ማጠቃለያ ለማግኘት 20 ጥያቄዎች።</p><button class="btn o" data-go="bilan">ግምገማውን ጀምር</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">ድጋፍ ማግኘት</div><p style="font-weight:600;margin:2px 0 8px">በግል መመራት ይመርጣሉ? Angélique የትም ቢሆኑ፣ ብቻዎን ወይም በቡድን፣ በቪዲዮ ትደግፍዎታለች (በፈረንሳይኛ)።</p><div class="row"><button class="btn alt" data-go="accompagnement">ይመልከቱ</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+'<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">የዛሬ ማስታወሻዬ</h2><span class="muted" style="font-size:14px;font-weight:600">'+nj+' / 12 ምልክቶች ተመዝግበዋል</span></div><p class="muted" style="margin:6px 0 10px">2 ደቂቃ፣ በየምሽቱ። ከ4 ሳምንት በኋላ ዝንባሌዎችዎ ይታያሉ።</p><button class="btn" data-go="journal">'+(nj?'አሟላ':'ቀኔን መዝግብ')+'</button></div>'+
+ '<div class="card acc-mini nop"><div><div class="qth">ድጋፍ ማግኘት</div><p style="font-weight:600;margin:2px 0 8px">በግል መመራት ይመርጣሉ? Angélique የትም ቢሆኑ፣ ብቻዎን ወይም በቡድን፣ በቪዲዮ ትደግፍዎታለች (በፈረንሳይኛ)።</p><div class="row"><button class="btn alt" data-go="accompagnement">ይመልከቱ</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+homeT()+
  '<div class="card"><div class="qth">የዛሬ ተግባር · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">ሁሉም ምክሮች '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">እንቅስቃሴ · '+(st.mv&&st.mv[k]?'ዛሬ ተሠርቷል ✓':'30 ደቂቃ')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'ክትትሌን አሳይ':'የዛሬ ልምምዴ')+'</button></div>')(SE[dIdx()])+(n0=>n0?'<div class="qth" style="margin:4px 0 6px">ቀጣይ ቀጠሮ</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">ለእሱ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">የሚያልፉበትን እንዲረዳ ባለቤትዎን ይርዱት።</p><button class="btn alt" data-go="hommes">የ« ለእሱ » ገጽን ይመልከቱ</button></div>'+'<div class="card mist"><div class="qth">አዲስ · የድምፅ ተከታታይ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ማረጥና ዳግም ልደት፣ መጽሐፉ በ10 የ4 ደቂቃ ክፍሎች (በፈረንሳይኛ)</p><button class="btn alt" data-go="ecouter">ተከታታዩን ያዳምጡ</button></div>'+
+ (S0=>'<div class="card"><div class="qth">እንቅስቃሴ · '+(st.mv&&st.mv[k]?'ዛሬ ተሠርቷል ✓':'30 ደቂቃ')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'ክትትሌን አሳይ':'የዛሬ ልምምዴ')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">ቀጣይ ቀጠሮ</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">ለእሱ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">የሚያልፉበትን እንዲረዳ ባለቤትዎን ይርዱት።</p><button class="btn alt" data-go="hommes">የ« ለእሱ » ገጽን ይመልከቱ</button></div>'+'<div class="card mist"><div class="qth">አዲስ · የድምፅ ተከታታይ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ማረጥና ዳግም ልደት፣ መጽሐፉ በ10 የ4 ደቂቃ ክፍሎች (በፈረንሳይኛ)</p><button class="btn alt" data-go="ecouter">ተከታታዩን ያዳምጡ</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">የዛሬ የምግብ አሠራር</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">የዛሬ ገጽ</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">Mafo የMussima መተግበሪያ ነው</div><p style="margin:4px 0 10px">የAngélique Epee ምክክሮች፣ ዎርክሾፖች፣ መጻሕፍትና ቀጥታ ስርጭቶች፦ ሁሉም በድረ ገጹ ላይ ነው (በእንግሊዝኛና በፈረንሳይኛ)።</p><a class="btn alt" href="https://mussima.fr/en/" target="_blank" rel="noopener">mussima.frን ይጎብኙ</a></div>'}
 
@@ -1167,10 +1293,13 @@ document.addEventListener('click',ev=>{
  const af=ev.target.closest('[data-agf]');if(af){agf=af.dataset.agf;communaute();return}
  const aq=ev.target.closest('[data-acc]');if(aq){accPre=aq.dataset.acc;accJoin=aq.dataset.join==='1';if(location.hash==='#accompagnement')accompagnement();else location.hash='accompagnement';return}
  const o=ev.target.closest('.opt');if(o){answer(+o.dataset.a);return}
- const s=ev.target.closest('[data-s]');if(s){score(+s.dataset.s,+s.dataset.v);return}
+ const ts=ev.target.closest('[data-ts]');if(ts){tScore(ts.dataset.ts,+ts.dataset.tv,ts.dataset.tm);return}
+ const cx=ev.target.closest('[data-cx]');if(cx){tCx(cx.dataset.cx);return}
+ const tp=ev.target.closest('[data-tp]');if(tp){tPick(tp.dataset.tp);return}
+ const tb=ev.target.closest('[data-tb]');if(tb){tv='b'+tb.dataset.tb;if(location.hash==='#journal')journal();else location.hash='journal';return}
  const c=ev.target.closest('[data-cat]');if(c){cat=c.dataset.cat;lib();return}
  const d=ev.target.closest('[data-d]');if(d){dk=d.dataset.d;conseils();return}
- const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
+ const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if($('gsv').classList.contains('on'))$('gsx').click();else if($('rd').classList.contains('on'))$('rdx').click()});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 show();

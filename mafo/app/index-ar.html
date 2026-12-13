@@ -7,7 +7,7 @@ var want=saved;if(!want&&cur==='fr'){var nl=(navigator.languages||[navigator.lan
 if(want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مافو · انقطاع الطمث</title>
+<title>Mafo · Ménopause</title>
 <link rel="icon" type="image/png" sizes="48x48" href="images/icon-48.png">
 <link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="manifest" href="manifest-ar.webmanifest">
@@ -141,6 +141,8 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1px solid var(--li
 .hm .r{display:grid;grid-template-columns:7.5em repeat(28,minmax(0,1fr));gap:2px;align-items:center}
 .hm .r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-weight:600}
 .hm .r i{display:block;aspect-ratio:1;border-radius:3px;background:var(--chip)}
+.sc button[data-tv="0"][aria-pressed=true]{background:#A9BDA9;color:#26332E}.sc button[data-tv="1"][aria-pressed=true]{background:#D0B47C;color:#26332E}.sc button[data-tv="2"][aria-pressed=true]{background:#B8735D}.sc button[data-tv="3"][aria-pressed=true]{background:#7e3f2d}
+.axh{font-size:15px;margin:16px 0 4px;color:var(--t);font-family:inherit}
 .saved{font-size:14px;color:var(--g);font-weight:700;min-height:20px}
 /* conseils */
 .dom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
@@ -352,7 +354,7 @@ const ICON={
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','الرئيسية'],['suivi','متابعتي'],['savoirs','تعلّمي'],['vitalite','الحيوية'],['communaute','المجتمع'],['hommes','للشريك']];
-const GROUPS={suivi:[['bilan','التقييم'],['journal','المذكّرات']],savoirs:[['fiches','البطاقات'],['ecouter','استمعي'],['conseils','نصائح']],vitalite:[['cuisine','المطبخ'],['bouger','تحرّكي']]};
+const GROUPS={suivi:[['bilan','التقييم'],['journal','أيّامي التسعون']],savoirs:[['fiches','البطاقات'],['ecouter','استمعي'],['conseils','نصائح']],vitalite:[['cuisine','المطبخ'],['bouger','تحرّكي']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -374,7 +376,7 @@ function bilan(){
  qdraw()}
 function qdraw(){
  const q=QZ.Q[qi];
- $('bilan').innerHTML='<div class="row" style="justify-content:space-between"><span class="qth">'+esc(QZ.TH[q.th])+'</span><span class="muted" style="font-size:14px;font-weight:600">'+(qi+1)+' / 20</span></div><div class="prog"><i style="width:'+(qi/20*100)+'%"></i></div><h2 class="qq">'+esc(q.q)+'</h2>'+q.o.map((o,i)=>'<button class="opt" data-a="'+(i+1)+'" aria-pressed="'+(qa[qi]===i+1)+'"><b>'+'أبج'[i]+'</b><span>'+esc(o)+'</span></button>').join('')+'<div class="row" style="margin-top:8px;justify-content:space-between">'+(qi?'<button class="btn alt" id="qback">→ السابق</button>':'<span></span>')+'<button class="btn" id="qnext"'+(qa[qi]?'':' disabled style="opacity:.4"')+'>'+(qi<19?'التالي ←':'اعرضي تقييمي')+'</button></div>';
+ $('bilan').innerHTML='<div class="row" style="justify-content:space-between"><span class="qth">'+esc(QZ.TH[q.th])+'</span><span class="muted" style="font-size:14px;font-weight:600">'+(qi+1)+' / 20</span></div><div class="prog"><i style="width:'+(qi/20*100)+'%"></i></div><h2 class="qq">'+esc(q.q)+'</h2>'+q.o.map((o,i)=>'<button class="opt" data-a="'+(i+1)+'" aria-pressed="'+(qa[qi]===i+1)+'"><b>'+'ABC'[i]+'</b><span>'+esc(o)+'</span></button>').join('')+'<div class="row" style="margin-top:8px;justify-content:space-between">'+(qi?'<button class="btn alt" id="qback">→ السابق</button>':'<span></span>')+'<button class="btn" id="qnext"'+(qa[qi]?'':' disabled style="opacity:.4"')+'>'+(qi<19?'التالي ←':'اعرضي تقييمي')+'</button></div>';
  if(qi)$('qback').onclick=()=>{qi--;qdraw()};
  $('qnext').onclick=()=>{if(!qa[qi])return;if(qi<19){qi++;qdraw()}else{st.quiz={a:qa.slice(),d:today()};save();qi=0;qa=[];result(st.quiz);home()}};
  window.scrollTo(0,0)}
@@ -430,35 +432,159 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
-/* ---------- Journal ---------- */
-const JS=['الهبّات الساخنة','التعرّق الليلي','اضطرابات النوم','التعب، نقص الطاقة','مزاج منخفض','العصبية، القلق','الضباب الذهني','آلام المفاصل','جفاف المهبل','تراجع الرغبة','الخفقان','احتباس السوائل'];
-let jo=0;
+/* ---------- Mes 90 jours : suivi des symptômes ---------- */
+const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
+const SY=[
+ {k:'bouf',a:'chaleur',t:'الهبّات الساخنة'},{k:'sueur',a:'chaleur',t:'التعرّق الليلي'},{k:'palpi',a:'chaleur',t:'الخفقان'},
+ {k:'endor',a:'sommeil',t:'صعوبة في النوم'},{k:'reveil',a:'sommeil',t:'الاستيقاظ ليلًا'},{k:'fatig',a:'sommeil',t:'التعب عند الاستيقاظ'},{k:'coup',a:'sommeil',t:'هبوط الطاقة خلال النهار'},
+ {k:'irrit',a:'emotions',t:'سرعة الانفعال'},{k:'anx',a:'emotions',t:'القلق'},{k:'humeur',a:'emotions',t:'مزاج منخفض'},{k:'saute',a:'emotions',t:'تقلّبات المزاج'},
+ {k:'brouil',a:'tete',t:'الضباب الذهني'},{k:'memo',a:'tete',t:'النسيان'},
+ {k:'artic',a:'corps',t:'آلام المفاصل'},{k:'muscl',a:'corps',t:'آلام العضلات'},{k:'migr',a:'corps',t:'الصداع'},{k:'peau',a:'corps',t:'جفاف الجلد أو الحكّة'},{k:'cheveu',a:'corps',t:'تساقط الشعر'},
+ {k:'ballon',a:'digestion',t:'الانتفاخ'},{k:'transit',a:'digestion',t:'اضطراب الهضم والإخراج'},{k:'fringale',a:'digestion',t:'الرغبة الشديدة في السكّريات'},{k:'ventre',a:'digestion',t:'زيادة الوزن حول البطن'},{k:'reten',a:'digestion',t:'احتباس السوائل'},
+ {k:'sech',a:'intime',t:'جفاف المهبل'},{k:'desir',a:'intime',t:'تراجع الرغبة'},{k:'fuite',a:'intime',t:'تسرّب البول أو الحاجة الملحّة إليه'},{k:'infect',a:'intime',t:'التهابات المنطقة الحميمة أو المسالك البولية'},
+ {k:'irreg',a:'cycle',t:'دورة غير منتظمة'},{k:'abond',a:'cycle',t:'دورة غزيرة'},{k:'seins',a:'cycle',t:'ألم في الثديين'}];
+const SYB=Object.fromEntries(SY.map(s=>[s.k,s]));
+const AX=[
+ {k:'chaleur',te:'alim',t:'الحرارة',p:'ابدئي بالغذاء: قلّلي المحفّزات (القهوة بعد الظهر، السكّر، الأطباق الحارّة جدًّا)، وأكثري من بذور الكتّان وفول الصويا المخمّر والماء الفاتر.',dk:'nutrition',f:['S00','S01','L26']},
+ {k:'sommeil',te:'phys',t:'النوم والطاقة',p:'ابدئي بالإيقاع: النوم في ساعة ثابتة، عشاء خفيف قبل الثامنة مساءً، لا شاشات في المساء، ضوء النهار في الصباح.',dk:'sommeil',f:['S02','S03','L27']},
+ {k:'emotions',te:'psy',t:'المشاعر',p:'ابدئي بتهدئة الجهاز العصبي: تنفّس بطيء، مشي، حديث مع شخص تثقين به، نباتات مهدّئة.',dk:'stress',f:['S04','S06','L33']},
+ {k:'tete',te:'psy',t:'التركيز',p:'ابدئي بتغذية الدماغ: النوم، الأسماك الدهنية، سكّر دم مستقرّ، قوائم واستراحات حقيقية.',dk:'nutrition',f:['S05','L29']},
+ {k:'corps',te:'phys',t:'الجسم والبشرة',p:'ابدئي بالحركة: 30 دقيقة يوميًّا، تقوية العضلات، تمارين الإطالة، تدليك بالزيوت النباتية.',go:'bouger',f:['S09','S11','L40']},
+ {k:'digestion',te:'alim',t:'الهضم والوزن',p:'ابدئي بطبقك: بروتين في كل وجبة، خضار وألياف، سكّر أقلّ، وجبات في أوقات منتظمة.',dk:'nutrition',f:['S07','S16','L23']},
+ {k:'intime',te:'int',t:'المنطقة الحميمة والبول',p:'ابدئي بالراحة الحميمة: عناية طبيعية، شرب الماء، الحوار مع الزوج، واستشارة طبية إن استمرّ الانزعاج.',f:['S13','S14','L79']},
+ {k:'cycle',te:'int',t:'الدورة',p:'ابدئي بمراقبة دورتك، واطلبي فحص مستوى الحديد، وخطّطي لفحص طبي إن كانت غزيرة جدًّا.',f:['L01','L04','L94']}];
+const AXB=Object.fromEntries(AX.map(a=>[a.k,a]));
+const TE={alim:'نزعة غذائية',psy:'نزعة نفسية وعاطفية',phys:'نزعة جسدية',int:'نزعة هرمونية وحميمة'};
+const CX=[['cafe','قهوة بعد الظهر'],['alcool','منبّهات أخرى'],['sucre','سكّر أو وجبات خفيفة'],['epice','وجبة حارّة أو ثقيلة'],['stress','يوم مُجهِد'],['sport','النشاط البدني'],['nuit','ليلة قصيرة'],['regles','الدورة']];
+const RF=[['sang','نزيف رغم توقّف الدورة منذ 12 شهرًا أو أكثر'],['abond','دورة غزيرة جدًّا (تغيير الفوطة كل ساعة) أو إرهاق شديد'],['poitr','ألم أو ضيق في الصدر، أو ضيق تنفّس غير معتاد'],['sein','كتلة أو تغيّر غير معتاد في الثدي'],['noir','أفكار سوداء أو رغبة في عدم الاستمرار في الحياة']];
+const MRS=[['bouf','sueur'],['palpi'],['endor','reveil'],['humeur'],['irrit'],['anx'],['fatig','coup','brouil'],['desir'],['fuite'],['sech'],['artic','muscl']];
+const MS=[7,30,60,90];
+st.t=st.t||{s0:null,top:[],d:{},w:{},rf:{}};const T=st.t;
+if(!T.mig){const OLD=['bouf','sueur','reveil','fatig','humeur','anx','brouil','artic','sech','desir','palpi','reten'];
+ Object.entries(st.j||{}).forEach(([k,e])=>{const s={};Object.entries(e.s||{}).forEach(([i,v])=>{if(OLD[i])s[OLD[i]]=v});if(Object.keys(s).length||e.n)T.d[k]={s,x:[],n:e.n||''}});T.mig=1;save()}
+const kd=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const dd=(a,b)=>Math.round((kd(b)-kd(a))/864e5);
+const addK=(k,n)=>{const d=kd(k);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tDay=()=>T.s0?dd(T.s0,today())+1:0;
+const tWk=()=>Math.floor((tDay()-1)/7);
+const has=k=>T.d[k]&&Object.keys(T.d[k].s).length>0;
+const dAvg=k=>{if(!has(k))return null;const v=T.top.map(x=>T.d[k].s[x]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+function tStreak(){if(!T.s0)return 0;let k=has(today())?today():addK(today(),-1),n=0,gap=0;
+ while(dd(T.s0,k)>=0){if(has(k)){n++;gap=0}else if(++gap>1)break;k=addK(k,-1)}return n}
+const axPct=s=>Object.fromEntries(AX.map(a=>{const it=SY.filter(x=>x.a===a.k);return[a.k,Math.round(it.reduce((p,x)=>p+(s[x.k]||0),0)/(3*it.length)*100)]}));
+const wAt=n=>{const ks=Object.keys(T.w).map(Number).filter(x=>x<=n).sort((a,b)=>b-a);return ks.length?T.w[ks[0]]:null};
+const mrs=s=>{const v=Math.round(MRS.reduce((p,g)=>p+Math.max(...g.map(x=>s[x]||0))*4/3,0));return[v,v<=4?'أعراض غائبة أو خفيفة جدًّا':v<=8?'أعراض خفيفة':v<=16?'أعراض متوسطة':'أعراض واضحة']};
+function infl(upto){const days=Object.keys(T.d).filter(k=>T.s0&&dd(T.s0,k)>=0&&(!upto||dd(k,upto)>=0)&&dAvg(k)!=null);const out=[];
+ CX.forEach(c=>{const a=days.filter(k=>(T.d[k].x||[]).includes(c[0])).map(dAvg),b=days.filter(k=>!(T.d[k].x||[]).includes(c[0])).map(dAvg);
+  if(a.length<3||b.length<3)return;const m=x=>x.reduce((p,y)=>p+y,0)/x.length,df=m(a)-m(b);if(Math.abs(df)>=.3)out.push([c[1],df])});
+ return out.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))}
+function alerts(){const out=RF.filter(r=>Object.values(T.rf||{}).some(w=>w[r[0]])).map(r=>r[1]);
+ const ks=Object.keys(T.w).map(Number).sort((a,b)=>b-a),l=T.w[ks[0]],p=T.w[ks[1]];
+ if(l&&l.s.palpi===3)out.push('خفقان شديد');
+ if(l&&p&&l.s.humeur===3&&p.s.humeur===3)out.push('مزاج منخفض جدًّا منذ أكثر من أسبوعين');
+ if(l&&l.s.abond===3)out.push('دورة غزيرة جدًّا');
+ return[...new Set(out)]}
+const n1=v=>v.toFixed(1).replace('.',',');
+let tv='main',jo=0,ob={},sel=[],wk={},rfw={},rst=0;
+const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" role="group" aria-label="'+esc(s.t)+'">'+[0,1,2,3].map(x=>'<button data-ts="'+s.k+'" data-tv="'+x+'" data-tm="'+m+'" aria-pressed="'+(v===x)+'">'+x+'</button>').join('')+'</div></div>';
+const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
+const SCL='<p class="muted" style="margin:0 0 6px">0 = غير موجود، 1 = خفيف، 2 = متوسط، 3 = شديد.</p>';
 function journal(){
- const k=dayKey(jo),e=st.j[k]||{s:{},n:''};
- const days=[...Array(28)].map((_,i)=>dayKey(i-27));
- const filled=days.filter(d=>st.j[d]).length;
- const avg=JS.map((s,i)=>{const v=days.map(d=>st.j[d]&&st.j[d].s[i]).filter(x=>x!=null);return{s,i,a:v.length?v.reduce((p,x)=>p+x,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
- const C=['var(--chip)','#A9BDA9','#D0B47C','#B8735D','#7e3f2d'];
- $('journal').innerHTML='<h2 style="font-size:26px;margin:4px 0 4px">مذكّرات مرحلتي الانتقالية</h2><p class="muted" style="margin:0 0 12px">كل مساء، في دقيقتين، دوّني شدّة كل علامة. 0 = غائبة، 1 = خفيفة، 2 = متوسطة، 3 = شديدة.</p>'+
- '<div class="card"><div class="day"><button id="jp" aria-label="Jour précédent">‹</button><b>'+(jo===0?'اليوم':esc(fmtDay(k)))+'</b><button id="jn" aria-label="اليوم التالي" '+(jo>=0?'disabled style="opacity:.35"':'')+'>›</button></div>'+
- JS.map((s,i)=>'<div class="sc"><span>'+esc(s)+'</span><div class="g" role="group" aria-label="'+esc(s)+'">'+[0,1,2,3].map(v=>'<button data-s="'+i+'" data-v="'+v+'" aria-pressed="'+(e.s[i]===v)+'">'+v+'</button>').join('')+'</div></div>').join('')+
- '<label style="display:block;margin-top:12px;font-weight:700">ملاحظات اليوم<textarea id="jnote" placeholder="التوتر، الوجبات، النشاط، المشاعر، الدورة…">'+esc(e.n||'')+'</textarea></label><div class="saved" id="jsv"></div></div>'+
- '<div class="card"><h2>أسابيعي الأربعة الأخيرة</h2><p class="muted" style="margin:0 0 6px">'+filled+(filled>1?' أيام':' يوم')+' مُدوَّنة'+(filled>1?'s':'')+' من 28.</p><div class="legend"><span><i style="background:'+C[0]+'"></i>غير مُدوَّن</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
- JS.map((s,i)=>'<div class="r"><span title="'+esc(s)+'">'+esc(s)+'</span>'+days.map(d=>{const v=st.j[d]&&st.j[d].s[i];return'<i style="background:'+C[v==null?0:v+1]+'"></i>'}).join('')+'</div>').join('')+'</div>'+
- (avg.length?'<h3 style="margin:14px 0 4px">أكثر علاماتك حضورًا</h3><ul class="cl">'+avg.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x.s)+'</span><span class="muted" style="font-weight:700">'+x.a.toFixed(1).replace('.',',')+' / 3</span></li>').join('')+'</ul>':'')+'</div>'+
+ const J=$('journal');
+ if(!T.s0){
+  if(tv==='top')return tTop(true);
+  J.innerHTML='<div class="card prof"><div class="k">أيّامي التسعون</div><h2>افهمي ما يحدث في جسمك</h2><p>20 ثانية يوميًّا لأعراضك الخمسة الرئيسية، ودقيقتان أسبوعيًّا للقائمة الكاملة. تقييمات قصيرة في الأيام 7 و30 و60، ثم تقييمك الكامل في اليوم 90: نزعتك (غذائية، نفسية وعاطفية، جسدية أو هرمونية) ومن أين تبدئين العناية بنفسك.</p><p style="margin:0;font-size:14px">تبقى إجاباتك على هاتفك.</p></div>'+
+  '<div class="card"><h2>الخطوة 1 من 2 · أين أنتِ الآن؟</h2><p class="muted" style="margin:0 0 6px">قيّمي كل عرض من الأعراض الثلاثين حسب ما تعيشينه الآن.</p>'+SCL+fullList(ob,'o')+'<div class="row" style="margin-top:14px"><button class="btn" id="tgo">متابعة</button></div></div>';
+  $('tgo').onclick=()=>{sel=SY.filter(x=>ob[x.k]>0).sort((a,b)=>ob[b.k]-ob[a.k]).slice(0,5).map(x=>x.k);tv='top';journal();scrollTo(0,0)};return}
+ if(tv==='top')return tTop(false);
+ if(tv==='week')return tWeekV();
+ if(tv[0]==='b')return tBilan(+tv.slice(1));
+ const day=tDay(),k=dayKey(jo),e=T.d[k]||{s:{},x:[],n:''},sk=tStreak(),w=tWk(),wd=!!T.w[w],done=MS.filter(m=>day>=m),nx=MS.find(m=>day<m);
+ const days=[...Array(28)].map((_,i)=>dayKey(i-27)),C=['var(--chip)','#A9BDA9','#D0B47C','#B8735D','#7e3f2d'];
+ const all=Object.keys(T.d).filter(x=>dd(T.s0,x)>=0&&dAvg(x)!=null).length,al=alerts(),inf=infl();
+ J.innerHTML='<div class="card prof"><div class="k">أيّامي التسعون</div><h2>'+esc(day>90?'انتهت أيّامك التسعون':fm('اليوم {0} من 90',day))+'</h2><div class="prog" style="margin:4px 0 8px"><i style="width:'+Math.min(100,day/90*100)+'%"></i></div><p style="margin:0">'+esc(fm(sk===1?'الاستمرارية: {0} يوم':'الاستمرارية: {0} أيام',sk))+' · <span style="font-size:14px">'+esc('يوم منسيّ واحد لا يقطع استمراريتك.')+'</span></p></div>'+
+ (al.length?alertCard(al):'')+
+ '<div class="card"><div class="day"><button id="jp" aria-label="اليوم السابق" '+(dd(T.s0,dayKey(jo-1))<0?'disabled style="opacity:.35"':'')+'>‹</button><b>'+(jo===0?'اليوم':esc(fmtDay(k)))+'</b><button id="jn" aria-label="اليوم التالي" '+(jo>=0?'disabled style="opacity:.35"':'')+'>›</button></div>'+SCL+
+ T.top.map(x=>scRow(SYB[x],e.s[x],'d')).join('')+
+ '<h3 class="axh">ما ميّز اليوم</h3><div class="row" style="gap:8px">'+CX.map(c=>'<button class="chip" data-cx="'+c[0]+'" aria-pressed="'+(e.x||[]).includes(c[0])+'">'+esc(c[1])+'</button>').join('')+'</div>'+
+ '<label style="display:block;margin-top:12px;font-weight:700">ملاحظات اليوم<textarea id="jnote" placeholder="الوجبات، المشاعر، الأحداث…">'+esc(e.n||'')+'</textarea></label><div class="saved" id="jsv"></div><button class="btn alt" id="ttop" style="margin-top:4px">تغيير أعراضي الخمسة</button></div>'+
+ '<div class="card"><div class="qth">'+esc(fm('الأسبوع {0}',w+1))+'</div>'+(wd?'<p style="font-weight:600;margin:4px 0 8px">'+esc('تمّ تقييمك الأسبوعي ✓')+'</p><button class="btn alt" id="twk">تعديله</button>':'<h2 style="margin:4px 0 6px">تقييمك الأسبوعي</h2><p class="muted" style="margin:0 0 10px">دقيقتان لتقييم الأعراض الثلاثين: هذا ما يُظهر نزعتك.</p><button class="btn" id="twk">إجراء تقييمي</button>')+'</div>'+
+ '<div class="card"><h2>تقييماتي</h2>'+(done.length?'<div class="row">'+done.map(m=>'<button class="btn'+(m===done[done.length-1]?'':' alt')+'" data-tb="'+m+'">'+esc(m===90?'تقييم الأيام التسعين':fm('تقييم اليوم {0}',m))+'</button>').join('')+'</div>':'')+(nx?'<p class="muted" style="margin:10px 0 0">'+esc(nx-day===1?fm(nx===90?'يصل تقييمك الكامل غدًا.':'التقييم القادم غدًا، في اليوم {0}.',nx):fm(nx===90?'يصل تقييمك الكامل في اليوم 90، بعد {0} أيام.':'التقييم القادم في اليوم {1}، بعد {0} أيام.',nx-day,nx))+'</p>':'')+'</div>'+
+ '<div class="card"><h2>أسابيعي الأربعة الأخيرة</h2><p class="muted" style="margin:0 0 6px">'+esc(fm('الأيام المسجّلة: {0}',all))+'</p><div class="legend"><span><i style="background:'+C[0]+'"></i>غير مُدوَّن</span><span><i style="background:'+C[1]+'"></i>0</span><span><i style="background:'+C[2]+'"></i>1</span><span><i style="background:'+C[3]+'"></i>2</span><span><i style="background:'+C[4]+'"></i>3</span></div><div class="hm">'+
+ T.top.map(x=>'<div class="r"><span title="'+esc(SYB[x].t)+'">'+esc(SYB[x].t)+'</span>'+days.map(d=>{const v=T.d[d]&&T.d[d].s[x];return'<i style="background:'+C[v==null?0:v+1]+'"></i>'}).join('')+'</div>').join('')+'</div>'+curve()+'</div>'+
+ (inf.length?'<div class="card"><h2>ما يبدو أنه يؤثّر في أعراضك</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>ملاحظاتي</h2><p class="muted" style="margin:0 0 8px">تُعاد قراءتها بعد 4 أسابيع، كما في الكتاب.</p>'+
  [['f','العوامل التي يبدو أنها تُفاقم أعراضي'],['m','العوامل التي يبدو أنها تُحسّنها'],['p','ما أريد استكشافه أو مناقشته مع أخصائي']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">انسخي ملخّصًا لاستشارتي</button><button class="btn alt" data-acc="consult" data-join="1">أرسليه إلى أنجيليك</button></div><div class="saved" id="jcs"></div></div>';
- $('jp').onclick=()=>{jo--;journal()};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
- $('jnote').oninput=ev=>{const k=dayKey(jo);st.j[k]=st.j[k]||{s:{},n:''};st.j[k].n=ev.target.value;save();$('jsv').textContent='تمّ الحفظ'};
+ '<div class="row"><button class="btn" id="jcopy">انسخي ملخّصًا لاستشارتي</button><button class="btn alt" data-acc="consult" data-join="1">أرسليه إلى أنجيليك</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">بدء دورة جديدة من 90 يومًا</button></div>';
+ $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
+ $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='تمّ الحفظ'};
  document.querySelectorAll('[data-o]').forEach(t=>t.oninput=()=>{st.obs[t.dataset.o]=t.value;save()});
- $('jcopy').onclick=async()=>{
-  const q=st.quiz;let txt='ملخّص المتابعة — '+new Date().toLocaleDateString('ar-u-nu-latn')+'\n';
-  if(q){const tot=q.a.reduce((s,x)=>s+x,0);txt+='التقييم: '+QZ.P[tot<=34?0:tot<=49?1:2].n+' ('+tot+'/60)، الدورة: '+['دورة منتظمة','دورة غير منتظمة','دورة غائبة أو نادرة جدًا منذ أكثر من 6 أشهر'][q.a[0]-1]+'\n'}
-  txt+='المذكّرات: '+filled+' يومًا مُدوَّنًا من 28\n';avg.forEach(x=>txt+='- '+x.s+' : '+x.a.toFixed(1).replace('.',',')+'/3 في المتوسط\n');
-  if(st.obs.f)txt+='ما يُفاقم: '+st.obs.f+'\n';if(st.obs.m)txt+='ما يُحسّن: '+st.obs.m+'\n';if(st.obs.p)txt+='أسئلتي: '+st.obs.p+'\n';
-  try{await navigator.clipboard.writeText(txt);$('jcs').textContent='تمّ النسخ. الصقيه في رسالة أو ملاحظة.'}catch(e){$('jcs').textContent='تعذّر النسخ هنا. انقلي متوسّطاتك أعلاه يدويًا.'}}}
-function score(i,v){const k=dayKey(jo);st.j[k]=st.j[k]||{s:{},n:''};st.j[k].s[i]=v;save();journal();$('jsv').textContent='تمّ الحفظ';home()}
+ $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
+ $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
+ $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='المسي مرّة أخرى للتأكيد';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
+ $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='تمّ النسخ. الصقيه في رسالة أو ملاحظة.'}catch(e){$('jcs').textContent='تعذّر النسخ هنا. انقلي متوسّطاتك أعلاه يدويًا.'}}}
+function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>اعرضيها على طبيب قريبًا</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('هذه العلامات تحتاج إلى رأي طبي، دون انتظار نهاية أيّامك التسعين.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('إن كانت لديك أفكار سوداء، تحدّثي اليوم إلى طبيب، أو اتّصلي بخدمة الطوارئ أو بخطّ للدعم النفسي. لستِ وحدك.')+'</p>':'')+'</div>'}
+const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'أعراض أقوى (+{0})':'أعراض أخفّ (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('مقارنة بين الأيام التي يوجد فيها هذا العامل والأيام التي لا يوجد فيها، على مقياس من 0 إلى 3. نزعة وليست دليلًا.')+'</p>';
+function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
+ for(let i=0;i<n;i++){const v=[...Array(7)].map((_,j)=>dAvg(addK(T.s0,i-j))).filter((x,j)=>x!=null&&i-j>=0);if(v.length)pts.push([i,v.reduce((a,b)=>a+b,0)/v.length])}
+ if(pts.length<2)return'';const W=300,H=90,X=i=>8+i/(Math.max(n-1,1))*(W-16),Y=v=>H-8-v/3*(H-16);
+ return'<h3 class="axh" style="margin-top:16px">متوسط شدّة أعراضك الخمسة</h3><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="متوسط شدّة أعراضك الخمسة"><line x1="8" x2="'+(W-8)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)"/><line x1="8" x2="'+(W-8)+'" y1="'+Y(3)+'" y2="'+Y(3)+'" stroke="var(--line)" stroke-dasharray="3 3"/><polyline fill="none" stroke="var(--o)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'"/></svg><div class="row muted" style="justify-content:space-between;font-size:13px"><span>'+esc(fm('اليوم {0}',1))+'</span><span>'+esc(fm('اليوم {0}',n))+'</span></div>'}
+function tTop(first){
+ const sc=first?ob:(wAt(tWk())||{s:{}}).s,L2=SY.slice().sort((a,b)=>(sc[b.k]||0)-(sc[a.k]||0));
+ $('journal').innerHTML='<div class="card"><h2>'+esc(first?'الخطوة 2 من 2 · أعراضك الخمسة اليومية':'أعراضك الخمسة اليومية')+'</h2><p class="muted" style="margin:0 0 10px">اختاري الأعراض الخمسة التي تزعجك أكثر. ستقيّمينها كل يوم في 20 ثانية.</p><p style="font-weight:700;margin:0 0 8px" id="tcnt">'+esc(fm('تمّ اختيار {0} من 5',sel.length))+'</p><div class="row" style="gap:8px">'+
+ L2.map(x=>'<button class="chip" data-tp="'+x.k+'" aria-pressed="'+sel.includes(x.k)+'">'+esc(x.t)+(sc[x.k]?' · '+sc[x.k]:'')+'</button>').join('')+'</div><div class="row" style="margin-top:14px">'+(first?'<button class="btn alt" id="tbk">→ رجوع</button>':'')+'<button class="btn" id="tok"'+(sel.length?'':' disabled style="opacity:.4"')+'>'+esc(first?'ابدئي أيّامي التسعين':'حفظ')+'</button></div></div>';
+ if(first)$('tbk').onclick=()=>{tv='main';journal()};
+ $('tok').onclick=()=>{if(!sel.length)return;T.top=sel.slice(0,5);if(first){T.s0=today();T.w={0:{s:Object.assign({},ob),d:today()}};T.rf={}}tv='main';jo=0;save();journal();home();scrollTo(0,0)}}
+function tWeekV(){const w=tWk();
+ $('journal').innerHTML='<div class="card"><h2>'+esc(fm('تقييم الأسبوع {0}',w+1))+'</h2><p class="muted" style="margin:0 0 6px">قيّمي كل عرض حسب أسبوعك.</p>'+SCL+fullList(wk,'w')+
+ '<h3 class="axh">هذا الأسبوع، هل لاحظتِ…</h3>'+RF.map(r=>'<label class="sc" style="grid-template-columns:auto minmax(0,1fr);cursor:pointer"><input type="checkbox" data-rf="'+r[0]+'"'+(rfw[r[0]]?' checked':'')+' style="width:22px;height:22px"><span>'+esc(r[1])+'</span></label>').join('')+
+ '<div class="row" style="margin-top:14px"><button class="btn alt" id="tbk">→ رجوع</button><button class="btn" id="tok">حفظ تقييمي</button></div></div>';
+ document.querySelectorAll('[data-rf]').forEach(c=>c.onchange=()=>{rfw[c.dataset.rf]=c.checked});
+ $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
+ $('tok').onclick=()=>{T.w[w]={s:Object.assign({},wk),d:today()};T.rf=T.rf||{};T.rf[w]=Object.fromEntries(Object.entries(rfw).filter(x=>x[1]));save();tv='main';journal();home();scrollTo(0,0)}}
+function tBilan(m){
+ const end=addK(T.s0,m-1),w0=T.w[0]?T.w[0].s:{},lw=wAt(Math.floor(m/7)),last=lw?lw.s:w0,p0=axPct(w0),p1=axPct(last),fin=m===90;
+ const noted=Object.keys(T.d).filter(k=>dd(T.s0,k)>=0&&dd(k,end)>=0&&has(k)).length;
+ const ws=Object.keys(T.w).map(Number).filter(x=>x<=Math.floor(m/7)).map(x=>axPct(T.w[x].s)),pa=Object.fromEntries(AX.map(a=>[a.k,Math.round(ws.reduce((s,x)=>s+x[a.k],0)/Math.max(1,ws.length))])),dom=AX.map(a=>[a,pa[a.k]]).filter(x=>x[1]>=20).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ const av=(a,b)=>{const v=[...Array(b-a+1)].map((_,i)=>dAvg(addK(T.s0,a-1+i))).filter(x=>x!=null);return v.length?v.reduce((p,q)=>p+q,0)/v.length:null};
+ const e0=av(1,7),e1=m>7?av(m-6,m):null,[mv,ml]=mrs(last),inf=infl(end),al=alerts();
+ const col=v=>v<25?'#A9BDA9':v<50?'#D0B47C':'#B8735D';
+ $('journal').innerHTML='<button class="btn alt" id="tbk" style="margin-bottom:12px">→ أيّامي التسعون</button>'+
+ '<div class="card prof"><div class="k">'+esc(fm('{0} يومًا مسجّلًا من {1}',noted,m))+'</div><h2>'+esc(fin?'تقييمي للأيام التسعين':fm('تقييم اليوم {0}',m))+'</h2><p style="margin:0">'+esc(dom.length?fm('ملفّك: {0}',TE[dom[0][0].te])+(dom[1]&&dom[1][0].te!==dom[0][0].te?fm('، مع جانب {0}',TE[dom[1][0].te].toLowerCase()):'')+'.':'تبقى أعراضك خفيفة في جميع المحاور. واصلي التسجيل لتوضيح ملفّك.')+'</p></div>'+
+ (al.length?alertCard(al):'')+
+ '<div class="card"><h2>محاورك الثمانية</h2><p class="muted" style="margin:0 0 8px">'+esc(m>7&&lw&&lw!==T.w[0]?'الشدّة في البداية ثم اليوم، كنسبة مئوية من الحدّ الأقصى.':'الشدّة في البداية، كنسبة مئوية من الحدّ الأقصى.')+'</p><div class="bars">'+
+ AX.map(a=>'<div class="bar"><span>'+esc(a.t)+'</span><small>'+(m>7&&lw&&lw!==T.w[0]?p0[a.k]+' % → '+p1[a.k]+' %':p1[a.k]+' %')+'</small><div class="tr"><i style="width:'+Math.max(4,p1[a.k])+'%;background:'+col(p1[a.k])+'"></i></div></div>').join('')+'</div></div>'+
+ (e1!=null&&e0!=null?'<div class="card"><h2>أعراضك الخمسة اليومية</h2><p style="margin:0">'+esc(fm('متوسط الأسبوع الأول: {0} من 3. متوسط الأيام السبعة الأخيرة: {1} من 3.',n1(e0),n1(e1)))+'</p><p class="muted" style="margin:6px 0 0">'+esc(e1<e0-.2?'أعراضك تخفّ. ما تفعلينه ينجح: استمرّي.':e1>e0+.2?'أعراضك تشتدّ. هذه معلومة ثمينة: انظري ما الذي تغيّر، وتحدّثي إلى مختصّ إن استمرّ ذلك.':'أعراضك مستقرّة في الوقت الحالي.')+'</p>'+curve(m)+'</div>':'')+
+ dom.map(x=>'<div class="card"><div class="qth">'+esc(TE[x[0].te])+' · '+esc(x[0].t)+' · '+x[1]+' %</div><h2 style="margin:4px 0 6px">من أين تبدئين</h2><p style="margin:0 0 10px">'+esc(x[0].p)+'</p>'+(x[0].go?'<button class="btn alt" data-go="'+x[0].go+'" style="margin-bottom:10px">حصّتي لهذا اليوم</button>':x[0].dk?'<button class="btn alt" data-go="conseils" data-dk="'+x[0].dk+'" style="margin-bottom:10px">عرض النصائح</button>':'')+x[0].f.filter(id=>byId[id]).slice(0,2).map(id=>card(byId[id])).join('')+'</div>').join('')+
+ (inf.length?'<div class="card"><h2>ما يبدو أنه يؤثّر في أعراضك</h2>'+inflList(inf)+'</div>':'')+
+ (m>=30?'<div class="card"><h2>مرجع دولي</h2><p style="margin:0">'+esc(fm('تقدير مستوحى من Menopause Rating Scale: {0} من 44، {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">مقياس يستخدمه الأطباء في العالم كلّه. يمكنك أن تُريهم هذا الرقم.</p></div>':'')+
+ (fin?'<div class="card mist"><h2 style="font-size:19px">ناقشي تقييمك مع أنجيليك</h2><p class="muted" style="margin:0 0 10px">تقييمك نقطة انطلاق. في الاستشارة، تُعيد أنجيليك قراءته معك وتبني خطتك الشخصية.</p><button class="btn" data-acc="consult" data-join="1">اطلبي استشارة</button></div>':'')+
+ '<div class="warn">يصف هذا التقييم ملفًّا وليس تشخيصًا. ولا يغني عن رأي الطبيب.</div><div class="row"><button class="btn alt" id="jcopy">نسخ تقييمي</button></div><div class="saved" id="jcs"></div>';
+ $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
+ $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='تمّ النسخ. الصقيه في رسالة أو ملاحظة.'}catch(e){$('jcs').textContent='تعذّر النسخ هنا. انقلي متوسّطاتك أعلاه يدويًا.'}};
+ scrollTo(0,0)}
+function summary(m){
+ const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='مافو · أيّامي التسعون · '+new Date().toLocaleDateString('ar-u-nu-latn')+'\n'+fm('اليوم {0} من 90',day)+'\n';
+ t+='حسب المحور:\n\n'+AX.map(a=>'- '+a.t+' : '+p[a.k]+' %').join('\n')+'\n';
+ t+='الأعراض اليومية:\n\n'+T.top.map(x=>{const v=Object.keys(T.d).filter(k=>T.d[k].s[x]!=null).map(k=>T.d[k].s[x]);return'- '+SYB[x].t+' : '+(v.length?n1(v.reduce((a,b)=>a+b,0)/v.length)+'/3':'–')}).join('\n')+'\n';
+ const [mv,ml]=mrs(s);t+=fm('تقدير مستوحى من Menopause Rating Scale: {0} من 44، {1}.',mv,ml.toLowerCase())+'\n';
+ infl().forEach(x=>t+='- '+x[0]+' : '+fm(x[1]>0?'أعراض أقوى (+{0})':'أعراض أخفّ (−{0})',n1(Math.abs(x[1])))+'\n');
+ if(st.obs.f)t+='ما يُفاقم: '+st.obs.f+'\n';if(st.obs.m)t+='ما يُحسّن: '+st.obs.m+'\n';if(st.obs.p)t+='أسئلتي: '+st.obs.p+'\n';
+ return t}
+function tScore(k,v,m){
+ if(m==='o'){ob[k]=v}else if(m==='w'){wk[k]=v}else{const d=dayKey(jo);T.d[d]=T.d[d]||{s:{},x:[],n:''};T.d[d].s[k]=v;save();home()}
+ const y=scrollY;document.querySelectorAll('[data-ts="'+k+'"][data-tm="'+m+'"]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tv===v));
+ if(m==='d'){journal();const s=$('jsv');if(s)s.textContent='تمّ الحفظ'}scrollTo(0,y)}
+function tCx(c){const d=dayKey(jo);T.d[d]=T.d[d]||{s:{},x:[],n:''};const x=T.d[d].x=T.d[d].x||[],i=x.indexOf(c);if(i>-1)x.splice(i,1);else x.push(c);save();
+ document.querySelectorAll('[data-cx="'+c+'"]').forEach(b=>b.setAttribute('aria-pressed',x.includes(c)))}
+function tPick(k){const i=sel.indexOf(k);if(i>-1)sel.splice(i,1);else if(sel.length<5)sel.push(k);
+ document.querySelectorAll('[data-tp]').forEach(b=>b.setAttribute('aria-pressed',sel.includes(b.dataset.tp)));$('tcnt').textContent=fm('تمّ اختيار {0} من 5',sel.length);
+ const o=$('tok');o.disabled=!sel.length;o.style.opacity=sel.length?'':'.4'}
+function homeT(){
+ if(!T.s0)return'<div class="card"><div class="qth">جديد · أيّامي التسعون</div><h2 style="margin:4px 0 6px">تابعي أعراضك لمدّة 90 يومًا</h2><p class="muted" style="margin:0 0 10px">20 ثانية يوميًّا. بعد 90 يومًا، تقييمك الكامل: نزعتك ومن أين تبدئين العناية بنفسك.</p><button class="btn" data-go="journal">ابدئي</button></div>';
+ const k=today(),e=T.d[k],nj=e?T.top.filter(x=>e.s[x]!=null).length:0,day=tDay(),wd=!!T.w[tWk()],bm=MS.filter(m=>day>=m).pop();
+ return'<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">'+esc(day>90?'أيّامي التسعون':fm('اليوم {0} من 90',Math.max(1,day)))+'</h2><span class="muted" style="font-size:14px;font-weight:600">'+esc(fm(tStreak()===1?'الاستمرارية: {0} يوم':'الاستمرارية: {0} أيام',tStreak()))+'</span></div><p class="muted" style="margin:6px 0 10px">'+esc(fm('تمّ تسجيل {0} من 5 أعراض اليوم',nj))+(wd?'':' · '+esc('التقييم الأسبوعي لم يُنجز بعد'))+'</p><div class="row"><button class="btn" data-go="journal">'+(nj?'أكملي':'دوّني يومي')+'</button>'+(bm?'<button class="btn alt" data-tb="'+bm+'">'+esc(bm===90?'تقييم الأيام التسعين':fm('تقييم اليوم {0}',bm))+'</button>':'')+'</div></div>'}
 
 /* ---------- Conseils ---------- */
 const DOM=[
@@ -900,11 +1026,11 @@ const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','استشارة فردية','معرفة المزيد عن الاستشارات'],['rappel','أن يُتّصَل بي للحديث عن ذلك','أن يُتّصَل بي'],['prog','البرنامج الجماعي « 8 أسابيع »','تطبيق مافو (انقطاع الطمث)'],['atelier','ورشة أو محاضرة','تنظيم ورشة (بلدية، جمعية، مؤسسة)'],['commu','الانضمام إلى مجتمع مافو على واتساب','تطبيق مافو (انقطاع الطمث)'],['agenda','أن أُبلَّغ بالورشات والبثّ المباشر القادمة','المشاركة في ورشة']];
 let accPre=null,accJoin=false;
 function resume(){
- const q=st.quiz,days=[...Array(28)].map((_,i)=>dayKey(i-27)),filled=days.filter(d=>st.j[d]).length;
- const avg=JS.map((s,i)=>{const v=days.map(d=>st.j[d]&&st.j[d].s[i]).filter(x=>x!=null);return{s,a:v.length?v.reduce((p,x)=>p+x,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
+ const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
+ const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
  if(q){const tot=q.a.reduce((s,x)=>s+x,0);t+='Bilan Mafo : '+QZ.P[tot<=34?0:tot<=49?1:2].n+' ('+tot+'/60)، أُجري في '+new Date(q.d).toLocaleDateString('ar-u-nu-latn')+'. '}
- if(filled){t+='المذكّرات: '+filled+' يومًا مُدوَّنًا من 28. أكثر العلامات حضورًا: '+avg.slice(0,5).map(x=>x.s+' '+x.a.toFixed(1).replace('.',',')+'/3').join(', ')+'. '}
+ if(filled){t+=fm('أيّامي التسعون: {0} أيام مسجّلة. الأعراض اليومية: ',filled)+''+avg.slice(0,5).map(x=>x.s+' '+x.a.toFixed(1).replace('.',',')+'/3').join(', ')+'. '}
  if(st.obs&&st.obs.p)t+='أسئلتي: '+st.obs.p;
  return t.trim()}
 function accompagnement(){
@@ -1070,9 +1196,9 @@ function home(){
  const nj=e?Object.keys(e.s).length:0;
  $('home').innerHTML=(q?'<div class="card prof"><div class="k">ملفّك</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">بروتوكولي</button><button class="btn alt" data-go="bilan">اعرضي تقييمي</button></div></div>'
   :'<div class="card prof"><div class="k">الخطوة الأولى</div><h2 style="font-size:24px">أجري تقييمك في 5 دقائق</h2><p>20 سؤالًا لتحديد موقعك في مرحلتك الانتقالية وتلقّي أول خلاصة شخصية.</p><button class="btn o" data-go="bilan">ابدئي التقييم</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">المرافقة</div><p style="font-weight:600;margin:2px 0 8px">تفضّلين توجيهًا شخصيًا؟ ترافقك أنجيليك بالفيديو، أينما كنتِ، فرديًا أو ضمن مجموعة.</p><div class="row"><button class="btn alt" data-go="accompagnement">اكتشفي</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">واتساب</a></div></div></div>'+'<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">مذكّراتي اليوم</h2><span class="muted" style="font-size:14px;font-weight:600">'+nj+' / 12 علامة مُدوَّنة</span></div><p class="muted" style="margin:6px 0 10px">دقيقتان، كل مساء. بعد 4 أسابيع، تظهر اتجاهاتك.</p><button class="btn" data-go="journal">'+(nj?'أكملي':'دوّني يومي')+'</button></div>'+
+ '<div class="card acc-mini nop"><div><div class="qth">المرافقة</div><p style="font-weight:600;margin:2px 0 8px">تفضّلين توجيهًا شخصيًا؟ ترافقك أنجيليك بالفيديو، أينما كنتِ، فرديًا أو ضمن مجموعة.</p><div class="row"><button class="btn alt" data-go="accompagnement">اكتشفي</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">واتساب</a></div></div></div>'+homeT()+
  '<div class="card"><div class="qth">خطوة اليوم · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">كل النصائح '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">تحرّكي · '+(st.mv&&st.mv[k]?'أُنجز اليوم ✓':'30 دقيقة')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'اعرضي متابعتي':'حصّتي اليوم')+'</button></div>')(SE[dIdx()])+(n0=>n0?'<div class="qth" style="margin:4px 0 6px">الموعد القادم</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">للشريك</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ساعدي زوجك على فهم ما تعيشينه.</p><button class="btn alt" data-go="hommes">اعرضي صفحة « للشريك »</button></div>'+'<div class="card mist"><div class="qth">جديد · سلسلة صوتية</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">انقطاع الطمث والتجدّد، الكتاب في 10 حلقات من 4 دقائق (بالفرنسية)</p><button class="btn alt" data-go="ecouter">استمعي إلى السلسلة</button></div>'+
+ (S0=>'<div class="card"><div class="qth">تحرّكي · '+(st.mv&&st.mv[k]?'أُنجز اليوم ✓':'30 دقيقة')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'اعرضي متابعتي':'حصّتي اليوم')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">الموعد القادم</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">للشريك</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ساعدي زوجك على فهم ما تعيشينه.</p><button class="btn alt" data-go="hommes">اعرضي صفحة « للشريك »</button></div>'+'<div class="card mist"><div class="qth">جديد · سلسلة صوتية</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">انقطاع الطمث والتجدّد، الكتاب في 10 حلقات من 4 دقائق (بالفرنسية)</p><button class="btn alt" data-go="ecouter">استمعي إلى السلسلة</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">وصفة اليوم</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">بطاقة اليوم</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">مافو تطبيق من Mussima</div><p style="margin:4px 0 10px">استشارات وورشات وكتب وبثّ مباشر لأنجيليك إيبي: كل شيء على الموقع.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">زوري mussima.fr</a></div>'}
 
@@ -1168,10 +1294,13 @@ document.addEventListener('click',ev=>{
  const af=ev.target.closest('[data-agf]');if(af){agf=af.dataset.agf;communaute();return}
  const aq=ev.target.closest('[data-acc]');if(aq){accPre=aq.dataset.acc;accJoin=aq.dataset.join==='1';if(location.hash==='#accompagnement')accompagnement();else location.hash='accompagnement';return}
  const o=ev.target.closest('.opt');if(o){answer(+o.dataset.a);return}
- const s=ev.target.closest('[data-s]');if(s){score(+s.dataset.s,+s.dataset.v);return}
+ const ts=ev.target.closest('[data-ts]');if(ts){tScore(ts.dataset.ts,+ts.dataset.tv,ts.dataset.tm);return}
+ const cx=ev.target.closest('[data-cx]');if(cx){tCx(cx.dataset.cx);return}
+ const tp=ev.target.closest('[data-tp]');if(tp){tPick(tp.dataset.tp);return}
+ const tb=ev.target.closest('[data-tb]');if(tb){tv='b'+tb.dataset.tb;if(location.hash==='#journal')journal();else location.hash='journal';return}
  const c=ev.target.closest('[data-cat]');if(c){cat=c.dataset.cat;lib();return}
  const d=ev.target.closest('[data-d]');if(d){dk=d.dataset.d;conseils();return}
- const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
+ const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if($('gsv').classList.contains('on'))$('gsx').click();else if($('rd').classList.contains('on'))$('rdx').click()});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 show();
