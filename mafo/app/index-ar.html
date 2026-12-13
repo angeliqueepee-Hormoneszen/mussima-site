@@ -353,8 +353,8 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','الرئيسية'],['suivi','متابعتي'],['savoirs','تعلّمي'],['vitalite','الحيوية'],['communaute','المجتمع'],['hommes','للشريك']];
-const GROUPS={suivi:[['bilan','التقييم'],['journal','أيّامي التسعون']],savoirs:[['fiches','البطاقات'],['ecouter','استمعي'],['conseils','نصائح']],vitalite:[['cuisine','المطبخ'],['bouger','تحرّكي']]};
+const TABS=[['accueil','الرئيسية'],['journal','متابعتي'],['savoirs','تعلّمي'],['vitalite','الحيوية'],['communaute','المجتمع'],['hommes','للشريك']];
+const GROUPS={savoirs:[['fiches','البطاقات'],['ecouter','استمعي'],['conseils','نصائح']],vitalite:[['cuisine','المطبخ'],['bouger','تحرّكي']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -432,6 +432,26 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
+/* ---------- Mafo+ (abonnement) ---------- */
+(()=>{try{const u=new URLSearchParams(location.search).get('mafoplus');if(u&&u.toUpperCase()==='FONDATRICE2027'){st.plus={k:'test',d:today()};save()}else if(u==='off'){delete st.plus;save()}}catch(e){}})();
+const isPlus=()=>!!st.plus;
+const PS=['استبيان من 5 دقائق: عمرك، ودورتك، وسوابقك الصحية، ونمط حياتك، وأولوياتك.','14 يومًا من متابعة أعراضك، في 20 ثانية يوميًّا.','تقييمك المعمّق: ملفّك، وأعراضك الرئيسية، وما يؤثّر فيها.','خطّتك لمدّة 90 يومًا، مع نصيحة شخصية كل يوم، تُعدَّل على الطريق.'];
+const PI=['المتابعة اليومية لثلاثين عرضًا ومنحنياتك','تقييمك المعمّق وملفّك: غذائي، نفسي وعاطفي، جسدي أو هرموني','خطّتك لمدّة 90 يومًا ونصيحة اليوم','تنبيه عندما يحتاج عرضٌ ما إلى رأي طبي','تبقى بياناتك الصحية على هاتفك'];
+function homePlus(){return'<div class="card prof"><div class="k">جديد · مافو+</div><h2 style="font-size:24px">مسارك الشخصي</h2><p>متابعة أعراضك، وتقييم معمّق، وخطّة لمدّة 90 يومًا مصمّمة لك. الافتتاح في يناير.</p><button class="btn o" data-go="journal">اكتشفي مافو+</button></div>'}
+function plusPage(){
+ const PR=['fr','en'].indexOf(window.MAFO_LANG||'fr')>=0,w=st.wl;
+ $('journal').innerHTML='<div class="card prof"><div class="k">مافو+ · الافتتاح في يناير</div><h2>مسارك الشخصي</h2><p style="margin:0">أسبوعان لفهم ما يحدث في جسمك، ثم 90 يومًا من المرافقة المصمّمة لك، مع أنجليك إيبي، اختصاصية العلاج الطبيعي.</p></div>'+
+ '<div class="card"><h2>كيف يعمل</h2><ul class="cl">'+PS.map((x,i)=>'<li><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(x)+'</span></li>').join('')+'</ul></div>'+
+ '<div class="card"><h2>كل ما هو مشمول</h2><ul class="cl">'+PI.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ (PR?'<div class="card"><div class="qth">Offre de lancement · tout inclus</div><p style="font-size:22px;font-weight:700;margin:6px 0 2px">39,99 € par an</p><p style="margin:0 0 8px">soit 3,33 € par mois, ou 6,99 € par mois sans engagement.</p><p class="muted" style="margin:0">Moins cher qu’une seule consultation.</p></div>':'<div class="card"><p style="margin:0">ستُعلَن الأسعار الخاصة ببلدك عند الافتتاح.</p></div>')+
+ '<div class="card mist"><h2 style="font-size:19px">كوني على علم بالافتتاح</h2>'+(w?'<p style="margin:0;font-weight:600">'+esc('تمّ التسجيل ✓ ستصلك رسالة بالبريد الإلكتروني يوم الإطلاق.')+'</p>':'<p class="muted" style="margin:0 0 6px">اتركي بريدك الإلكتروني: ستصلك رسالة يوم الإطلاق.</p><label class="fl">الاسم<input id="w-p" autocomplete="given-name"></label><label class="fl">البريد الإلكتروني<input id="w-e" type="email" autocomplete="email"></label><label class="gest"><input type="checkbox" id="w-r"><span>أوافق على تلقّي رسائل من مافو وموسيما. يمكنني إلغاء الاشتراك في أي وقت.</span></label><button class="btn" id="w-s" style="margin-top:10px">أبلغوني</button><p class="saved" id="w-m"></p>')+'</div>'+
+ '<p class="muted" style="margin:6px 4px 14px">تبقى البطاقات والصوت والوصفات والحركة والمجتمع مجانية.</p>';
+ if(!w)$('w-s').onclick=()=>{const m=$('w-m'),p=$('w-p').value.trim(),e=$('w-e').value.trim(),say=(c,x)=>{m.textContent=x;m.style.color=c?'var(--t)':'var(--g)'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return say(1,'يُرجى التحقّق من بريدك الإلكتروني.');
+  if(!$('w-r').checked)return say(1,'يُرجى تحديد المربّع لتلقّي رسالة الإطلاق.');
+  const d={EMAIL:e,PRENOM:p,NOM:'',MESSAGE:'Mafo+ | '+(window.MAFO_LANG||'fr'),email_address_check:'',locale:'fr'};
+  if(!navigator.onLine){st.pend=(st.pend||[]).concat([d])}else{accPost(d).catch(()=>{st.pend=(st.pend||[]).concat([d]);save()})}
+  st.wl=today();save();plusPage();try{fetch('https://mussima.goatcounter.com/count?e=true&p=mafo-plus-liste-attente&rnd='+Math.random(),{mode:'no-cors'}).catch(()=>{})}catch(x){}}}
 /* ---------- Mes 90 jours : suivi des symptômes ---------- */
 const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
 const SY=[
@@ -490,6 +510,7 @@ const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" ro
 const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
 const SCL='<p class="muted" style="margin:0 0 6px">0 = غير موجود، 1 = خفيف، 2 = متوسط، 3 = شديد.</p>';
 function journal(){
+ if(!isPlus())return plusPage();
  const J=$('journal');
  if(!T.s0){
   if(tv==='top')return tTop(true);
@@ -515,7 +536,7 @@ function journal(){
  (inf.length?'<div class="card"><h2>ما يبدو أنه يؤثّر في أعراضك</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>ملاحظاتي</h2><p class="muted" style="margin:0 0 8px">تُعاد قراءتها بعد 4 أسابيع، كما في الكتاب.</p>'+
  [['f','العوامل التي يبدو أنها تُفاقم أعراضي'],['m','العوامل التي يبدو أنها تُحسّنها'],['p','ما أريد استكشافه أو مناقشته مع أخصائي']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">انسخي ملخّصًا لاستشارتي</button><button class="btn alt" data-acc="consult" data-join="1">أرسليه إلى أنجيليك</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row"><button class="btn alt" data-acc="consult">Demander une consultation</button></div></div>'+
  '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">بدء دورة جديدة من 90 يومًا</button></div>';
  $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
  $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='تمّ الحفظ'};
@@ -523,7 +544,7 @@ function journal(){
  $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
  $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
  $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='المسي مرّة أخرى للتأكيد';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='تمّ النسخ. الصقيه في رسالة أو ملاحظة.'}catch(e){$('jcs').textContent='تعذّر النسخ هنا. انقلي متوسّطاتك أعلاه يدويًا.'}}}
+}
 function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>اعرضيها على طبيب قريبًا</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('هذه العلامات تحتاج إلى رأي طبي، دون انتظار نهاية أيّامك التسعين.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('إن كانت لديك أفكار سوداء، تحدّثي اليوم إلى طبيب، أو اتّصلي بخدمة الطوارئ أو بخطّ للدعم النفسي. لستِ وحدك.')+'</p>':'')+'</div>'}
 const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'أعراض أقوى (+{0})':'أعراض أخفّ (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('مقارنة بين الأيام التي يوجد فيها هذا العامل والأيام التي لا يوجد فيها، على مقياس من 0 إلى 3. نزعة وليست دليلًا.')+'</p>';
 function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
@@ -560,9 +581,8 @@ function tBilan(m){
  (inf.length?'<div class="card"><h2>ما يبدو أنه يؤثّر في أعراضك</h2>'+inflList(inf)+'</div>':'')+
  (m>=30?'<div class="card"><h2>مرجع دولي</h2><p style="margin:0">'+esc(fm('تقدير مستوحى من Menopause Rating Scale: {0} من 44، {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">مقياس يستخدمه الأطباء في العالم كلّه. يمكنك أن تُريهم هذا الرقم.</p></div>':'')+
  (fin?'<div class="card mist"><h2 style="font-size:19px">ناقشي تقييمك مع أنجيليك</h2><p class="muted" style="margin:0 0 10px">تقييمك نقطة انطلاق. في الاستشارة، تُعيد أنجيليك قراءته معك وتبني خطتك الشخصية.</p><button class="btn" data-acc="consult" data-join="1">اطلبي استشارة</button></div>':'')+
- '<div class="warn">يصف هذا التقييم ملفًّا وليس تشخيصًا. ولا يغني عن رأي الطبيب.</div><div class="row"><button class="btn alt" id="jcopy">نسخ تقييمي</button></div><div class="saved" id="jcs"></div>';
+ '<div class="warn">يصف هذا التقييم ملفًّا وليس تشخيصًا. ولا يغني عن رأي الطبيب.</div>';
  $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='تمّ النسخ. الصقيه في رسالة أو ملاحظة.'}catch(e){$('jcs').textContent='تعذّر النسخ هنا. انقلي متوسّطاتك أعلاه يدويًا.'}};
  scrollTo(0,0)}
 function summary(m){
  const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='مافو · أيّامي التسعون · '+new Date().toLocaleDateString('ar-u-nu-latn')+'\n'+fm('اليوم {0} من 90',day)+'\n';
@@ -1025,7 +1045,7 @@ const LIVRES=[['Ménopause & Renaissance','افهمي جسدك واعبري هذ
 const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','استشارة فردية','معرفة المزيد عن الاستشارات'],['rappel','أن يُتّصَل بي للحديث عن ذلك','أن يُتّصَل بي'],['prog','البرنامج الجماعي « 8 أسابيع »','تطبيق مافو (انقطاع الطمث)'],['atelier','ورشة أو محاضرة','تنظيم ورشة (بلدية، جمعية، مؤسسة)'],['commu','الانضمام إلى مجتمع مافو على واتساب','تطبيق مافو (انقطاع الطمث)'],['agenda','أن أُبلَّغ بالورشات والبثّ المباشر القادمة','المشاركة في ورشة']];
 let accPre=null,accJoin=false;
-function resume(){
+function resume(){return'';
  const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
  const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
@@ -1194,9 +1214,8 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(q?'<div class="card prof"><div class="k">ملفّك</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">بروتوكولي</button><button class="btn alt" data-go="bilan">اعرضي تقييمي</button></div></div>'
-  :'<div class="card prof"><div class="k">الخطوة الأولى</div><h2 style="font-size:24px">أجري تقييمك في 5 دقائق</h2><p>20 سؤالًا لتحديد موقعك في مرحلتك الانتقالية وتلقّي أول خلاصة شخصية.</p><button class="btn o" data-go="bilan">ابدئي التقييم</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">المرافقة</div><p style="font-weight:600;margin:2px 0 8px">تفضّلين توجيهًا شخصيًا؟ ترافقك أنجيليك بالفيديو، أينما كنتِ، فرديًا أو ضمن مجموعة.</p><div class="row"><button class="btn alt" data-go="accompagnement">اكتشفي</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">واتساب</a></div></div></div>'+homeT()+
+ $('home').innerHTML=(isPlus()?homeT():homePlus())+
+ '<div class="card acc-mini nop"><div><div class="qth">المرافقة</div><p style="font-weight:600;margin:2px 0 8px">تفضّلين توجيهًا شخصيًا؟ ترافقك أنجيليك بالفيديو، أينما كنتِ، فرديًا أو ضمن مجموعة.</p><div class="row"><button class="btn alt" data-go="accompagnement">اكتشفي</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">واتساب</a></div></div></div>'+
  '<div class="card"><div class="qth">خطوة اليوم · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">كل النصائح '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">تحرّكي · '+(st.mv&&st.mv[k]?'أُنجز اليوم ✓':'30 دقيقة')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'اعرضي متابعتي':'حصّتي اليوم')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">الموعد القادم</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">للشريك</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ساعدي زوجك على فهم ما تعيشينه.</p><button class="btn alt" data-go="hommes">اعرضي صفحة « للشريك »</button></div>'+'<div class="card mist"><div class="qth">جديد · سلسلة صوتية</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">انقطاع الطمث والتجدّد، الكتاب في 10 حلقات من 4 دقائق (بالفرنسية)</p><button class="btn alt" data-go="ecouter">استمعي إلى السلسلة</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">وصفة اليوم</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">بطاقة اليوم</div>'+card(fd)+
@@ -1269,6 +1288,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
+ if(h==='bilan'){location.replace('#journal');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
  if(h.startsWith('epice-')){if(gs)gsClose();epice(h.slice(6));return}

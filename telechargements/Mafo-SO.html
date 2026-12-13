@@ -356,8 +356,8 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Hoyga'],['suivi','La-socodkayga'],['savoirs','Barasho'],['vitalite','Firfircooni'],['communaute','Bulsho'],['hommes','Isaga']];
-const GROUPS={suivi:[['bilan','Qiimeyn'],['journal','Maalmahayga 90']],savoirs:[['fiches','Warqado'],['ecouter','Dhegeyso'],['conseils','Talooyin']],vitalite:[['cuisine','Cunto-karin'],['bouger','Dhaqdhaqaaq']]};
+const TABS=[['accueil','Hoyga'],['journal','La-socodkayga'],['savoirs','Barasho'],['vitalite','Firfircooni'],['communaute','Bulsho'],['hommes','Isaga']];
+const GROUPS={savoirs:[['fiches','Warqado'],['ecouter','Dhegeyso'],['conseils','Talooyin']],vitalite:[['cuisine','Cunto-karin'],['bouger','Dhaqdhaqaaq']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -435,6 +435,26 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
+/* ---------- Mafo+ (abonnement) ---------- */
+(()=>{try{const u=new URLSearchParams(location.search).get('mafoplus');if(u&&u.toUpperCase()==='FONDATRICE2027'){st.plus={k:'test',d:today()};save()}else if(u==='off'){delete st.plus;save()}}catch(e){}})();
+const isPlus=()=>!!st.plus;
+const PS=['Su’aalo 5 daqiiqo ah: da’daada, wareeggaaga caadada, taariikhdaada caafimaad, qaab nololeedkaaga iyo mudnaantaada.','14 maalmood oo la socodka calaamadahaaga, 20 ilbiriqsi maalintii.','Qiimeyntaada qoto dheer: muuqaalkaaga, calaamadahaaga ugu waaweyn iyo waxa saameeya.','Qorshahaaga 90-ka maalmood, oo leh talo gaar ah maalin kasta, lana hagaajiyo jidka.'];
+const PI=['La socodka maalinlaha ah ee 30 calaamadood iyo jaantusyadaada','Qiimeyntaada qoto dheer iyo muuqaalkaaga: cunto, maskax iyo dareen, jir ama hormoon','Qorshahaaga 90-ka maalmood iyo talada maalinta','Digniin marka calaamad u baahato talo dhakhtar','Xogtaada caafimaad waxay ku jirtaa taleefankaaga'];
+function homePlus(){return'<div class="card prof"><div class="k">Cusub · Mafo+</div><h2 style="font-size:24px">Socdaalkaaga gaarka ah</h2><p>La socodka calaamadahaaga, qiimeyn qoto dheer iyo qorshe 90 maalmood ah oo laguu diyaariyay. Furitaan Janaayo.</p><button class="btn o" data-go="journal">Baro Mafo+</button></div>'}
+function plusPage(){
+ const PR=['fr','en'].indexOf(window.MAFO_LANG||'fr')>=0,w=st.wl;
+ $('journal').innerHTML='<div class="card prof"><div class="k">Mafo+ · Furitaan Janaayo</div><h2>Socdaalkaaga gaarka ah</h2><p style="margin:0">Laba toddobaad si aad u fahanto waxa ka dhacaya jirkaaga, kadibna 90 maalmood oo taageero ah oo laguu diyaariyay, Angélique Epee, khabiirad daawada dabiiciga ah.</p></div>'+
+ '<div class="card"><h2>Sida ay u shaqayso</h2><ul class="cl">'+PS.map((x,i)=>'<li><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(x)+'</span></li>').join('')+'</ul></div>'+
+ '<div class="card"><h2>Wax kasta oo ku jira</h2><ul class="cl">'+PI.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ (PR?'<div class="card"><div class="qth">Offre de lancement · tout inclus</div><p style="font-size:22px;font-weight:700;margin:6px 0 2px">39,99 € par an</p><p style="margin:0 0 8px">soit 3,33 € par mois, ou 6,99 € par mois sans engagement.</p><p class="muted" style="margin:0">Moins cher qu’une seule consultation.</p></div>':'<div class="card"><p style="margin:0">Qiimaha dalkaaga waxaa lagu dhawaaqi doonaa maalinta furitaanka.</p></div>')+
+ '<div class="card mist"><h2 style="font-size:19px">Hel ogeysiiska furitaanka</h2>'+(w?'<p style="margin:0;font-weight:600">'+esc('Waa la qoray ✓ Waxaad heli doontaa iimayl maalinta furitaanka.')+'</p>':'<p class="muted" style="margin:0 0 6px">Ka tag iimaylkaaga: waxaad heli doontaa fariin maalinta furitaanka.</p><label class="fl">Magaca<input id="w-p" autocomplete="given-name"></label><label class="fl">Iimayl<input id="w-e" type="email" autocomplete="email"></label><label class="gest"><input type="checkbox" id="w-r"><span>Waan oggolahay inaan iimaylo ka helo Mafo iyo Mussima. Waan ka bixi karaa wakhti kasta.</span></label><button class="btn" id="w-s" style="margin-top:10px">I ogeysii</button><p class="saved" id="w-m"></p>')+'</div>'+
+ '<p class="muted" style="margin:6px 4px 14px">Warqadaha, codka, cuntooyinka, Dhaqdhaqaaqa iyo Bulshada waa bilaash.</p>';
+ if(!w)$('w-s').onclick=()=>{const m=$('w-m'),p=$('w-p').value.trim(),e=$('w-e').value.trim(),say=(c,x)=>{m.textContent=x;m.style.color=c?'var(--t)':'var(--g)'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return say(1,'Fadlan hubi cinwaankaaga email-ka.');
+  if(!$('w-r').checked)return say(1,'Fadlan calaamadee sanduuqa si aad u hesho iimaylka furitaanka.');
+  const d={EMAIL:e,PRENOM:p,NOM:'',MESSAGE:'Mafo+ | '+(window.MAFO_LANG||'fr'),email_address_check:'',locale:'fr'};
+  if(!navigator.onLine){st.pend=(st.pend||[]).concat([d])}else{accPost(d).catch(()=>{st.pend=(st.pend||[]).concat([d]);save()})}
+  st.wl=today();save();plusPage();try{fetch('https://mussima.goatcounter.com/count?e=true&p=mafo-plus-liste-attente&rnd='+Math.random(),{mode:'no-cors'}).catch(()=>{})}catch(x){}}}
 /* ---------- Mes 90 jours : suivi des symptômes ---------- */
 const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
 const SY=[
@@ -493,6 +513,7 @@ const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" ro
 const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
 const SCL='<p class="muted" style="margin:0 0 6px">0 = ma jiro, 1 = yar, 2 = dhexdhexaad, 3 = xooggan.</p>';
 function journal(){
+ if(!isPlus())return plusPage();
  const J=$('journal');
  if(!T.s0){
   if(tv==='top')return tTop(true);
@@ -518,7 +539,7 @@ function journal(){
  (inf.length?'<div class="card"><h2>Waxa u muuqda inay saameeyaan calaamadahaaga</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>Indha-indheyntayda</h2><p class="muted" style="margin:0 0 8px">Dib loo akhriyo 4 toddobaad kadib, sida buugga.</p>'+
  [['f','Waxyaabaha u muuqda inay sii xumeeyaan calaamadahayga'],['m','Waxyaabaha u muuqda inay hagaajiyaan'],['p','Waxa aan rabo inaan sahamiyo ama kala hadlo xirfadle']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">Koobiyee soo koobid la-tashigayga</button><button class="btn alt" data-acc="consult" data-join="1">U dir Angélique</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row"><button class="btn alt" data-acc="consult">Demander une consultation</button></div></div>'+
  '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">Bilow wareeg cusub oo 90 maalmood ah</button></div>';
  $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
  $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='Waa la kaydiyay'};
@@ -526,7 +547,7 @@ function journal(){
  $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
  $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
  $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='Mar kale taabo si aad u xaqiijiso';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='Waa la koobiyeeyay. Ku dheji farriin ama qoraal.'}catch(e){$('jcs').textContent='Halkan lama koobiyeyn karo. Gacanta ku qor celceliska kore.'}}}
+}
 function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>Si dhakhso ah u tus dhakhtar</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('Calaamadahan waxay u baahan yihiin talo dhakhtar, adigoon sugin dhammaadka 90-ka maalmood.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('Haddii aad leedahay fikrado madow, maanta la hadal dhakhtar, ama wac adeegga gurmadka degdegga ah ama khadka taageerada. Kaligaa ma tihid.')+'</p>':'')+'</div>'}
 const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'calaamado xooggan (+{0})':'calaamado fudud (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('Isbarbardhig maalmaha uu jiro iyo kuwa uusan jirin arrintan, cabbir 0 ilaa 3 ah. U janjeer, ma aha caddayn.')+'</p>';
 function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
@@ -563,9 +584,8 @@ function tBilan(m){
  (inf.length?'<div class="card"><h2>Waxa u muuqda inay saameeyaan calaamadahaaga</h2>'+inflList(inf)+'</div>':'')+
  (m>=30?'<div class="card"><h2>Tixraac caalami ah</h2><p style="margin:0">'+esc(fm('Qiyaas ku salaysan Menopause Rating Scale: {0} ee 44, {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">Cabbir ay isticmaalaan dhakhaatiirta adduunka oo dhan. Waad tusi kartaa lambarkan.</p></div>':'')+
  (fin?'<div class="card mist"><h2 style="font-size:19px">Kala hadal qiimeyntaada Angélique</h2><p class="muted" style="margin:0 0 10px">Qiimeyntaadu waa bar bilow. La-tashiga, Angélique ayaa kula akhrisa oo dhisa qorshahaaga gaarka ah (la-tashigu waa af Faransiis).</p><button class="btn" data-acc="consult" data-join="1">Codso la-tashi</button></div>':'')+
- '<div class="warn">Qiimeyntani waxay sharxaysaa muuqaal, ma aha baaritaan cudur. Ma beddesho talada dhakhtarka.</div><div class="row"><button class="btn alt" id="jcopy">Koobiyee qiimeyntayda</button></div><div class="saved" id="jcs"></div>';
+ '<div class="warn">Qiimeyntani waxay sharxaysaa muuqaal, ma aha baaritaan cudur. Ma beddesho talada dhakhtarka.</div>';
  $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='Waa la koobiyeeyay. Ku dheji farriin ama qoraal.'}catch(e){$('jcs').textContent='Halkan lama koobiyeyn karo. Gacanta ku qor celceliska kore.'}};
  scrollTo(0,0)}
 function summary(m){
  const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='Mafo · Maalmahayga 90 · '+new Date().toLocaleDateString('so-SO')+'\n'+fm('Maalinta {0} ee 90',day)+'\n';
@@ -1028,7 +1048,7 @@ const LIVRES=[['Ménopause & Renaissance','Faham jirkaaga oo isbeddelkan ku mar 
 const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','La-tashi shakhsi ah','Wax badan ka ogow la-tashiyada'],['rappel','In la ii soo waco si aan uga hadalno','In la ii soo waco'],['prog','Barnaamijka kooxda « 8 toddobaad »','App-ka Mafo (joogsiga caadada)'],['atelier','Aqoon-is-weydaarsi ama shir','Abaabul aqoon-is-weydaarsi (degmo, urur, shirkad)'],['commu','Ku biir bulshada WhatsApp ee Mafo','App-ka Mafo (joogsiga caadada)'],['agenda','In la ii sheego aqoon-is-weydaarsiyada iyo live-yada soo socda','Ka qayb gal aqoon-is-weydaarsi']];
 let accPre=null,accJoin=false;
-function resume(){
+function resume(){return'';
  const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
  const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
@@ -1197,9 +1217,8 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(q?'<div class="card prof"><div class="k">Xaaladdaada</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">Barnaamijkayga</button><button class="btn alt" data-go="bilan">Arag qiimeyntayda</button></div></div>'
-  :'<div class="card prof"><div class="k">Tallaabada koowaad</div><h2 style="font-size:24px">Samee qiimeyntaada 5 daqiiqo gudahood</h2><p>20 su\'aalood si aad u garato meesha isbeddelkaagu marayo oo aad u hesho soo koobid shakhsi ah oo hore.</p><button class="btn o" data-go="bilan">Bilow qiimeynta</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">Taageero</div><p style="font-weight:600;margin:2px 0 8px">Ma doorbidaysaa in si shakhsi ah laguu hago? Angélique ayaa kugu taageerta muuqaal, meel kasta oo aad joogto, kaligaa ama koox (af Faransiis).</p><div class="row"><button class="btn alt" data-go="accompagnement">Ogaw</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+homeT()+
+ $('home').innerHTML=(isPlus()?homeT():homePlus())+
+ '<div class="card acc-mini nop"><div><div class="qth">Taageero</div><p style="font-weight:600;margin:2px 0 8px">Ma doorbidaysaa in si shakhsi ah laguu hago? Angélique ayaa kugu taageerta muuqaal, meel kasta oo aad joogto, kaligaa ama koox (af Faransiis).</p><div class="row"><button class="btn alt" data-go="accompagnement">Ogaw</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Ficilka maanta · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Dhammaan talooyinka '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">Dhaqdhaqaaq · '+(st.mv&&st.mv[k]?'maanta la sameeyay ✓':'30 daqiiqo')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Arag la-socodkayga':'Tababarkayga maanta')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Ballanta xigta</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Isaga</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ka caawi lammaanahaaga inuu fahmo waxa aad ku nooshahay.</p><button class="btn alt" data-go="hommes">Arag bogga « Isaga »</button></div>'+'<div class="card mist"><div class="qth">Cusub · Taxane maqal ah</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Joogsiga caadada iyo dib-u-dhalasho, buugga oo 10 qaybood oo 4 daqiiqo ah (af Faransiis)</p><button class="btn alt" data-go="ecouter">Dhegeyso taxanaha</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Cuntada maanta</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Warqadda maanta</div>'+card(fd)+
@@ -1272,6 +1291,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
+ if(h==='bilan'){location.replace('#journal');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
  if(h.startsWith('epice-')){if(gs)gsClose();epice(h.slice(6));return}

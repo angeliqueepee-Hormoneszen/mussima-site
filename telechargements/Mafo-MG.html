@@ -356,8 +356,8 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Fandraisana'],['suivi','Ny fanaraha-masoko'],['savoirs','Mianatra'],['vitalite','Hery velona'],['communaute','Fiaraha-monina'],['hommes','Ho azy']];
-const GROUPS={suivi:[['bilan','Fandinihana'],['journal','Ireo andro 90-ko']],savoirs:[['fiches','Taratasy'],['ecouter','Mihaino'],['conseils','Torohevitra']],vitalite:[['cuisine','Fandrahoan-tsakafo'],['bouger','Mihetsika']]};
+const TABS=[['accueil','Fandraisana'],['journal','Ny fanaraha-masoko'],['savoirs','Mianatra'],['vitalite','Hery velona'],['communaute','Fiaraha-monina'],['hommes','Ho azy']];
+const GROUPS={savoirs:[['fiches','Taratasy'],['ecouter','Mihaino'],['conseils','Torohevitra']],vitalite:[['cuisine','Fandrahoan-tsakafo'],['bouger','Mihetsika']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -435,6 +435,26 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
+/* ---------- Mafo+ (abonnement) ---------- */
+(()=>{try{const u=new URLSearchParams(location.search).get('mafoplus');if(u&&u.toUpperCase()==='FONDATRICE2027'){st.plus={k:'test',d:today()};save()}else if(u==='off'){delete st.plus;save()}}catch(e){}})();
+const isPlus=()=>!!st.plus;
+const PS=['Fanontaniana 5 minitra: ny taonanao, ny fadim-bolanao, ny tantaran’ny fahasalamanao, ny fomba fiainanao ary ny laharam-pahamehanao.','Andro 14 fanaraha-maso ny famantaranao, segondra 20 isan’andro.','Ny fandinihanao lalina: ny mombamomba anao, ny famantarana lehibe ary izay misy fiantraikany aminy.','Ny drafitrao 90 andro, miaraka amin’ny torohevitra manokana isan’andro, ahitsy arakaraka ny dia.'];
+const PI=['Fanaraha-maso isan’andro ny famantarana 30 sy ny sarinao','Ny fandinihanao lalina sy ny mombamomba anao: ara-tsakafo, ara-tsaina, ara-batana na ara-hormonina','Ny drafitrao 90 andro sy ny torohevitry ny andro','Fampitandremana rehefa mila torohevitra ara-pitsaboana ny famantarana iray','Mijanona ao amin’ny findainao ny angon-drakitra ara-pahasalamanao'];
+function homePlus(){return'<div class="card prof"><div class="k">Vaovao · Mafo+</div><h2 style="font-size:24px">Ny dianao manokana</h2><p>Fanaraha-maso ny famantaranao, fandinihana lalina ary drafitra 90 andro natao ho anao. Hisokatra amin’ny Janoary.</p><button class="btn o" data-go="journal">Fantaro ny Mafo+</button></div>'}
+function plusPage(){
+ const PR=['fr','en'].indexOf(window.MAFO_LANG||'fr')>=0,w=st.wl;
+ $('journal').innerHTML='<div class="card prof"><div class="k">Mafo+ · Hisokatra amin’ny Janoary</div><h2>Ny dianao manokana</h2><p style="margin:0">Herinandro roa hahatakarana izay mitranga ao amin’ny vatanao, avy eo andro 90 fanohanana natao ho anao, avy amin’i Angélique Epee, naturopathe.</p></div>'+
+ '<div class="card"><h2>Ny fomba fiasany</h2><ul class="cl">'+PS.map((x,i)=>'<li><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(x)+'</span></li>').join('')+'</ul></div>'+
+ '<div class="card"><h2>Izay rehetra tafiditra</h2><ul class="cl">'+PI.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ (PR?'<div class="card"><div class="qth">Offre de lancement · tout inclus</div><p style="font-size:22px;font-weight:700;margin:6px 0 2px">39,99 € par an</p><p style="margin:0 0 8px">soit 3,33 € par mois, ou 6,99 € par mois sans engagement.</p><p class="muted" style="margin:0">Moins cher qu’une seule consultation.</p></div>':'<div class="card"><p style="margin:0">Hambara amin’ny fanokafana ny vidiny ho an’ny firenenao.</p></div>')+
+ '<div class="card mist"><h2 style="font-size:19px">Ampahafantaro ahy ny fanokafana</h2>'+(w?'<p style="margin:0;font-weight:600">'+esc('Voaray ✓ Hahazo mailaka ianao amin’ny andro hanombohana.')+'</p>':'<p class="muted" style="margin:0 0 6px">Avelao ny mailakao: hahazo hafatra ianao amin’ny andro hanombohana.</p><label class="fl">Anarana<input id="w-p" autocomplete="given-name"></label><label class="fl">Mailaka<input id="w-e" type="email" autocomplete="email"></label><label class="gest"><input type="checkbox" id="w-r"><span>Manaiky handray mailaka avy amin’ny Mafo sy Mussima aho. Afaka miala amin’ny fotoana rehetra aho.</span></label><button class="btn" id="w-s" style="margin-top:10px">Ampahafantaro ahy</button><p class="saved" id="w-m"></p>')+'</div>'+
+ '<p class="muted" style="margin:6px 4px 14px">Maimaim-poana foana ireo taratasy, feo, fahandro, Hetsika ary ny Vondrona.</p>';
+ if(!w)$('w-s').onclick=()=>{const m=$('w-m'),p=$('w-p').value.trim(),e=$('w-e').value.trim(),say=(c,x)=>{m.textContent=x;m.style.color=c?'var(--t)':'var(--g)'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return say(1,'Hamarino azafady ny adiresy mailakao.');
+  if(!$('w-r').checked)return say(1,'Mariho ny boaty mba handraisana ny mailaky ny fanombohana.');
+  const d={EMAIL:e,PRENOM:p,NOM:'',MESSAGE:'Mafo+ | '+(window.MAFO_LANG||'fr'),email_address_check:'',locale:'fr'};
+  if(!navigator.onLine){st.pend=(st.pend||[]).concat([d])}else{accPost(d).catch(()=>{st.pend=(st.pend||[]).concat([d]);save()})}
+  st.wl=today();save();plusPage();try{fetch('https://mussima.goatcounter.com/count?e=true&p=mafo-plus-liste-attente&rnd='+Math.random(),{mode:'no-cors'}).catch(()=>{})}catch(x){}}}
 /* ---------- Mes 90 jours : suivi des symptômes ---------- */
 const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
 const SY=[
@@ -493,6 +513,7 @@ const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" ro
 const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
 const SCL='<p class="muted" style="margin:0 0 6px">0 = tsy misy, 1 = kely, 2 = antonony, 3 = mafy.</p>';
 function journal(){
+ if(!isPlus())return plusPage();
  const J=$('journal');
  if(!T.s0){
   if(tv==='top')return tTop(true);
@@ -518,7 +539,7 @@ function journal(){
  (inf.length?'<div class="card"><h2>Izay toa misy fiantraikany amin’ireo famantaranao</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>Ny fandinihako</h2><p class="muted" style="margin:0 0 8px">Hovakiana indray aorian\'ny 4 herinandro, toy ny ao amin\'ny boky.</p>'+
  [['f','Ireo antony toa mampitombo ny soritr\'aretiko'],['m','Ireo antony toa manatsara azy'],['p','Izay tiako hojerena na horesahina amin\'ny matihanina']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">Hadika ny famintinana ho an\'ny fakan-keviko</button><button class="btn alt" data-acc="consult" data-join="1">Alefa any amin\'i Angélique</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row"><button class="btn alt" data-acc="consult">Demander une consultation</button></div></div>'+
  '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">Manomboha tsingerina vaovao 90 andro</button></div>';
  $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
  $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='Voatahiry'};
@@ -526,7 +547,7 @@ function journal(){
  $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
  $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
  $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='Tsindrio indray hanamafisana';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='Voadika. Apetaho ao anaty hafatra na fanamarihana.'}catch(e){$('jcs').textContent='Tsy azo adika eto. Soraty indray ireo salanisa etsy ambony.'}}}
+}
 function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>Asehoy dokotera haingana</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('Mila torohevitra ara-pitsaboana ireo famantarana ireo, tsy miandry ny fiafaran’ny andro 90.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('Raha manana eritreritra maizina ianao, miresaha amin’ny dokotera androany, na antsoy ny vonjy maika na laharana fihainoana. Tsy irery ianao.')+'</p>':'')+'</div>'}
 const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'famantarana mafy kokoa (+{0})':'famantarana maivana kokoa (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('Fampitahana ny andro misy sy tsy misy an’io antony io, amin’ny refy 0 ka hatramin’ny 3. Fironana, fa tsy porofo.')+'</p>';
 function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
@@ -563,9 +584,8 @@ function tBilan(m){
  (inf.length?'<div class="card"><h2>Izay toa misy fiantraikany amin’ireo famantaranao</h2>'+inflList(inf)+'</div>':'')+
  (m>=30?'<div class="card"><h2>Refy iraisam-pirenena</h2><p style="margin:0">'+esc(fm('Tombana mifototra amin’ny Menopause Rating Scale: {0} amin’ny 44, {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">Refy ampiasain’ny dokotera manerana izao tontolo izao. Azonao asehoina azy ireo ity isa ity.</p></div>':'')+
  (fin?'<div class="card mist"><h2 style="font-size:19px">Resaho amin\'i Angélique ny fandinihanao</h2><p class="muted" style="margin:0 0 10px">Fiaingana ny fandinihanao. Amin\'ny fakan-kevitra, Angélique dia mamaky azy miaraka aminao ary manorina ny drafitrao manokana (fakan-kevitra amin\'ny teny frantsay).</p><button class="btn" data-acc="consult" data-join="1">Hangataka fakan-kevitra</button></div>':'')+
- '<div class="warn">Mamaritra mombamomba ity fandinihana ity, fa tsy fitiliana aretina. Tsy misolo ny torohevitry ny dokotera izy.</div><div class="row"><button class="btn alt" id="jcopy">Adikao ny fandinihako</button></div><div class="saved" id="jcs"></div>';
+ '<div class="warn">Mamaritra mombamomba ity fandinihana ity, fa tsy fitiliana aretina. Tsy misolo ny torohevitry ny dokotera izy.</div>';
  $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='Voadika. Apetaho ao anaty hafatra na fanamarihana.'}catch(e){$('jcs').textContent='Tsy azo adika eto. Soraty indray ireo salanisa etsy ambony.'}};
  scrollTo(0,0)}
 function summary(m){
  const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='Mafo · Ireo andro 90-ko · '+new Date().toLocaleDateString('mg-MG')+'\n'+fm('Andro {0} amin’ny 90',day)+'\n';
@@ -1028,7 +1048,7 @@ const LIVRES=[['Ménopause & Renaissance','Mahatakatra ny vatanao ary mandalo it
 const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','Fakan-kevitra manokana','Hahalala bebe kokoa momba ny fakan-kevitra'],['rappel','Hantsoina hiresahana izany','Hantsoina'],['prog','Ny fandaharana iarahana «8 herinandro»','Ny fampiharana Mafo (ménopause)'],['atelier','Atrikasa na lahateny','Hikarakara atrikasa (kaominina, fikambanana, orinasa)'],['commu','Hiditra ao amin\'ny vondrona WhatsApp Mafo','Ny fampiharana Mafo (ménopause)'],['agenda','Hampandrenesina momba ny atrikasa sy ny live manaraka','Handray anjara amin\'ny atrikasa']];
 let accPre=null,accJoin=false;
-function resume(){
+function resume(){return'';
  const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
  const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
@@ -1197,9 +1217,8 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(q?'<div class="card prof"><div class="k">Ny mombamombanao</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">Ny fandaharako</button><button class="btn alt" data-go="bilan">Hijery ny fandinihako</button></div></div>'
-  :'<div class="card prof"><div class="k">Dingana voalohany</div><h2 style="font-size:24px">Ataovy ao anatin\'ny 5 minitra ny fandinihanao</h2><p>Fanontaniana 20 hametrahana ny fiovanao sy handraisana famintinana manokana voalohany.</p><button class="btn o" data-go="bilan">Hanomboka ny fandinihana</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">Arahina</div><p style="font-weight:600;margin:2px 0 8px">Aleonao tarihina manokana? Angélique dia manaraka anao amin\'ny horonan-tsary, na aiza na aiza misy anao, irery na an-tarika (amin\'ny teny frantsay).</p><div class="row"><button class="btn alt" data-go="accompagnement">Hijery</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+homeT()+
+ $('home').innerHTML=(isPlus()?homeT():homePlus())+
+ '<div class="card acc-mini nop"><div><div class="qth">Arahina</div><p style="font-weight:600;margin:2px 0 8px">Aleonao tarihina manokana? Angélique dia manaraka anao amin\'ny horonan-tsary, na aiza na aiza misy anao, irery na an-tarika (amin\'ny teny frantsay).</p><div class="row"><button class="btn alt" data-go="accompagnement">Hijery</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Fihetsika androany · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Ireo torohevitra rehetra '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">Mihetsika · '+(st.mv&&st.mv[k]?'vita androany ✓':'30 minitra')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Hijery ny fanaraha-masoko':'Ny fanatanjahan-tenako androany')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Fotoana manaraka</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Ho azy</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ampio ny vadinao hahatakatra izay iainanao.</p><button class="btn alt" data-go="hommes">Hijery ny pejy « Ho azy »</button></div>'+'<div class="card mist"><div class="qth">Vaovao · Andian-dahatsoratra audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause sy fahaterahana vaovao, ny boky amin\'ny fizarana 10 maharitra 4 minitra (amin\'ny teny frantsay)</p><button class="btn alt" data-go="ecouter">Hihaino ny andian-dahatsoratra</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Fomba fanamboarana androany</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Taratasy androany</div>'+card(fd)+
@@ -1272,6 +1291,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
+ if(h==='bilan'){location.replace('#journal');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
  if(h.startsWith('epice-')){if(gs)gsClose();epice(h.slice(6));return}

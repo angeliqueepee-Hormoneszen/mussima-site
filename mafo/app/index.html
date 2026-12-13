@@ -352,8 +352,8 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Accueil'],['suivi','Mon suivi'],['savoirs','Apprendre'],['vitalite','Vitalité'],['communaute','Communauté'],['hommes','Pour lui']];
-const GROUPS={suivi:[['bilan','Bilan'],['journal','Mes 90 jours']],savoirs:[['fiches','Fiches'],['ecouter','Écouter'],['conseils','Conseils']],vitalite:[['cuisine','Cuisine'],['bouger','Bouger']]};
+const TABS=[['accueil','Accueil'],['journal','Mon suivi'],['savoirs','Apprendre'],['vitalite','Vitalité'],['communaute','Communauté'],['hommes','Pour lui']];
+const GROUPS={savoirs:[['fiches','Fiches'],['ecouter','Écouter'],['conseils','Conseils']],vitalite:[['cuisine','Cuisine'],['bouger','Bouger']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -431,6 +431,26 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
+/* ---------- Mafo+ (abonnement) ---------- */
+(()=>{try{const u=new URLSearchParams(location.search).get('mafoplus');if(u&&u.toUpperCase()==='FONDATRICE2027'){st.plus={k:'test',d:today()};save()}else if(u==='off'){delete st.plus;save()}}catch(e){}})();
+const isPlus=()=>!!st.plus;
+const PS=['Un questionnaire de 5 minutes : votre âge, votre cycle, vos antécédents, votre mode de vie et vos priorités.','14 jours de suivi de vos symptômes, en 20 secondes par jour.','Votre bilan approfondi : votre profil, vos signes dominants et ce qui les influence.','Votre plan de 90 jours, avec un conseil personnalisé chaque jour, ajusté en cours de route.'];
+const PI=['Le suivi quotidien de 30 symptômes et vos courbes','Votre bilan approfondi et votre profil : alimentaire, psycho-émotionnel, physique ou hormonal','Votre plan de 90 jours et le conseil du jour','Une alerte quand un signe demande un avis médical','Vos données de santé restent sur votre téléphone'];
+function homePlus(){return'<div class="card prof"><div class="k">Nouveau · Mafo+</div><h2 style="font-size:24px">Votre parcours personnalisé</h2><p>Le suivi de vos symptômes, un bilan approfondi et un plan de 90 jours pensé pour vous. Ouverture en janvier.</p><button class="btn o" data-go="journal">Découvrir Mafo+</button></div>'}
+function plusPage(){
+ const PR=['fr','en'].indexOf(window.MAFO_LANG||'fr')>=0,w=st.wl;
+ $('journal').innerHTML='<div class="card prof"><div class="k">Mafo+ · Ouverture en janvier</div><h2>Votre parcours personnalisé</h2><p style="margin:0">Deux semaines pour comprendre ce qui se passe dans votre corps, puis 90 jours d’accompagnement pensés pour vous, par Angélique Epee, naturopathe.</p></div>'+
+ '<div class="card"><h2>Comment ça marche</h2><ul class="cl">'+PS.map((x,i)=>'<li><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(x)+'</span></li>').join('')+'</ul></div>'+
+ '<div class="card"><h2>Tout ce qui est inclus</h2><ul class="cl">'+PI.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ (PR?'<div class="card"><div class="qth">Offre de lancement · tout inclus</div><p style="font-size:22px;font-weight:700;margin:6px 0 2px">39,99 € par an</p><p style="margin:0 0 8px">soit 3,33 € par mois, ou 6,99 € par mois sans engagement.</p><p class="muted" style="margin:0">Moins cher qu’une seule consultation.</p></div>':'<div class="card"><p style="margin:0">Les tarifs pour votre pays seront annoncés à l’ouverture.</p></div>')+
+ '<div class="card mist"><h2 style="font-size:19px">Soyez prévenue de l’ouverture</h2>'+(w?'<p style="margin:0;font-weight:600">'+esc('C’est noté ✓ Vous recevrez un e-mail le jour du lancement.')+'</p>':'<p class="muted" style="margin:0 0 6px">Laissez votre e-mail : vous recevrez un message le jour du lancement.</p><label class="fl">Prénom<input id="w-p" autocomplete="given-name"></label><label class="fl">E-mail<input id="w-e" type="email" autocomplete="email"></label><label class="gest"><input type="checkbox" id="w-r"><span>J’accepte de recevoir des e-mails de Mafo et de Mussima. Je peux me désinscrire à tout moment.</span></label><button class="btn" id="w-s" style="margin-top:10px">Me prévenir</button><p class="saved" id="w-m"></p>')+'</div>'+
+ '<p class="muted" style="margin:6px 4px 14px">Les fiches, l’audio, les recettes, Bouger et la Communauté restent gratuits.</p>';
+ if(!w)$('w-s').onclick=()=>{const m=$('w-m'),p=$('w-p').value.trim(),e=$('w-e').value.trim(),say=(c,x)=>{m.textContent=x;m.style.color=c?'var(--t)':'var(--g)'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return say(1,'Merci de vérifier votre adresse e-mail.');
+  if(!$('w-r').checked)return say(1,'Merci de cocher la case pour recevoir l’e-mail du lancement.');
+  const d={EMAIL:e,PRENOM:p,NOM:'',MESSAGE:'Mafo+ | '+(window.MAFO_LANG||'fr'),email_address_check:'',locale:'fr'};
+  if(!navigator.onLine){st.pend=(st.pend||[]).concat([d])}else{accPost(d).catch(()=>{st.pend=(st.pend||[]).concat([d]);save()})}
+  st.wl=today();save();plusPage();try{fetch('https://mussima.goatcounter.com/count?e=true&p=mafo-plus-liste-attente&rnd='+Math.random(),{mode:'no-cors'}).catch(()=>{})}catch(x){}}}
 /* ---------- Mes 90 jours : suivi des symptômes ---------- */
 const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
 const SY=[
@@ -489,6 +509,7 @@ const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" ro
 const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
 const SCL='<p class="muted" style="margin:0 0 6px">0 = absent, 1 = léger, 2 = modéré, 3 = intense.</p>';
 function journal(){
+ if(!isPlus())return plusPage();
  const J=$('journal');
  if(!T.s0){
   if(tv==='top')return tTop(true);
@@ -514,7 +535,7 @@ function journal(){
  (inf.length?'<div class="card"><h2>Ce qui semble influencer vos signes</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>Mes observations</h2><p class="muted" style="margin:0 0 8px">À relire après 4 semaines, comme dans le livre.</p>'+
  [['f','Les facteurs qui semblent aggraver mes symptômes'],['m','Les facteurs qui semblent les améliorer'],['p','Ce que je veux explorer ou discuter avec un professionnel']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">Copier un résumé pour ma consultation</button><button class="btn alt" data-acc="consult" data-join="1">Envoyer à Angélique</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row"><button class="btn alt" data-acc="consult">Demander une consultation</button></div></div>'+
  '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">Recommencer un nouveau cycle de 90 jours</button></div>';
  $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
  $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='Enregistré'};
@@ -522,7 +543,7 @@ function journal(){
  $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
  $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
  $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='Touchez encore pour confirmer';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='Copié. Collez-le dans un message ou une note.'}catch(e){$('jcs').textContent='Copie impossible ici. Recopiez vos moyennes ci-dessus.'}}}
+}
 function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>À montrer rapidement à un médecin</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('Ces signes demandent un avis médical, sans attendre la fin de vos 90 jours.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('Si vous avez des idées noires, parlez-en dès aujourd’hui à un médecin, ou appelez un service d’urgence ou une ligne d’écoute. Vous n’êtes pas seule.')+'</p>':'')+'</div>'}
 const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'signes plus forts (+{0})':'signes plus légers (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('Comparaison des jours avec et sans ce facteur, sur une échelle de 0 à 3. Une tendance, pas une preuve.')+'</p>';
 function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
@@ -559,9 +580,8 @@ function tBilan(m){
  (inf.length?'<div class="card"><h2>Ce qui semble influencer vos signes</h2>'+inflList(inf)+'</div>':'')+
  (m>=30?'<div class="card"><h2>Repère international</h2><p style="margin:0">'+esc(fm('Estimation inspirée de la Menopause Rating Scale : {0} sur 44, {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">Une échelle utilisée par les médecins du monde entier. Vous pouvez leur montrer ce chiffre.</p></div>':'')+
  (fin?'<div class="card mist"><h2 style="font-size:19px">Parler de votre bilan avec Angélique</h2><p class="muted" style="margin:0 0 10px">Votre bilan est un point de départ. En consultation, Angélique le relit avec vous et construit votre plan personnalisé.</p><button class="btn" data-acc="consult" data-join="1">Demander une consultation</button></div>':'')+
- '<div class="warn">Ce bilan décrit un profil, pas un diagnostic. Il ne remplace pas l’avis d’un médecin.</div><div class="row"><button class="btn alt" id="jcopy">Copier mon bilan</button></div><div class="saved" id="jcs"></div>';
+ '<div class="warn">Ce bilan décrit un profil, pas un diagnostic. Il ne remplace pas l’avis d’un médecin.</div>';
  $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='Copié. Collez-le dans un message ou une note.'}catch(e){$('jcs').textContent='Copie impossible ici. Recopiez vos moyennes ci-dessus.'}};
  scrollTo(0,0)}
 function summary(m){
  const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='Mafo · Mes 90 jours · '+new Date().toLocaleDateString('fr-FR')+'\n'+fm('Jour {0} sur 90',day)+'\n';
@@ -1024,7 +1044,7 @@ const LIVRES=[['Ménopause & Renaissance','Comprendre ton corps et traverser cet
 const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','Une consultation individuelle','En savoir plus sur les consultations'],['rappel','Être rappelée pour en parler','Être rappelée'],['prog','Le programme de groupe « 8 semaines »','L’appli Mafo (ménopause)'],['atelier','Un atelier ou une conférence','Organiser un atelier (mairie, association, entreprise)'],['commu','Rejoindre la communauté WhatsApp Mafo','L’appli Mafo (ménopause)'],['agenda','Être prévenue des prochains ateliers et lives','Participer à un atelier']];
 let accPre=null,accJoin=false;
-function resume(){
+function resume(){return'';
  const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
  const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
@@ -1193,9 +1213,8 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(q?'<div class="card prof"><div class="k">Votre profil</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">Mon protocole</button><button class="btn alt" data-go="bilan">Voir mon bilan</button></div></div>'
-  :'<div class="card prof"><div class="k">Première étape</div><h2 style="font-size:24px">Faites votre bilan en 5 minutes</h2><p>20 questions pour situer votre transition et recevoir une première synthèse personnalisée.</p><button class="btn o" data-go="bilan">Commencer le bilan</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">Être accompagnée</div><p style="font-weight:600;margin:2px 0 8px">Vous préférez être guidée personnellement ? Angélique vous accompagne en visio, où que vous soyez, seule ou en groupe.</p><div class="row"><button class="btn alt" data-go="accompagnement">Découvrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+homeT()+
+ $('home').innerHTML=(isPlus()?homeT():homePlus())+
+ '<div class="card acc-mini nop"><div><div class="qth">Être accompagnée</div><p style="font-weight:600;margin:2px 0 8px">Vous préférez être guidée personnellement ? Angélique vous accompagne en visio, où que vous soyez, seule ou en groupe.</p><div class="row"><button class="btn alt" data-go="accompagnement">Découvrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Geste du jour · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Tous les conseils '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">Bouger · '+(st.mv&&st.mv[k]?'fait aujourd’hui ✓':'30 minutes')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Voir mon suivi':'Ma séance du jour')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Prochain rendez-vous</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Pour lui</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Aidez votre compagnon à comprendre ce que vous vivez.</p><button class="btn alt" data-go="hommes">Voir la page « Pour lui »</button></div>'+'<div class="card mist"><div class="qth">Nouveau · Série audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause & renaissance, le livre en 10 épisodes de 4 minutes</p><button class="btn alt" data-go="ecouter">Écouter la série</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Recette du jour</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Fiche du jour</div>'+card(fd)+
@@ -1268,6 +1287,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
+ if(h==='bilan'){location.replace('#journal');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
  if(h.startsWith('epice-')){if(gs)gsClose();epice(h.slice(6));return}

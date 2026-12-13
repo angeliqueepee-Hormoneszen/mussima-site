@@ -352,8 +352,8 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Gida'],['suivi','Bin diddigina'],['savoirs','Koyo'],['vitalite','Kuzari'],['communaute','Al\'umma'],['hommes','Domin shi']];
-const GROUPS={suivi:[['bilan','Bita'],['journal','Kwanakina 90']],savoirs:[['fiches','Takardu'],['ecouter','Saurara'],['conseils','Shawarwari']],vitalite:[['cuisine','Girki'],['bouger','Motsa jiki']]};
+const TABS=[['accueil','Gida'],['journal','Bin diddigina'],['savoirs','Koyo'],['vitalite','Kuzari'],['communaute','Al\'umma'],['hommes','Domin shi']];
+const GROUPS={savoirs:[['fiches','Takardu'],['ecouter','Saurara'],['conseils','Shawarwari']],vitalite:[['cuisine','Girki'],['bouger','Motsa jiki']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -431,6 +431,26 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
+/* ---------- Mafo+ (abonnement) ---------- */
+(()=>{try{const u=new URLSearchParams(location.search).get('mafoplus');if(u&&u.toUpperCase()==='FONDATRICE2027'){st.plus={k:'test',d:today()};save()}else if(u==='off'){delete st.plus;save()}}catch(e){}})();
+const isPlus=()=>!!st.plus;
+const PS=['Tambayoyi na minti 5: shekarunki, zagayen hailarki, tarihin lafiyarki, salon rayuwarki da abubuwan da kika fi ba muhimmanci.','Kwanaki 14 na bin diddigin alamominki, cikin daƙiƙa 20 a rana.','Cikakken bitarki: yanayinki, manyan alamominki da abin da ke shafar su.','Shirinki na kwanaki 90, tare da shawara ta musamman kowace rana, wanda ake gyarawa a hanya.'];
+const PI=['Bin diddigin alamomi 30 kowace rana da zane-zanenki','Cikakken bitarki da yanayinki: abinci, tunani da motsin rai, jiki ko hormone','Shirinki na kwanaki 90 da shawarar yau','Faɗakarwa idan wata alama tana buƙatar shawarar likita','Bayanan lafiyarki suna nan a wayarki'];
+function homePlus(){return'<div class="card prof"><div class="k">Sabo · Mafo+</div><h2 style="font-size:24px">Tafiyarki ta musamman</h2><p>Bin diddigin alamominki, cikakken bita da shirin kwanaki 90 da aka tsara miki. Za a buɗe a watan Janairu.</p><button class="btn o" data-go="journal">Gano Mafo+</button></div>'}
+function plusPage(){
+ const PR=['fr','en'].indexOf(window.MAFO_LANG||'fr')>=0,w=st.wl;
+ $('journal').innerHTML='<div class="card prof"><div class="k">Mafo+ · Za a buɗe a Janairu</div><h2>Tafiyarki ta musamman</h2><p style="margin:0">Makonni biyu don fahimtar abin da ke faruwa a jikinki, sannan kwanaki 90 na tallafi da aka tsara miki, daga Angélique Epee, ƙwararriyar maganin gargajiya.</p></div>'+
+ '<div class="card"><h2>Yadda yake aiki</h2><ul class="cl">'+PS.map((x,i)=>'<li><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(x)+'</span></li>').join('')+'</ul></div>'+
+ '<div class="card"><h2>Duk abin da ke ciki</h2><ul class="cl">'+PI.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ (PR?'<div class="card"><div class="qth">Offre de lancement · tout inclus</div><p style="font-size:22px;font-weight:700;margin:6px 0 2px">39,99 € par an</p><p style="margin:0 0 8px">soit 3,33 € par mois, ou 6,99 € par mois sans engagement.</p><p class="muted" style="margin:0">Moins cher qu’une seule consultation.</p></div>':'<div class="card"><p style="margin:0">Za a sanar da farashin ƙasarki a ranar buɗewa.</p></div>')+
+ '<div class="card mist"><h2 style="font-size:19px">Ki samu sanarwar buɗewa</h2>'+(w?'<p style="margin:0;font-weight:600">'+esc('An karɓa ✓ Za ki karɓi imel a ranar ƙaddamarwa.')+'</p>':'<p class="muted" style="margin:0 0 6px">Bar imel ɗinki: za ki karɓi saƙo a ranar ƙaddamarwa.</p><label class="fl">Suna<input id="w-p" autocomplete="given-name"></label><label class="fl">Imel<input id="w-e" type="email" autocomplete="email"></label><label class="gest"><input type="checkbox" id="w-r"><span>Na yarda in karɓi imel daga Mafo da Mussima. Zan iya cire sunana a kowane lokaci.</span></label><button class="btn" id="w-s" style="margin-top:10px">Sanar da ni</button><p class="saved" id="w-m"></p>')+'</div>'+
+ '<p class="muted" style="margin:6px 4px 14px">Takardu, sauti, girke-girke, Motsa jiki da Al’umma suna nan kyauta.</p>';
+ if(!w)$('w-s').onclick=()=>{const m=$('w-m'),p=$('w-p').value.trim(),e=$('w-e').value.trim(),say=(c,x)=>{m.textContent=x;m.style.color=c?'var(--t)':'var(--g)'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return say(1,'Don Allah ki duba adireshin imel ɗinki.');
+  if(!$('w-r').checked)return say(1,'Don Allah ki duba akwatin don karɓar imel na ƙaddamarwa.');
+  const d={EMAIL:e,PRENOM:p,NOM:'',MESSAGE:'Mafo+ | '+(window.MAFO_LANG||'fr'),email_address_check:'',locale:'fr'};
+  if(!navigator.onLine){st.pend=(st.pend||[]).concat([d])}else{accPost(d).catch(()=>{st.pend=(st.pend||[]).concat([d]);save()})}
+  st.wl=today();save();plusPage();try{fetch('https://mussima.goatcounter.com/count?e=true&p=mafo-plus-liste-attente&rnd='+Math.random(),{mode:'no-cors'}).catch(()=>{})}catch(x){}}}
 /* ---------- Mes 90 jours : suivi des symptômes ---------- */
 const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
 const SY=[
@@ -489,6 +509,7 @@ const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" ro
 const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
 const SCL='<p class="muted" style="margin:0 0 6px">0 = babu, 1 = kaɗan, 2 = matsakaici, 3 = mai ƙarfi.</p>';
 function journal(){
+ if(!isPlus())return plusPage();
  const J=$('journal');
  if(!T.s0){
   if(tv==='top')return tTop(true);
@@ -514,7 +535,7 @@ function journal(){
  (inf.length?'<div class="card"><h2>Abin da ke da alama yana shafar alamominki</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>Abubuwan da na lura</h2><p class="muted" style="margin:0 0 8px">Don sake karantawa bayan makonni 4, kamar a littafin.</p>'+
  [['f','Abubuwan da suke da kamar suna ƙara alamomina'],['m','Abubuwan da suke da kamar suna rage su'],['p','Abin da nake son bincika ko tattaunawa da ma\'aikacin lafiya']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">Kwafi taƙaitawa don ganawata</button><button class="btn alt" data-acc="consult" data-join="1">Aika wa Angélique</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row"><button class="btn alt" data-acc="consult">Demander une consultation</button></div></div>'+
  '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">Fara sabon zagaye na kwanaki 90</button></div>';
  $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
  $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='An ajiye'};
@@ -522,7 +543,7 @@ function journal(){
  $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
  $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
  $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='Taɓa kuma don tabbatarwa';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='An kwafa. Manna shi a saƙo ko bayani.'}catch(e){$('jcs').textContent='Ba za a iya kwafa a nan ba. Rubuta matsakaicinki da ke sama da hannu.'}}}
+}
 function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>Ki nuna wa likita da wuri</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('Waɗannan alamomi suna buƙatar shawarar likita, ba tare da jiran ƙarshen kwanakinki 90 ba.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('Idan kina da tunani mai duhu, ki yi magana da likita a yau, ko ki kira sabis na gaggawa ko layin taimako. Ba ke kaɗai ba ce.')+'</p>':'')+'</div>'}
 const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'alamomi masu ƙarfi (+{0})':'alamomi masu sauƙi (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('Kwatanta kwanaki masu wannan abu da marasa shi, a ma’auni daga 0 zuwa 3. Alama ce, ba hujja ba.')+'</p>';
 function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
@@ -559,9 +580,8 @@ function tBilan(m){
  (inf.length?'<div class="card"><h2>Abin da ke da alama yana shafar alamominki</h2>'+inflList(inf)+'</div>':'')+
  (m>=30?'<div class="card"><h2>Ma’aunin duniya</h2><p style="margin:0">'+esc(fm('Ƙiyasi bisa Menopause Rating Scale: {0} cikin 44, {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">Ma’auni ne da likitoci a duk duniya ke amfani da shi. Kina iya nuna musu wannan lamba.</p></div>':'')+
  (fin?'<div class="card mist"><h2 style="font-size:19px">Tattauna bitarki da Angélique</h2><p class="muted" style="margin:0 0 10px">Bitarki wurin farawa ce. A ganawa, Angélique tana sake karanta ta tare da ke kuma tana gina tsarinki na musamman (ganawa da Faransanci).</p><button class="btn" data-acc="consult" data-join="1">Nemi ganawa</button></div>':'')+
- '<div class="warn">Wannan bita yana bayyana yanayi ne, ba gano cuta ba. Ba ya maye gurbin shawarar likita.</div><div class="row"><button class="btn alt" id="jcopy">Kwafi bitata</button></div><div class="saved" id="jcs"></div>';
+ '<div class="warn">Wannan bita yana bayyana yanayi ne, ba gano cuta ba. Ba ya maye gurbin shawarar likita.</div>';
  $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='An kwafa. Manna shi a saƙo ko bayani.'}catch(e){$('jcs').textContent='Ba za a iya kwafa a nan ba. Rubuta matsakaicinki da ke sama da hannu.'}};
  scrollTo(0,0)}
 function summary(m){
  const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='Mafo · Kwanakina 90 · '+new Date().toLocaleDateString('ha-NG')+'\n'+fm('Rana ta {0} cikin 90',day)+'\n';
@@ -1024,7 +1044,7 @@ const LIVRES=[['Ménopause & Renaissance','Fahimtar jikinki da ratsa wannan sauy
 const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','Ganawa ta mutum ɗaya','Ƙarin bayani game da ganawa'],['rappel','A kira ni don mu tattauna','A kira ni'],['prog','Shirin ƙungiya na «makonni 8»','Manhajar Mafo (menopause)'],['atelier','Taron koyo ko lacca','Shirya taron koyo (ƙaramar hukuma, ƙungiya, kamfani)'],['commu','Shiga ƙungiyar WhatsApp ta Mafo','Manhajar Mafo (menopause)'],['agenda','A sanar da ni game da tarukan koyo da shirye-shirye kai tsaye masu zuwa','Shiga taron koyo']];
 let accPre=null,accJoin=false;
-function resume(){
+function resume(){return'';
  const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
  const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
@@ -1193,9 +1213,8 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(q?'<div class="card prof"><div class="k">Rukuninki</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">Tsarina</button><button class="btn alt" data-go="bilan">Duba bitata</button></div></div>'
-  :'<div class="card prof"><div class="k">Mataki na farko</div><h2 style="font-size:24px">Yi bitarki cikin minti 5</h2><p>Tambayoyi 20 don sanin inda kike a cikin sauyinki da karɓar taƙaitawa ta farko ta musamman.</p><button class="btn o" data-go="bilan">Fara bita</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">Samun taimako</div><p style="font-weight:600;margin:2px 0 8px">Kin fi son a jagorance ki da kanki? Angélique tana taimaka miki ta bidiyo (da Faransanci), duk inda kike, ke kaɗai ko a ƙungiya.</p><div class="row"><button class="btn alt" data-go="accompagnement">Gano</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+homeT()+
+ $('home').innerHTML=(isPlus()?homeT():homePlus())+
+ '<div class="card acc-mini nop"><div><div class="qth">Samun taimako</div><p style="font-weight:600;margin:2px 0 8px">Kin fi son a jagorance ki da kanki? Angélique tana taimaka miki ta bidiyo (da Faransanci), duk inda kike, ke kaɗai ko a ƙungiya.</p><div class="row"><button class="btn alt" data-go="accompagnement">Gano</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Matakin yau · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Dukan shawarwari '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">Motsa jiki · '+(st.mv&&st.mv[k]?'an yi yau ✓':'Minti 30')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Duba bin diddigina':'Atisayena na yau')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Ganawa ta gaba</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Domin shi</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Taimaka wa mijinki ya fahimci abin da kike ciki.</p><button class="btn alt" data-go="hommes">Duba shafin «Domin shi»</button></div>'+'<div class="card mist"><div class="qth">Sabo · Jerin sauti</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopause da sake haihuwa, littafin a shirye-shirye 10 na minti 4 (da Faransanci)</p><button class="btn alt" data-go="ecouter">Saurari jerin</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Girkin yau</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Takardar yau</div>'+card(fd)+
@@ -1268,6 +1287,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
+ if(h==='bilan'){location.replace('#journal');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
  if(h.startsWith('epice-')){if(gs)gsClose();epice(h.slice(6));return}

@@ -356,8 +356,8 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Mwanzo'],['suivi','Ufuatiliaji wangu'],['savoirs','Kujifunza'],['vitalite','Nguvu ya mwili'],['communaute','Jamii'],['hommes','Kwa ajili yake']];
-const GROUPS={suivi:[['bilan','Tathmini'],['journal','Siku zangu 90']],savoirs:[['fiches','Kadi'],['ecouter','Sikiliza'],['conseils','Ushauri']],vitalite:[['cuisine','Mapishi'],['bouger','Mazoezi']]};
+const TABS=[['accueil','Mwanzo'],['journal','Ufuatiliaji wangu'],['savoirs','Kujifunza'],['vitalite','Nguvu ya mwili'],['communaute','Jamii'],['hommes','Kwa ajili yake']];
+const GROUPS={savoirs:[['fiches','Kadi'],['ecouter','Sikiliza'],['conseils','Ushauri']],vitalite:[['cuisine','Mapishi'],['bouger','Mazoezi']]};
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
@@ -435,6 +435,26 @@ $('rdx').onclick=()=>{if(/^#(fiche|recette|epice|rdv)-/.test(location.hash))hist
 $('gsx').onclick=()=>{if(location.hash==='#seance')history.back();else{gsClose();show()}};
 $('rdf').onclick=()=>{const i=st.fav.indexOf(open);if(i>-1)st.fav.splice(i,1);else st.fav.push(open);save();$('rdf').textContent=st.fav.includes(open)?'★':'☆';lib()};
 
+/* ---------- Mafo+ (abonnement) ---------- */
+(()=>{try{const u=new URLSearchParams(location.search).get('mafoplus');if(u&&u.toUpperCase()==='FONDATRICE2027'){st.plus={k:'test',d:today()};save()}else if(u==='off'){delete st.plus;save()}}catch(e){}})();
+const isPlus=()=>!!st.plus;
+const PS=['Dodoso la dakika 5: umri wako, mzunguko wako, historia yako ya afya, mtindo wako wa maisha na vipaumbele vyako.','Siku 14 za kufuatilia dalili zako, kwa sekunde 20 kwa siku.','Tathmini yako ya kina: wasifu wako, dalili zako kuu na kinachoziathiri.','Mpango wako wa siku 90, wenye ushauri maalum kila siku, unaorekebishwa njiani.'];
+const PI=['Ufuatiliaji wa kila siku wa dalili 30 na michoro yako','Tathmini yako ya kina na wasifu wako: lishe, kisaikolojia na kihisia, kimwili au homoni','Mpango wako wa siku 90 na ushauri wa siku','Tahadhari dalili inapohitaji ushauri wa daktari','Data zako za afya zinabaki kwenye simu yako'];
+function homePlus(){return'<div class="card prof"><div class="k">Mpya · Mafo+</div><h2 style="font-size:24px">Safari yako maalum</h2><p>Ufuatiliaji wa dalili zako, tathmini ya kina na mpango wa siku 90 ulioandaliwa kwa ajili yako. Inafunguliwa Januari.</p><button class="btn o" data-go="journal">Gundua Mafo+</button></div>'}
+function plusPage(){
+ const PR=['fr','en'].indexOf(window.MAFO_LANG||'fr')>=0,w=st.wl;
+ $('journal').innerHTML='<div class="card prof"><div class="k">Mafo+ · Inafunguliwa Januari</div><h2>Safari yako maalum</h2><p style="margin:0">Wiki mbili za kuelewa kinachoendelea mwilini mwako, kisha siku 90 za msaada ulioandaliwa kwa ajili yako, na Angélique Epee, mtaalamu wa tiba asilia.</p></div>'+
+ '<div class="card"><h2>Jinsi inavyofanya kazi</h2><ul class="cl">'+PS.map((x,i)=>'<li><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(x)+'</span></li>').join('')+'</ul></div>'+
+ '<div class="card"><h2>Kila kilichojumuishwa</h2><ul class="cl">'+PI.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ (PR?'<div class="card"><div class="qth">Offre de lancement · tout inclus</div><p style="font-size:22px;font-weight:700;margin:6px 0 2px">39,99 € par an</p><p style="margin:0 0 8px">soit 3,33 € par mois, ou 6,99 € par mois sans engagement.</p><p class="muted" style="margin:0">Moins cher qu’une seule consultation.</p></div>':'<div class="card"><p style="margin:0">Bei za nchi yako zitatangazwa siku ya kufunguliwa.</p></div>')+
+ '<div class="card mist"><h2 style="font-size:19px">Upate taarifa ya kufunguliwa</h2>'+(w?'<p style="margin:0;font-weight:600">'+esc('Imepokelewa ✓ Utapokea barua pepe siku ya uzinduzi.')+'</p>':'<p class="muted" style="margin:0 0 6px">Acha barua pepe yako: utapokea ujumbe siku ya uzinduzi.</p><label class="fl">Jina la kwanza<input id="w-p" autocomplete="given-name"></label><label class="fl">Barua pepe<input id="w-e" type="email" autocomplete="email"></label><label class="gest"><input type="checkbox" id="w-r"><span>Ninakubali kupokea barua pepe kutoka Mafo na Mussima. Ninaweza kujiondoa wakati wowote.</span></label><button class="btn" id="w-s" style="margin-top:10px">Nijulishe</button><p class="saved" id="w-m"></p>')+'</div>'+
+ '<p class="muted" style="margin:6px 4px 14px">Kadi, sauti, mapishi, Mazoezi na Jumuiya vinabaki bure.</p>';
+ if(!w)$('w-s').onclick=()=>{const m=$('w-m'),p=$('w-p').value.trim(),e=$('w-e').value.trim(),say=(c,x)=>{m.textContent=x;m.style.color=c?'var(--t)':'var(--g)'};
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return say(1,'Tafadhali hakikisha anwani yako ya barua pepe.');
+  if(!$('w-r').checked)return say(1,'Tafadhali weka alama kwenye kisanduku ili kupokea barua pepe ya uzinduzi.');
+  const d={EMAIL:e,PRENOM:p,NOM:'',MESSAGE:'Mafo+ | '+(window.MAFO_LANG||'fr'),email_address_check:'',locale:'fr'};
+  if(!navigator.onLine){st.pend=(st.pend||[]).concat([d])}else{accPost(d).catch(()=>{st.pend=(st.pend||[]).concat([d]);save()})}
+  st.wl=today();save();plusPage();try{fetch('https://mussima.goatcounter.com/count?e=true&p=mafo-plus-liste-attente&rnd='+Math.random(),{mode:'no-cors'}).catch(()=>{})}catch(x){}}}
 /* ---------- Mes 90 jours : suivi des symptômes ---------- */
 const fm=(s,...a)=>s.replace(/\{(\d)\}/g,(m,i)=>a[+i]);
 const SY=[
@@ -493,6 +513,7 @@ const scRow=(s,v,m)=>'<div class="sc"><span>'+esc(s.t)+'</span><div class="g" ro
 const fullList=(s,m)=>AX.map(a=>'<h3 class="axh">'+esc(a.t)+'</h3>'+SY.filter(x=>x.a===a.k).map(x=>scRow(x,s[x.k],m)).join('')).join('');
 const SCL='<p class="muted" style="margin:0 0 6px">0 = hakuna, 1 = kidogo, 2 = wastani, 3 = kali.</p>';
 function journal(){
+ if(!isPlus())return plusPage();
  const J=$('journal');
  if(!T.s0){
   if(tv==='top')return tTop(true);
@@ -518,7 +539,7 @@ function journal(){
  (inf.length?'<div class="card"><h2>Kinachoonekana kuathiri dalili zako</h2>'+inflList(inf)+'</div>':'')+
  '<div class="card"><h2>Uchunguzi wangu</h2><p class="muted" style="margin:0 0 8px">Ya kusoma tena baada ya wiki 4, kama kitabuni.</p>'+
  [['f','Mambo yanayoonekana kuzidisha dalili zangu'],['m','Mambo yanayoonekana kuzipunguza'],['p','Ninachotaka kuchunguza au kujadili na mhudumu wa afya']].map(o=>'<label style="display:block;font-weight:700;margin-bottom:10px">'+o[1]+'<textarea data-o="'+o[0]+'">'+esc(st.obs[o[0]]||'')+'</textarea></label>').join('')+
- '<div class="row"><button class="btn" id="jcopy">Nakili muhtasari kwa ajili ya mashauriano yangu</button><button class="btn alt" data-acc="consult" data-join="1">Tuma kwa Angélique</button></div><div class="saved" id="jcs"></div></div>'+
+ '<div class="row"><button class="btn alt" data-acc="consult">Demander une consultation</button></div></div>'+
  '<div class="row" style="margin-bottom:10px"><button class="btn alt" id="trst">Anza mzunguko mpya wa siku 90</button></div>';
  $('jp').onclick=()=>{if(dd(T.s0,dayKey(jo-1))>=0){jo--;journal()}};$('jn').onclick=()=>{if(jo<0){jo++;journal()}};
  $('jnote').oninput=ev=>{const k=dayKey(jo);T.d[k]=T.d[k]||{s:{},x:[],n:''};T.d[k].n=ev.target.value;save();$('jsv').textContent='Imehifadhiwa'};
@@ -526,7 +547,7 @@ function journal(){
  $('ttop').onclick=()=>{sel=T.top.slice();tv='top';journal();scrollTo(0,0)};
  $('twk').onclick=()=>{const c=T.w[w];wk=Object.assign({},c?c.s:(wAt(w)||{s:{}}).s);rfw=Object.assign({},(T.rf||{})[w]||{});tv='week';journal();scrollTo(0,0)};
  $('trst').onclick=ev=>{if(!rst){rst=1;ev.target.textContent='Gusa tena kuthibitisha';return}rst=0;st.t.old=(st.t.old||[]).concat([{s0:T.s0,top:T.top,w:T.w}]);T.s0=null;T.top=[];T.w={};T.rf={};ob={};tv='main';save();journal();home();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());$('jcs').textContent='Imenakiliwa. Ibandike kwenye ujumbe au kumbukumbu.'}catch(e){$('jcs').textContent='Haiwezekani kunakili hapa. Andika mwenyewe wastani zako zilizo juu.'}}}
+}
 function alertCard(al){return'<div class="card" style="border:2px solid var(--t)"><h2>Mwonyeshe daktari haraka</h2><ul class="cl">'+al.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p style="margin:8px 0 0">'+esc('Dalili hizi zinahitaji ushauri wa daktari, bila kusubiri mwisho wa siku zako 90.')+'</p>'+(Object.values(T.rf||{}).some(w=>w.noir)?'<p style="margin:8px 0 0;font-weight:700">'+esc('Ikiwa una mawazo ya giza, zungumza na daktari leo, au piga simu kwa huduma ya dharura au namba ya msaada. Hauko peke yako.')+'</p>':'')+'</div>'}
 const inflList=inf=>'<ul class="cl">'+inf.slice(0,4).map(x=>'<li><span style="flex:1">'+esc(x[0])+'</span><span class="muted" style="font-weight:700">'+esc(fm(x[1]>0?'dalili kali zaidi (+{0})':'dalili nyepesi zaidi (−{0})',n1(Math.abs(x[1]))))+'</span></li>').join('')+'</ul><p class="muted" style="margin:6px 0 0;font-size:14px">'+esc('Ulinganisho wa siku zenye na zisizo na jambo hili, kwa kipimo cha 0 hadi 3. Ni mwelekeo, si uthibitisho.')+'</p>';
 function curve(upto){const n=Math.min(90,upto||tDay());if(n<3)return'';const pts=[];
@@ -563,9 +584,8 @@ function tBilan(m){
  (inf.length?'<div class="card"><h2>Kinachoonekana kuathiri dalili zako</h2>'+inflList(inf)+'</div>':'')+
  (m>=30?'<div class="card"><h2>Kipimo cha kimataifa</h2><p style="margin:0">'+esc(fm('Makadirio kulingana na Menopause Rating Scale: {0} kati ya 44, {1}.',mv,ml.toLowerCase()))+'</p><p class="muted" style="margin:6px 0 0;font-size:14px">Kipimo kinachotumiwa na madaktari duniani kote. Unaweza kuwaonyesha namba hii.</p></div>':'')+
  (fin?'<div class="card mist"><h2 style="font-size:19px">Zungumza kuhusu tathmini yako na Angélique</h2><p class="muted" style="margin:0 0 10px">Tathmini yako ni mahali pa kuanzia. Katika mashauriano, Angélique huisoma pamoja nawe na kukuandalia mpango wako binafsi (mashauriano kwa Kifaransa).</p><button class="btn" data-acc="consult" data-join="1">Omba mashauriano</button></div>':'')+
- '<div class="warn">Tathmini hii inaeleza wasifu, si utambuzi wa ugonjwa. Haichukui nafasi ya ushauri wa daktari.</div><div class="row"><button class="btn alt" id="jcopy">Nakili tathmini yangu</button></div><div class="saved" id="jcs"></div>';
+ '<div class="warn">Tathmini hii inaeleza wasifu, si utambuzi wa ugonjwa. Haichukui nafasi ya ushauri wa daktari.</div>';
  $('tbk').onclick=()=>{tv='main';journal();scrollTo(0,0)};
- $('jcopy').onclick=async()=>{try{await navigator.clipboard.writeText(summary(m));$('jcs').textContent='Imenakiliwa. Ibandike kwenye ujumbe au kumbukumbu.'}catch(e){$('jcs').textContent='Haiwezekani kunakili hapa. Andika mwenyewe wastani zako zilizo juu.'}};
  scrollTo(0,0)}
 function summary(m){
  const day=Math.min(m||tDay(),90),lw=wAt(Math.floor(day/7)),s=lw?lw.s:{},p=axPct(s);let t='Mafo · Siku zangu 90 · '+new Date().toLocaleDateString('sw-KE')+'\n'+fm('Siku {0} kati ya 90',day)+'\n';
@@ -1028,7 +1048,7 @@ const LIVRES=[['Ménopause & Renaissance','Kuelewa mwili wako na kupitia mpito h
 const SPOTIFY='https://open.spotify.com/show/4NzC1UsA0jLHVyaeM6UFED';
 const DEM=[['consult','Mashauriano ya mtu mmoja','Pata maelezo zaidi kuhusu mashauriano'],['rappel','Kupigiwa simu ili tuzungumze','Kupigiwa simu'],['prog','Programu ya kikundi ya «wiki 8»','Programu ya Mafo (menopausi)'],['atelier','Warsha au mhadhara','Kuandaa warsha (halmashauri, chama, kampuni)'],['commu','Kujiunga na jumuiya ya WhatsApp ya Mafo','Programu ya Mafo (menopausi)'],['agenda','Kujulishwa kuhusu warsha na matangazo mubashara yajayo','Kushiriki katika warsha']];
 let accPre=null,accJoin=false;
-function resume(){
+function resume(){return'';
  const q=st.quiz,filled=Object.keys(T.d).filter(has).length;
  const avg=T.top.map(x=>{const v=Object.keys(T.d).map(k=>T.d[k].s[x]).filter(v=>v!=null);return{s:SYB[x].t,a:v.length?v.reduce((p,y)=>p+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>b.a-a.a);
  let t='';
@@ -1197,9 +1217,8 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(q?'<div class="card prof"><div class="k">Aina yako</div><h2 style="font-size:24px">'+esc(QZ.P[p].n)+'</h2><div class="row"><button class="btn o" data-f="'+PROT[p]+'">Mpango wangu</button><button class="btn alt" data-go="bilan">Ona tathmini yangu</button></div></div>'
-  :'<div class="card prof"><div class="k">Hatua ya kwanza</div><h2 style="font-size:24px">Fanya tathmini yako kwa dakika 5</h2><p>Maswali 20 ya kujua ulipo katika mpito wako na kupata muhtasari wa kwanza ulioandaliwa kwa ajili yako.</p><button class="btn o" data-go="bilan">Anza tathmini</button></div>')+
- '<div class="card acc-mini nop"><div><div class="qth">Kupata msaada</div><p style="font-weight:600;margin:2px 0 8px">Unapendelea kuongozwa binafsi? Angélique anakusaidia kwa video (kwa Kifaransa), popote ulipo, peke yako au katika kikundi.</p><div class="row"><button class="btn alt" data-go="accompagnement">Gundua</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+homeT()+
+ $('home').innerHTML=(isPlus()?homeT():homePlus())+
+ '<div class="card acc-mini nop"><div><div class="qth">Kupata msaada</div><p style="font-weight:600;margin:2px 0 8px">Unapendelea kuongozwa binafsi? Angélique anakusaidia kwa video (kwa Kifaransa), popote ulipo, peke yako au katika kikundi.</p><div class="row"><button class="btn alt" data-go="accompagnement">Gundua</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Hatua ya leo · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Ushauri wote '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">Mazoezi · '+(st.mv&&st.mv[k]?'yamefanyika leo ✓':'Dakika 30')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ona ufuatiliaji wangu':'Mazoezi yangu ya leo')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Tukio linalofuata</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Kwa ajili yake</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Msaidie mwenzi wako kuelewa unachopitia.</p><button class="btn alt" data-go="hommes">Ona ukurasa «Kwa ajili yake»</button></div>'+'<div class="card mist"><div class="qth">Mpya · Mfululizo wa sauti</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausi na kuzaliwa upya, kitabu katika vipindi 10 vya dakika 4 (kwa Kifaransa)</p><button class="btn alt" data-go="ecouter">Sikiliza mfululizo</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Pishi la leo</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Kadi ya leo</div>'+card(fd)+
@@ -1272,6 +1291,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
+ if(h==='bilan'){location.replace('#journal');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
  if(h.startsWith('epice-')){if(gs)gsClose();epice(h.slice(6));return}
