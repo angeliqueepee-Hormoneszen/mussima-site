@@ -35,6 +35,7 @@ const RTL_CSS = [
   '.legend i{margin-right:0;margin-left:4px}',
   'details.ess small{margin-left:0;margin-right:36px}',
   '.mini{padding:8px 14px 8px 10px}',
+  '.renm{float:left;margin:0 10px 6px 0}',
   '.lgbtn,.lgm{right:auto;left:14px}',
   'input[type=email],input[type=tel],a[href^="mailto:"],a[href^="tel:"]{direction:ltr;unicode-bidi:plaintext}'
 ].join('');

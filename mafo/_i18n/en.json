@@ -2188,5 +2188,13 @@
 "Merci de cocher la case pour recevoir l’e-mail du lancement.": "Please tick the box to receive the launch email.",
 "Mafo+ | ": "=",
 "<div class=\"warn\">Ce bilan décrit un profil, pas un diagnostic. Il ne remplace pas l’avis d’un médecin.</div>": "<div class=\"warn\">This review describes a profile, not a diagnosis. It does not replace a doctor’s advice.</div>",
-"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Request a consultation</button></div></div>"
+"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Request a consultation</button></div></div>",
+"<div class=\"ren\"><img src=\"": "=",
+"\" alt=\"\" width=\"88\" height=\"88\"><h1>Mafo Renaissance</h1></div>": "=",
+"<div class=\"card prof\"><img class=\"renm\" src=\"": "=",
+"Mafo Renaissance | ": "=",
+"<div class=\"card\"><img class=\"renm\" src=\"": "=",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">Nouveau · Mafo Renaissance</div><h2 style=\"font-size:24px\">Votre parcours personnalisé</h2><p>Le suivi de vos symptômes, un bilan approfondi et un plan de 90 jours pensé pour vous. Ouverture en janvier.</p><button class=\"btn o\" data-go=\"journal\">Découvrir Mafo Renaissance</button></div>": "\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">New · Mafo Renaissance</div><h2 style=\"font-size:24px\">Your personalised journey</h2><p>Symptom tracking, an in-depth review and a 90-day plan designed for you. Opening in January.</p><button class=\"btn o\" data-go=\"journal\">Discover Mafo Renaissance</button></div>",
+"<div class=\"card prof\"><div class=\"k\">Ouverture en janvier</div><h2>Votre parcours personnalisé</h2><p style=\"margin:0\">Deux semaines pour comprendre ce qui se passe dans votre corps, puis 90 jours d’accompagnement pensés pour vous, par Angélique Epee, naturopathe.</p></div>": "<div class=\"card prof\"><div class=\"k\">Opening in January</div><h2>Your personalised journey</h2><p style=\"margin:0\">Two weeks to understand what is happening in your body, then 90 days of support designed for you, by Angélique Epee, naturopath.</p></div>",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"qth\">Mafo Renaissance</div><div class=\"row\" style=\"justify-content:space-between\"><h2 style=\"margin:0\">": "="
 }

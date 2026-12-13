@@ -2188,5 +2188,13 @@
 "Merci de cocher la case pour recevoir l’e-mail du lancement.": "Fadlan calaamadee sanduuqa si aad u hesho iimaylka furitaanka.",
 "Mafo+ | ": "=",
 "<div class=\"warn\">Ce bilan décrit un profil, pas un diagnostic. Il ne remplace pas l’avis d’un médecin.</div>": "<div class=\"warn\">Qiimeyntani waxay sharxaysaa muuqaal, ma aha baaritaan cudur. Ma beddesho talada dhakhtarka.</div>",
-"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "="
+"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "=",
+"<div class=\"ren\"><img src=\"": "=",
+"\" alt=\"\" width=\"88\" height=\"88\"><h1>Mafo Renaissance</h1></div>": "=",
+"<div class=\"card prof\"><img class=\"renm\" src=\"": "=",
+"Mafo Renaissance | ": "=",
+"<div class=\"card\"><img class=\"renm\" src=\"": "=",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">Nouveau · Mafo Renaissance</div><h2 style=\"font-size:24px\">Votre parcours personnalisé</h2><p>Le suivi de vos symptômes, un bilan approfondi et un plan de 90 jours pensé pour vous. Ouverture en janvier.</p><button class=\"btn o\" data-go=\"journal\">Découvrir Mafo Renaissance</button></div>": "\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">Cusub · Mafo Renaissance</div><h2 style=\"font-size:24px\">Socdaalkaaga gaarka ah</h2><p>La socodka calaamadahaaga, qiimeyn qoto dheer iyo qorshe 90 maalmood ah oo laguu diyaariyay. Furitaan Janaayo.</p><button class=\"btn o\" data-go=\"journal\">Baro Mafo Renaissance</button></div>",
+"<div class=\"card prof\"><div class=\"k\">Ouverture en janvier</div><h2>Votre parcours personnalisé</h2><p style=\"margin:0\">Deux semaines pour comprendre ce qui se passe dans votre corps, puis 90 jours d’accompagnement pensés pour vous, par Angélique Epee, naturopathe.</p></div>": "<div class=\"card prof\"><div class=\"k\">Furitaan Janaayo</div><h2>Socdaalkaaga gaarka ah</h2><p style=\"margin:0\">Laba toddobaad si aad u fahanto waxa ka dhacaya jirkaaga, kadibna 90 maalmood oo taageero ah oo laguu diyaariyay, Angélique Epee, khabiirad daawada dabiiciga ah.</p></div>",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"qth\">Mafo Renaissance</div><div class=\"row\" style=\"justify-content:space-between\"><h2 style=\"margin:0\">": "="
 }

@@ -2188,5 +2188,13 @@
 "Merci de cocher la case pour recevoir l’e-mail du lancement.": "Assinale a caixa para receber o e-mail do lançamento.",
 "Mafo+ | ": "=",
 "<div class=\"warn\">Ce bilan décrit un profil, pas un diagnostic. Il ne remplace pas l’avis d’un médecin.</div>": "<div class=\"warn\">Este balanço descreve um perfil, não um diagnóstico. Não substitui o parecer de um médico.</div>",
-"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "="
+"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "=",
+"<div class=\"ren\"><img src=\"": "=",
+"\" alt=\"\" width=\"88\" height=\"88\"><h1>Mafo Renaissance</h1></div>": "=",
+"<div class=\"card prof\"><img class=\"renm\" src=\"": "=",
+"Mafo Renaissance | ": "=",
+"<div class=\"card\"><img class=\"renm\" src=\"": "=",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">Nouveau · Mafo Renaissance</div><h2 style=\"font-size:24px\">Votre parcours personnalisé</h2><p>Le suivi de vos symptômes, un bilan approfondi et un plan de 90 jours pensé pour vous. Ouverture en janvier.</p><button class=\"btn o\" data-go=\"journal\">Découvrir Mafo Renaissance</button></div>": "\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">Novo · Mafo Renaissance</div><h2 style=\"font-size:24px\">O seu percurso personalizado</h2><p>O acompanhamento dos seus sintomas, um balanço aprofundado e um plano de 90 dias pensado para si. Abertura em janeiro.</p><button class=\"btn o\" data-go=\"journal\">Descobrir o Mafo Renaissance</button></div>",
+"<div class=\"card prof\"><div class=\"k\">Ouverture en janvier</div><h2>Votre parcours personnalisé</h2><p style=\"margin:0\">Deux semaines pour comprendre ce qui se passe dans votre corps, puis 90 jours d’accompagnement pensés pour vous, par Angélique Epee, naturopathe.</p></div>": "<div class=\"card prof\"><div class=\"k\">Abertura em janeiro</div><h2>O seu percurso personalizado</h2><p style=\"margin:0\">Duas semanas para compreender o que se passa no seu corpo, e depois 90 dias de acompanhamento pensados para si, por Angélique Epee, naturopata.</p></div>",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"qth\">Mafo Renaissance</div><div class=\"row\" style=\"justify-content:space-between\"><h2 style=\"margin:0\">": "="
 }

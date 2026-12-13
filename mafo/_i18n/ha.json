@@ -2188,5 +2188,13 @@
 "Merci de cocher la case pour recevoir l’e-mail du lancement.": "Don Allah ki duba akwatin don karɓar imel na ƙaddamarwa.",
 "Mafo+ | ": "=",
 "<div class=\"warn\">Ce bilan décrit un profil, pas un diagnostic. Il ne remplace pas l’avis d’un médecin.</div>": "<div class=\"warn\">Wannan bita yana bayyana yanayi ne, ba gano cuta ba. Ba ya maye gurbin shawarar likita.</div>",
-"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "="
+"<div class=\"row\"><button class=\"btn alt\" data-acc=\"consult\">Demander une consultation</button></div></div>": "=",
+"<div class=\"ren\"><img src=\"": "=",
+"\" alt=\"\" width=\"88\" height=\"88\"><h1>Mafo Renaissance</h1></div>": "=",
+"<div class=\"card prof\"><img class=\"renm\" src=\"": "=",
+"Mafo Renaissance | ": "=",
+"<div class=\"card\"><img class=\"renm\" src=\"": "=",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">Nouveau · Mafo Renaissance</div><h2 style=\"font-size:24px\">Votre parcours personnalisé</h2><p>Le suivi de vos symptômes, un bilan approfondi et un plan de 90 jours pensé pour vous. Ouverture en janvier.</p><button class=\"btn o\" data-go=\"journal\">Découvrir Mafo Renaissance</button></div>": "\" alt=\"\" width=\"56\" height=\"56\"><div class=\"k\">Sabo · Mafo Renaissance</div><h2 style=\"font-size:24px\">Tafiyarki ta musamman</h2><p>Bin diddigin alamominki, cikakken bita da shirin kwanaki 90 da aka tsara miki. Za a buɗe a watan Janairu.</p><button class=\"btn o\" data-go=\"journal\">Gano Mafo Renaissance</button></div>",
+"<div class=\"card prof\"><div class=\"k\">Ouverture en janvier</div><h2>Votre parcours personnalisé</h2><p style=\"margin:0\">Deux semaines pour comprendre ce qui se passe dans votre corps, puis 90 jours d’accompagnement pensés pour vous, par Angélique Epee, naturopathe.</p></div>": "<div class=\"card prof\"><div class=\"k\">Za a buɗe a Janairu</div><h2>Tafiyarki ta musamman</h2><p style=\"margin:0\">Makonni biyu don fahimtar abin da ke faruwa a jikinki, sannan kwanaki 90 na tallafi da aka tsara miki, daga Angélique Epee, ƙwararriyar maganin gargajiya.</p></div>",
+"\" alt=\"\" width=\"56\" height=\"56\"><div class=\"qth\">Mafo Renaissance</div><div class=\"row\" style=\"justify-content:space-between\"><h2 style=\"margin:0\">": "="
 }
