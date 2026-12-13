@@ -1,6 +1,6 @@
 ha	u.title	Nyango – Cikina
 ha	u.mname	Nyango, cikina a cikin tambayoyi
-ha	u.mdesc	Amsoshi 88 a rubuce don rakiyar ciki. Daga Angélique Epee, likitar magungunan halitta.
+ha	u.mdesc	Amsoshi 88 a rubuce don rakiyar ciki.
 ha	u.brand	manhajar Mussima
 ha	u.tagline	<b>Cikina, a cikin tambayoyi.</b> Ki taɓa tambaya don karanta amsar.
 ha	u.hello	Karanta gabatarwa
@@ -117,7 +117,7 @@ ha	c.10.2	Har tsawon wane lokaci ciki yake ɗauka?
 ha	c.10.3	Na gano cikina a makare, me zan yi?
 mg	u.title	Nyango – Ny fitondrako vohoka
 mg	u.mname	Nyango, ny fitondrako vohoka amin'ny fanontaniana
-mg	u.mdesc	Valiny voasoratra 88 hanohanana ny fitondrana vohoka. Avy amin'i Angélique Epee, naturopathe.
+mg	u.mdesc	Valiny voasoratra 88 hanohanana ny fitondrana vohoka.
 mg	u.brand	rindranasa Mussima
 mg	u.tagline	<b>Ny fitondrako vohoka, amin'ny fanontaniana.</b> Tsindrio ny fanontaniana iray hamakiana ny valiny.
 mg	u.hello	Vakio ny fampidirana
@@ -234,7 +234,7 @@ mg	c.10.2	Hafiriana ny faharetan'ny fitondrana vohoka?
 mg	c.10.3	Tara vao hitako ny vohoko, inona no hataoko?
 am	u.title	Nyango – እርግዝናዬ
 am	u.mname	Nyango፣ እርግዝናዬ በጥያቄዎች
-am	u.mdesc	እርግዝናን የሚያግዙ 88 የጽሑፍ መልሶች። በAngélique Epee፣ ናቹሮፓት።
+am	u.mdesc	እርግዝናን የሚያግዙ 88 የጽሑፍ መልሶች።
 am	u.brand	የMussima መተግበሪያ
 am	u.tagline	<b>እርግዝናዬ በጥያቄዎች።</b> መልሱን ለማንበብ ጥያቄውን ንኪ።
 am	u.hello	መግቢያውን አንብቢ
@@ -351,7 +351,7 @@ am	c.10.2	እርግዝና ምን ያህል ጊዜ ይቆያል?
 am	c.10.3	ማርገዜን ዘግይቼ ነው ያወቅሁት፣ ምን ላድርግ?
 so	u.title	Nyango – Uurkayga
 so	u.mname	Nyango, uurkayga oo su'aalo ah
-so	u.mdesc	88 jawaab oo qoran oo lagu taageerayo uurka. Waxaa sameysay Angélique Epee, takhtarad dabiici ah.
+so	u.mdesc	88 jawaab oo qoran oo lagu taageerayo uurka.
 so	u.brand	barnaamij Mussima
 so	u.tagline	<b>Uurkayga, oo su'aalo ah.</b> Taabo su'aal si aad u akhrido jawaabta.
 so	u.hello	Akhri hordhaca

@@ -1,7 +1,7 @@
 {
  "name": "Nyango, ujauzito wangu kwa maswali",
  "short_name": "Nyango",
- "description": "Majibu 88 ya maandishi kuambatana na ujauzito. Na Angélique Epee, mtaalamu wa tiba asilia.",
+ "description": "Majibu 88 ya maandishi kuambatana na ujauzito.",
  "lang": "sw",
  "start_url": "index-sw.html",
  "scope": "./",

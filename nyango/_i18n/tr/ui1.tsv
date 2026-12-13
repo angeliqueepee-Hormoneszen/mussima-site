@@ -1,6 +1,6 @@
 en	u.title	Nyango – My pregnancy
 en	u.mname	Nyango, my pregnancy in questions
-en	u.mdesc	88 written answers to support pregnancy. By Angélique Epee, naturopath.
+en	u.mdesc	88 written answers to support pregnancy.
 en	u.brand	a Mussima app
 en	u.tagline	<b>My pregnancy, in questions.</b> Tap a question to read the answer.
 en	u.hello	Read the introduction
@@ -119,7 +119,7 @@ en	c.10.2	How long does a pregnancy last?
 en	c.10.3	I find out about my pregnancy late, what should I do?
 pt	u.title	Nyango – A minha gravidez
 pt	u.mname	Nyango, a minha gravidez em perguntas
-pt	u.mdesc	88 respostas escritas para acompanhar a gravidez. Por Angélique Epee, naturopata.
+pt	u.mdesc	88 respostas escritas para acompanhar a gravidez.
 pt	u.brand	uma aplicação Mussima
 pt	u.tagline	<b>A minha gravidez, em perguntas.</b> Toca numa pergunta para ler a resposta.
 pt	u.hello	Ler a introdução
@@ -236,7 +236,7 @@ pt	c.10.2	Quanto tempo dura uma gravidez?
 pt	c.10.3	Descobri a gravidez tarde, o que fazer?
 es	u.title	Nyango – Mi embarazo
 es	u.mname	Nyango, mi embarazo en preguntas
-es	u.mdesc	88 respuestas escritas para acompañar el embarazo. Por Angélique Epee, naturópata.
+es	u.mdesc	88 respuestas escritas para acompañar el embarazo.
 es	u.brand	una aplicación Mussima
 es	u.tagline	<b>Mi embarazo, en preguntas.</b> Toca una pregunta para leer la respuesta.
 es	u.hello	Leer la introducción
@@ -353,7 +353,7 @@ es	c.10.2	¿Cuánto dura un embarazo?
 es	c.10.3	Descubro mi embarazo tarde, ¿qué hago?
 sw	u.title	Nyango – Ujauzito wangu
 sw	u.mname	Nyango, ujauzito wangu kwa maswali
-sw	u.mdesc	Majibu 88 ya maandishi kuambatana na ujauzito. Na Angélique Epee, mtaalamu wa tiba asilia.
+sw	u.mdesc	Majibu 88 ya maandishi kuambatana na ujauzito.
 sw	u.brand	programu ya Mussima
 sw	u.tagline	<b>Ujauzito wangu, kwa maswali.</b> Gusa swali ili usome jibu.
 sw	u.hello	Soma utangulizi

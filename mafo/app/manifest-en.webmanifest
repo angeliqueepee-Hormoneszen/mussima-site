@@ -1,7 +1,7 @@
 {
  "name": "Mafo, the menopause app",
  "short_name": "Mafo",
- "description": "Perimenopause and menopause: assessment, cards, journal, African recipes, spices, exercises and audio series. By Angélique Epee, naturopath.",
+ "description": "Perimenopause and menopause: assessment, cards, journal, African recipes, spices, exercises and audio series.",
  "lang": "en",
  "start_url": "./index-en.html",
  "scope": "./",

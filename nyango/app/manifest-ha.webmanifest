@@ -1,7 +1,7 @@
 {
  "name": "Nyango, cikina a cikin tambayoyi",
  "short_name": "Nyango",
- "description": "Amsoshi 88 a rubuce don rakiyar ciki. Daga Angélique Epee, likitar magungunan halitta.",
+ "description": "Amsoshi 88 a rubuce don rakiyar ciki.",
  "lang": "ha",
  "start_url": "index-ha.html",
  "scope": "./",
