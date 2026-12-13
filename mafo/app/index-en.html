@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>window.MAFO_LANG='en';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so'];
+<script>window.MAFO_LANG='en';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so','ar'];
 (function(){if(window.MAFO_OFFLINE)return;var cur=window.MAFO_LANG,L=window.MAFO_LANGS,saved=null;try{saved=localStorage.getItem('mafo-lang')}catch(e){}
 var want=saved;if(!want&&cur==='fr'){var nl=(navigator.languages||[navigator.language||'fr']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0){want=c;break}}}
 if(want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
@@ -278,7 +278,7 @@ body{background:#6B1F31}
 <section class="view" id="v-accueil">
  <header class="hero wx">
   <button class="lgbtn" id="lgbtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue · Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="lgcur">FR</span></button>
-  <div class="lgm" id="lgm" hidden><button data-lang="fr" lang="fr">Français</button><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt">Português</button><button data-lang="es" lang="es">Español</button><button data-lang="sw" lang="sw">Kiswahili</button><button data-lang="ha" lang="ha">Hausa</button><button data-lang="mg" lang="mg">Malagasy</button><button data-lang="am" lang="am">አማርኛ</button><button data-lang="so" lang="so">Soomaali</button></div>
+  <div class="lgm" id="lgm" hidden><button data-lang="fr" lang="fr">Français</button><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt">Português</button><button data-lang="es" lang="es">Español</button><button data-lang="sw" lang="sw">Kiswahili</button><button data-lang="ha" lang="ha">Hausa</button><button data-lang="mg" lang="mg">Malagasy</button><button data-lang="am" lang="am">አማርኛ</button><button data-lang="so" lang="so">Soomaali</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button></div>
   <img class="logo" src="images/mafo-logo.webp" alt="Mafo" width="489" height="700">
   <div class="hsheet"><h1>Understanding what is happening inside you</h1>
   <p>Your transition</p></div>
@@ -415,7 +415,7 @@ $('q').addEventListener('input',lib);
 let open=null,back='accueil';
 function read(id){
  const f=byId[id];if(!f)return;open=id;
- let h='<div class="src">'+esc(CAT[f.c])+' · Chapter '+f.ch+' of the book'+(f.chap&&f.chap!==f.t?' · '+esc(f.chap):'')+'</div><h1 id="rdt">'+esc(f.t)+'</h1>';
+ let h='<div class="src">'+esc(CAT[f.c])+(f.ch?' · Chapter '+f.ch+' of the book':'')+(f.chap&&f.chap!==f.t?' · '+esc(f.chap):'')+'</div><h1 id="rdt">'+esc(f.t)+'</h1>';
  if(f.sol){h+='<div class="sym"><span class="lv '+f.lvl+'">'+(f.lvl==='Consulter'?'Medical advice recommended':f.lvl==='Surveiller'?'A check-up within 3 months is recommended':'Natural solutions are often enough as a first step')+'</span><h2>Main causes</h2><ul class="cl">'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h2>Natural solutions</h2><ul class="cl">'+f.sol.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   const rel=L.filter(l=>IDX[l.id].includes(norm(f.t.split(/[ /(]/)[0]))).slice(0,3);
   if(rel.length)h+='<h2 style="font-size:18px;margin:18px 0 8px">To go further</h2>'+rel.map(card).join('')}

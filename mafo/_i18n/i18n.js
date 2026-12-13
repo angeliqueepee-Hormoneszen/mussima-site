@@ -19,10 +19,25 @@ const LANGS = {
   mg: { name: 'Malagasy', locale: 'mg-MG' },
   am: { name: 'አማርኛ', locale: 'am-ET' },
   so: { name: 'Soomaali', locale: 'so-SO' },
+  ar: { name: 'العربية', locale: 'ar-u-nu-latn', dir: 'rtl' },
 };
 
 // property keys whose values are codes, not text
 const SKIPKEYS = new Set(['id', 'c', 'ch', 'w', 'x', 'k', 'pic', 'ph', 'lvl', 'type', 'kw', 'img', 'src', 'href', 'lien', 'url', 'col', 'th', 'ic', 'icon', 'min', 'tz', 'key']);
+const RTL_CSS = [
+  'body,button,input,textarea,select{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}',
+  'h1,h2,h3,.gstm,.day b{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,serif}',
+  'body{line-height:1.7}',
+  '.ep,.opt,.fi,.dom button,.rc,.lgm button,.rd td,.rd th{text-align:right}',
+  '.rd .call{border-left:1px solid var(--line);border-right:4px solid var(--o)}',
+  '.rd blockquote{padding:0 14px 0 0;border-left:0;border-right:3px solid var(--sage)}',
+  '.rd ul,.src ul{padding-left:0;padding-right:20px}',
+  '.legend i{margin-right:0;margin-left:4px}',
+  'details.ess small{margin-left:0;margin-right:36px}',
+  '.mini{padding:8px 14px 8px 10px}',
+  '.lgbtn,.lgm{right:auto;left:14px}',
+  'input[type=email],input[type=tel],a[href^="mailto:"],a[href^="tel:"]{direction:ltr;unicode-bidi:plaintext}'
+].join('');
 const PROTECT = new Set(['Consulter', 'Surveiller', 'Optionnel']);
 
 const stripTags = s => s.replace(/<[^>]*>/g, ' ');
@@ -176,7 +191,22 @@ function build(lang) {
     else rep = encText(t);
     out = out.slice(0, s.start) + rep + out.slice(s.end);
   }
-  out = out.replace('<html lang="fr"', `<html lang="${lang}"`);
+  out = out.replace('<html lang="fr"', `<html lang="${lang}"${L.dir ? ` dir="${L.dir}"` : ''}`);
+  if (L.dir === 'rtl') out = out.replace('</head>', `<style>${RTL_CSS}</style>\n</head>`);
+  // extra cards that exist only in this language (e.g. Ramadan in Arabic)
+  const xf = path.join(DIR, `extra-${lang}.json`);
+  if (fs.existsSync(xf)) {
+    const X = JSON.parse(fs.readFileSync(xf, 'utf8'));
+    const a = out.indexOf('const FD=') + 9, b = out.indexOf(';const QZ=', a);
+    const FD = JSON.parse(out.slice(a, b));
+    for (const it of X.L) {
+      const like = FD.L.filter(f => f.c === it.c);
+      const ref = like[like.length - 1];
+      const card = Object.assign({ chap: ref ? ref.chap : '', w: Math.round(it.h.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 1) }, it);
+      FD.L.splice(ref ? FD.L.indexOf(ref) + 1 : FD.L.length, 0, card);
+    }
+    out = out.slice(0, a) + JSON.stringify(FD).replace(/<\//g, '<\\/') + out.slice(b);
+  }
   out = out.split("'fr-FR'").join(`'${L.locale}'`);
   out = out.replace('href="manifest.webmanifest"', `href="manifest-${lang}.webmanifest"`);
   // spice ↔ recipe links are computed from French ingredient names: freeze them
@@ -189,6 +219,7 @@ function build(lang) {
   fs.writeFileSync(path.join(APP, `index-${lang}.html`), out);
   const man = JSON.parse(fs.readFileSync(path.join(APP, 'manifest.webmanifest'), 'utf8'));
   man.lang = lang; man.start_url = `./index-${lang}.html`;
+  if (L.dir) man.dir = L.dir;
   if (T[man.name]) man.name = T[man.name];
   if (T[man.description]) man.description = T[man.description];
   fs.writeFileSync(path.join(APP, `manifest-${lang}.webmanifest`), JSON.stringify(man, null, 1));
