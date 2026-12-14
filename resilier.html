@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Résilier un abonnement · Mussima</title>
+<meta name="description" content="Résiliez en ligne votre abonnement Mafo Renaissance, gratuitement et à tout moment.">
+<meta name="theme-color" content="#F7F3EA">
+<meta property="og:title" content="Résilier un abonnement · Mussima">
+<meta property="og:description" content="Résiliez en ligne votre abonnement Mafo Renaissance, gratuitement et à tout moment.">
+<meta property="og:image" content="https://mussima.fr/assets/img/mussima-logo.webp">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="assets/img/mussima-icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="canonical" href="https://mussima.fr/resilier.html">
+<meta property="og:url" content="https://mussima.fr/resilier.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Mussima">
+<link rel="alternate" hreflang="fr" href="https://mussima.fr/resilier.html">
+<link rel="alternate" hreflang="en" href="https://mussima.fr/en/resilier.html">
+<link rel="alternate" hreflang="x-default" href="https://mussima.fr/resilier.html">
+</head>
+<body class="">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Mussima, accueil"><img src="assets/img/mussima-logo.webp" alt="Mussima" width="78" height="52"></a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" onclick="var t=document.getElementById('top');var o=t.classList.toggle('nav-open');this.setAttribute('aria-expanded',o)"><span></span>Menu</button>
+  <nav class="menu" id="menu" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="accompagnements.html">Accompagnements</a><a href="tarifs.html">Offres & tarifs</a><a href="livres.html">Livres & audios</a><a href="nyango.html">Nyango</a><a href="mafo.html">Mafo</a><a class="cta" href="resilier.html" aria-current="page">Restons en contact</a></nav>
+  <div class="lang" role="group" aria-label="Langue / Language"><a href="resilier.html" aria-current="true" lang="fr" hreflang="fr">FR</a><a href="en/resilier.html" lang="en" hreflang="en">EN</a></div>
+ </div>
+</header>
+<main id="contenu">
+
+<section class="hero" style="padding-bottom:60px"><div class="wrap narrow">
+ <div><span class="eyebrow">Résiliation en ligne</span><h1>Résilier mon abonnement</h1>
+ <p class="lead">Vous pouvez arrêter votre abonnement Mafo Renaissance à tout moment, gratuitement, sans justification. Remplissez ce formulaire : votre demande est enregistrée immédiatement.</p>
+ <ul class="checks" style="margin-top:22px"><li>Aucun prélèvement après la période en cours</li><li>Une confirmation vous est envoyée par e-mail</li><li>Aucun motif à donner</li></ul></div>
+</div></section>
+
+<section class="alt" id="formulaire"><div class="wrap narrow">
+<form class="form" id="resil-form" action="https://bc9b9c4c.sibforms.com/serve/MUIFAJ_ZHopC2NXP0ceGOHqb5JnYYEolM0LgTUPmV2pc_NKlqqNr4JORhXArDuhl1CjOw7Oen2FHfuETO5JPuFUo9NNe6PjHdXMt-0uOGhoFGbJ-cfkMd4gTCxg0C8N-zYlVCT4MMvADnSuzuxmSEQFreB35kzuVVIMnzby114Zs204rZUMYIAbwocetqpHpn70y-c9NYclvzGAUfQ==" method="post" novalidate>
+ <div class="row">
+  <div class="field"><label for="r-prenom">Prénom *</label><input type="text" id="r-prenom" name="PRENOM" autocomplete="given-name" required></div>
+  <div class="field"><label for="r-nom">Nom *</label><input type="text" id="r-nom" name="NOM" autocomplete="family-name" required></div>
+ </div>
+ <div class="field"><label for="r-email">E-mail utilisé pour l’abonnement *</label><input type="email" id="r-email" name="EMAIL" autocomplete="email" required></div>
+ <fieldset class="field"><legend>Abonnement à résilier *</legend><div class="choices"><label class="choice"><input type="radio" name="FORMULE" value="Mafo Renaissance mensuel (6,99 € par mois)" checked><span>Mafo Renaissance mensuel (6,99 € par mois)</span></label><label class="choice"><input type="radio" name="FORMULE" value="Mafo Renaissance annuel (39,99 € par an)"><span>Mafo Renaissance annuel (39,99 € par an)</span></label></div></fieldset>
+ <div class="field"><label for="r-id">Numéro d’abonnement PayPal <span class="hint">(facultatif, il commence par I-)</span></label><input type="text" id="r-id" name="ABO_ID" placeholder="I-…"></div>
+ <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <button class="btn btn-p" type="submit">Résilier mon abonnement</button>
+ <div class="form-msg" id="resil-msg" role="status" aria-live="polite"></div>
+</form>
+<p hidden id="t-ok">Votre demande de résiliation est enregistrée. Elle a été envoyée le</p>
+<p hidden id="t-ok2">Vous recevrez une confirmation par e-mail. Gardez une copie de cette page si vous le souhaitez.</p>
+<p hidden id="t-err-champs">Merci de remplir votre prénom, votre nom et une adresse e-mail valide.</p>
+<p hidden id="t-err-envoi">L’envoi n’a pas fonctionné. Vérifiez votre connexion et réessayez, ou écrivez à contact@mussima.fr.</p>
+<div class="card" style="margin-top:26px"><h3>Vous pouvez aussi l’arrêter dans PayPal</h3><p>Dans votre compte PayPal : Paramètres, puis Paiements, puis Gérer les paiements automatiques. Choisissez Mussima, puis Annuler. Le prélèvement s’arrête aussitôt.</p></div>
+</div></section>
+<script>
+(function(){
+ var f=document.getElementById('resil-form'),m=document.getElementById('resil-msg');
+ function T(i){return document.getElementById(i).textContent;}
+ function say(c,x){m.className='form-msg '+c;m.textContent=x;}
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(f.site_web.value)return;
+  var p=f.PRENOM.value.trim(),n=f.NOM.value.trim(),em=f.EMAIL.value.trim();
+  if(!p||!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return say('err',T('t-err-champs'));
+  var fo=(f.querySelector('input[name=FORMULE]:checked')||{}).value||'',quand=new Date().toLocaleString(document.documentElement.lang);
+  var d=new FormData();
+  d.append('EMAIL',em);d.append('PRENOM',p);d.append('NOM',n);
+  d.append('MESSAGE','DEMANDE DE RÉSILIATION | '+fo+' | Abonnement PayPal : '+(f.ABO_ID.value.trim()||'non indiqué')+' | Demande faite le '+quand);
+  d.append('email_address_check','');d.append('locale','fr');
+  fetch(f.action+(f.action.indexOf('?')<0?'?':'&')+'isAjax=1',{method:'POST',body:d,mode:'no-cors'}).then(function(){say('ok',T('t-ok')+' '+quand+'. '+T('t-ok2'));f.querySelector('button').disabled=true;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'resiliation-envoyee',event:true});}).catch(function(){say('err',T('t-err-envoi'));});
+ });
+})();
+</script>
+
+</main>
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <img class="fb" src="assets/img/mussima-logo.webp" alt="Mussima" width="200" height="133">
+    <p>La santé hormonale des femmes, à chaque saison de la vie. Naturopathie, médecine traditionnelle chinoise et savoirs ancestraux africains.</p>
+   </div>
+   <div><h4>Mussima</h4><ul><li><a href="a-propos.html">À propos</a></li><li><a href="accompagnements.html">Accompagnements & ateliers</a></li><li><a href="tarifs.html">Offres & tarifs</a></li><li><a href="livres.html">Livres & audios</a></li></ul></div>
+   <div><h4>Nos applis</h4><ul><li><a href="nyango.html">Nyango · grossesse</a></li><li><a href="mafo.html">Mafo · ménopause</a></li><li><a href="confidentialite.html">Confidentialité des applis</a></li></ul></div>
+   <div><h4>Nous suivre</h4><ul><li><a href="https://www.instagram.com/hormoneszen" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61575293000595" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@hormoneszen" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@HormoneZen" target="_blank" rel="noopener">YouTube</a></li><li><a href="contact.html">Nous écrire</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Mussima · Hormones Zen</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="remboursement.html">Annulation et remboursement</a> · <a href="resilier.html">Résilier un abonnement</a> · <a href="confidentialite.html">Confidentialité</a></span></div>
+  <p style="font-size:.82rem;margin-top:14px;opacity:.8">Les contenus de ce site et de nos applications sont informatifs et éducatifs. Ils ne remplacent pas une consultation médicale.</p>
+ </div>
+</footer>
+<script data-goatcounter="https://mussima.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cancel a subscription · Mussima</title>
+<meta name="description" content="Cancel your Mafo Renaissance subscription online, free of charge, at any time.">
+<meta name="theme-color" content="#F7F3EA">
+<meta property="og:title" content="Cancel a subscription · Mussima">
+<meta property="og:description" content="Cancel your Mafo Renaissance subscription online, free of charge, at any time.">
+<meta property="og:image" content="https://mussima.fr/assets/img/mussima-logo.webp">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/mussima-icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="canonical" href="https://mussima.fr/en/resilier.html">
+<meta property="og:url" content="https://mussima.fr/en/resilier.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Mussima">
+<link rel="alternate" hreflang="fr" href="https://mussima.fr/resilier.html">
+<link rel="alternate" hreflang="en" href="https://mussima.fr/en/resilier.html">
+<link rel="alternate" hreflang="x-default" href="https://mussima.fr/resilier.html">
+</head>
+<body class="">
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="index.html" aria-label="Mussima, home"><img src="../assets/img/mussima-logo.webp" alt="Mussima" width="78" height="52"></a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" onclick="var t=document.getElementById('top');var o=t.classList.toggle('nav-open');this.setAttribute('aria-expanded',o)"><span></span>Menu</button>
+  <nav class="menu" id="menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="a-propos.html">About</a><a href="accompagnements.html">Support</a><a href="tarifs.html">Services &amp; fees</a><a href="livres.html">Books &amp; audio</a><a href="nyango.html">Nyango</a><a href="mafo.html">Mafo</a><a class="cta" href="resilier.html" aria-current="page">Stay in touch</a></nav>
+  <div class="lang" role="group" aria-label="Langue / Language"><a href="../resilier.html" lang="fr" hreflang="fr">FR</a><a href="resilier.html" aria-current="true" lang="en" hreflang="en">EN</a></div>
+ </div>
+</header>
+<main id="contenu">
+
+<section class="hero" style="padding-bottom:60px"><div class="wrap narrow">
+ <div><span class="eyebrow">Online cancellation</span><h1>Cancel my subscription</h1>
+ <p class="lead">You can stop your Mafo Renaissance subscription at any time, free of charge, with no reason needed. Fill in this form: your request is recorded immediately.</p>
+ <ul class="checks" style="margin-top:22px"><li>No payment after the current period</li><li>A confirmation is sent to you by email</li><li>No reason needed</li></ul></div>
+</div></section>
+
+<section class="alt" id="formulaire"><div class="wrap narrow">
+<form class="form" id="resil-form" action="https://bc9b9c4c.sibforms.com/serve/MUIFAJ_ZHopC2NXP0ceGOHqb5JnYYEolM0LgTUPmV2pc_NKlqqNr4JORhXArDuhl1CjOw7Oen2FHfuETO5JPuFUo9NNe6PjHdXMt-0uOGhoFGbJ-cfkMd4gTCxg0C8N-zYlVCT4MMvADnSuzuxmSEQFreB35kzuVVIMnzby114Zs204rZUMYIAbwocetqpHpn70y-c9NYclvzGAUfQ==" method="post" novalidate>
+ <div class="row">
+  <div class="field"><label for="r-prenom">First name *</label><input type="text" id="r-prenom" name="PRENOM" autocomplete="given-name" required></div>
+  <div class="field"><label for="r-nom">Last name *</label><input type="text" id="r-nom" name="NOM" autocomplete="family-name" required></div>
+ </div>
+ <div class="field"><label for="r-email">Email used for the subscription *</label><input type="email" id="r-email" name="EMAIL" autocomplete="email" required></div>
+ <fieldset class="field"><legend>Subscription to cancel *</legend><div class="choices"><label class="choice"><input type="radio" name="FORMULE" value="Mafo Renaissance mensuel (6,99 € par mois)" checked><span>Mafo Renaissance monthly (€6.99 per month)</span></label><label class="choice"><input type="radio" name="FORMULE" value="Mafo Renaissance annuel (39,99 € par an)"><span>Mafo Renaissance yearly (€39.99 per year)</span></label></div></fieldset>
+ <div class="field"><label for="r-id">PayPal subscription number <span class="hint">(optional, it starts with I-)</span></label><input type="text" id="r-id" name="ABO_ID" placeholder="I-…"></div>
+ <input class="hp" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <button class="btn btn-p" type="submit">Cancel my subscription</button>
+ <div class="form-msg" id="resil-msg" role="status" aria-live="polite"></div>
+</form>
+<p hidden id="t-ok">Your cancellation request is recorded. It was sent on</p>
+<p hidden id="t-ok2">You will receive a confirmation by email. Keep a copy of this page if you wish.</p>
+<p hidden id="t-err-champs">Please fill in your first name, last name and a valid email address.</p>
+<p hidden id="t-err-envoi">Sending failed. Check your connection and try again, or write to contact@mussima.fr.</p>
+<div class="card" style="margin-top:26px"><h3>You can also stop it in PayPal</h3><p>In your PayPal account: Settings, then Payments, then Manage automatic payments. Choose Mussima, then Cancel. Payments stop immediately.</p></div>
+</div></section>
+<script>
+(function(){
+ var f=document.getElementById('resil-form'),m=document.getElementById('resil-msg');
+ function T(i){return document.getElementById(i).textContent;}
+ function say(c,x){m.className='form-msg '+c;m.textContent=x;}
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(f.site_web.value)return;
+  var p=f.PRENOM.value.trim(),n=f.NOM.value.trim(),em=f.EMAIL.value.trim();
+  if(!p||!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return say('err',T('t-err-champs'));
+  var fo=(f.querySelector('input[name=FORMULE]:checked')||{}).value||'',quand=new Date().toLocaleString(document.documentElement.lang);
+  var d=new FormData();
+  d.append('EMAIL',em);d.append('PRENOM',p);d.append('NOM',n);
+  d.append('MESSAGE','DEMANDE DE RÉSILIATION | '+fo+' | Abonnement PayPal : '+(f.ABO_ID.value.trim()||'non indiqué')+' | Demande faite le '+quand);
+  d.append('email_address_check','');d.append('locale','en');
+  fetch(f.action+(f.action.indexOf('?')<0?'?':'&')+'isAjax=1',{method:'POST',body:d,mode:'no-cors'}).then(function(){say('ok',T('t-ok')+' '+quand+'. '+T('t-ok2'));f.querySelector('button').disabled=true;if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'resiliation-envoyee',event:true});}).catch(function(){say('err',T('t-err-envoi'));});
+ });
+})();
+</script>
+
+</main>
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <img class="fb" src="../assets/img/mussima-logo.webp" alt="Mussima" width="200" height="133">
+    <p>Women’s hormonal health, in every season of life. Naturopathy, traditional Chinese medicine and ancestral African knowledge.</p>
+   </div>
+   <div><h4>Mussima</h4><ul><li><a href="a-propos.html">About</a></li><li><a href="accompagnements.html">Support &amp; workshops</a></li><li><a href="tarifs.html">Services &amp; fees</a></li><li><a href="livres.html">Books &amp; audio</a></li></ul></div>
+   <div><h4>Our apps</h4><ul><li><a href="nyango.html">Nyango · pregnancy</a></li><li><a href="mafo.html">Mafo · menopause</a></li><li><a href="confidentialite.html">App privacy</a></li></ul></div>
+   <div><h4>Follow us</h4><ul><li><a href="https://www.instagram.com/hormoneszen" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61575293000595" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@hormoneszen" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@HormoneZen" target="_blank" rel="noopener">YouTube</a></li><li><a href="contact.html">Write to us</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Mussima · Hormones Zen</span><span><a href="mentions-legales.html">Legal notice</a> · <a href="cgv.html">Terms of sale</a> · <a href="remboursement.html">Cancellation and refunds</a> · <a href="resilier.html">Cancel a subscription</a> · <a href="confidentialite.html">Privacy</a></span></div>
+  <p style="font-size:.82rem;margin-top:14px;opacity:.8">The content of this website and our apps is informative and educational. It is not a substitute for medical advice.</p>
+ </div>
+</footer>
+<script data-goatcounter="https://mussima.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
