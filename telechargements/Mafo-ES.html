@@ -274,7 +274,7 @@ body{background:#6B1F31}
 .lgm button{border:0;background:none;text-align:left;padding:11px 14px;border-radius:10px;font:600 15px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
 .lgm button[aria-current=true]{background:var(--chip);font-weight:800}
 .hero{position:relative}
-.warn a{color:inherit;font-weight:600}
+.warn a,.card .cl a{color:inherit;font-weight:600}
 </style>
 </head>
 <body>
@@ -430,7 +430,7 @@ function read(id){
   const rel=L.filter(l=>IDX[l.id].includes(norm(f.t.split(/[ /(]/)[0]))).slice(0,3);
   if(rel.length)h+='<h2 style="font-size:18px;margin:18px 0 8px">Para saber más</h2>'+rel.map(card).join('')}
  else h+=f.h;
- h+='<div class="warn">Esta información no sustituye el consejo médico. Para información oficial en francés, consulte <a href="https://www.sante.fr/menopause-perimenopause" target="_blank" rel="noopener">el espacio menopausia de Santé.fr</a>. Las plantas y los suplementos requieren la opinión de un médico o farmacéutico.</div>';
+ h+='<div class="warn">Esta información no sustituye el consejo médico. Para información oficial en francés, consulte <a href="https://www.sante.fr/menopause-perimenopause" target="_blank" rel="noopener">el espacio menopausia de Santé.fr</a> y <a href="https://www.ameli.fr/assure/sante/themes/menopause" target="_blank" rel="noopener">ameli.fr</a>. Las plantas y los suplementos requieren la opinión de un médico o farmacéutico.</div>';
  $('rdf').style.visibility='';$('rda').innerHTML=h;$('rdf').textContent=st.fav.includes(id)?'★':'☆';$('rdf').setAttribute('aria-pressed',st.fav.includes(id));
  $('rd').classList.add('on');$('rd').scrollTop=0;st.done[id]=1;save();
  if(location.hash!=='#fiche-'+id)history.pushState(null,'','#fiche-'+id)}
@@ -1364,6 +1364,7 @@ const agCard=e=>'<button class="rc agc" data-rdv="'+esc(e.id)+'"><span class="ag
 function communaute(){
  const FRA=(window.MAFO_LANG||'fr')==='fr',L=agNext(),R=L.filter(e=>agf==='tout'||e.type===agf);
  $('communaute').innerHTML='<div class="card prof"><div class="k">Comunidad</div><h2>Encontrarse, compartir, aprender juntas</h2>'+(FRA?'<p style="margin:0">Los talleres, directos, debates y grupos de palabra con Mussima (en francés), y pronto nuestros grupos de conversación entre mujeres.</p>':'')+'</div>'+(FRA?
+ '<div class="card"><div class="qth">Janvier 2027</div><h2>Une campagne nationale sur la ménopause</h2><p style="margin:0 0 10px">Santé publique France lance en janvier une campagne d’information. Pour bien vous informer dès maintenant :</p><ul class="cl"><li><a href="https://www.sante.fr/menopause-perimenopause" target="_blank" rel="noopener">Santé.fr : l’espace ménopause</a></li><li><a href="https://www.ameli.fr/assure/sante/themes/menopause" target="_blank" rel="noopener">Ameli.fr : le dossier ménopause</a></li><li><a href="https://www.sante.fr/mon-bilan-prevention" target="_blank" rel="noopener">Mon bilan prévention, entre 45 et 50 ans</a></li><li><a href="https://hormoneszen.com/menopause.html" target="_blank" rel="noopener">La campagne et toutes nos sources</a></li></ul></div>'+
  '<h2 style="font-size:22px;margin:18px 0 10px">La agenda</h2><nav class="chips" aria-label="Tipo de cita">'+[['tout','Todo']].concat(Object.entries(AGT)).map(k=>'<button class="chip" data-agf="'+k[0]+'" aria-pressed="'+(k[0]===agf)+'">'+esc(k[1])+'</button>').join('')+'</nav>'+
  (R.length?'<div class="rgrid">'+R.map(agCard).join('')+'</div>':'<div class="card mist"><p style="margin:0 0 10px;font-weight:600">'+(L.length?'Todavía no hay citas de este tipo.':'Las próximas fechas llegan muy pronto.')+'</p><p class="muted" style="margin:0 0 12px">Déjenos su contacto: le avisaremos en cuanto se programe un taller, un directo o un grupo de palabra.</p><button class="btn" data-acc="agenda">Recibir aviso</button></div>')+
  '<p class="muted" style="font-size:13px;margin:10px 4px 0">Las horas se muestran en la hora de su teléfono'+(tzLoc&&tzLoc!=='Europe/Paris'?', con la hora de París entre paréntesis':'')+'.</p>':'')+
