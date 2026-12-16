@@ -16,7 +16,7 @@ def build(lang):
     s = s.replace('src="images/nyango-embleme.webp"', 'src="data:image/webp;base64,%s"' % b64('images/nyango-embleme.webp'))
     assert 'images/' not in re.sub(r'<script>.*?</script>', '', s, flags=re.S).replace('images/icon', ''), 'image non intégrée'
     if lang == 'fr':
-        A = {'%02d' % i: b64('audio/%02d.mp3' % i) for i in range(88)}
+        A = {'%02d' % i: b64('audio/%02d.mp3' % i) for i in range(89)}
         old = "au.src='audio/'+x[0]+'.mp3';"
         assert s.count(old) == 1
         s = s.replace(old, "au.src='data:audio/mpeg;base64,'+A[x[0]];")

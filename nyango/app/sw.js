@@ -1,7 +1,7 @@
 // Nyango — mode hors-ligne. Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'nyango-2026-12-13a';
+const VERSION = 'nyango-2026-12-16a';
 const CORE = ["./", "index.html", "manifest.webmanifest", "index-en.html", "manifest-en.webmanifest", "index-pt.html", "manifest-pt.webmanifest", "index-es.html", "manifest-es.webmanifest", "index-sw.html", "manifest-sw.webmanifest", "index-ha.html", "manifest-ha.webmanifest", "index-mg.html", "manifest-mg.webmanifest", "index-am.html", "manifest-am.webmanifest", "index-so.html", "manifest-so.webmanifest", "images/icon-180.png", "images/icon-192.png", "images/icon-512.png", "images/nyango-embleme.webp", "fonts/nunito-latin-500-normal.woff2", "fonts/nunito-latin-700-normal.woff2", "fonts/nunito-latin-800-normal.woff2", "fonts/nunito-latin-900-normal.woff2"];
-const AUDIO = 'nyango-audio-v1';
+const AUDIO = 'nyango-audio-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

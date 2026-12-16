@@ -2,7 +2,7 @@
  {
   "n": "00",
   "q": "Introduction",
-  "a": "Bonjour. Ici, tu vas trouver des conseils simples pour ta grossesse. Tu peux les écouter quand tu veux, même sans internet. Ces conseils t'aident, mais ils ne remplacent pas la sage-femme ni le centre de santé. Va à toutes tes consultations. Et retiens une chose : si tu as un signe de danger, ne reste pas à la maison. Va au centre de santé tout de suite. Touche le bouton rouge pour écouter les signes de danger. Prends soin de toi.",
+  "a": "Bonjour mon amie, comment tu vas ? Ici, tu vas trouver des conseils simples pour ta grossesse. Tu peux les écouter quand tu veux, même sans internet. Ces conseils t'aident, mais ils ne remplacent pas la sage-femme ni le centre de santé. Va à toutes tes consultations. Et retiens une chose : si tu as un signe de danger, ne reste pas à la maison. Va au centre de santé tout de suite. Touche le bouton rouge pour écouter les signes de danger. Prends soin de toi.",
   "g": "00"
  },
  {
@@ -526,5 +526,11 @@
   "q": "Comment me sentir mieux après avoir perdu un bébé ?",
   "a": "Perdre un bébé fait très mal, même tôt dans la grossesse. Tu as le droit d'être triste. Repose-toi, mange bien, parle à une personne de confiance. Continue à surveiller ton saignement et ta fièvre : si tu saignes beaucoup, si tu as de la fièvre ou des douleurs fortes, retourne au centre. Si tu veux un autre bébé plus tard, la sage-femme peut t'aider à te préparer.",
   "g": "142"
+ },
+ {
+  "n": "88",
+  "q": "Que faire des conseils traditionnels ?",
+  "a": "Les conseils des anciens sont souvent précieux : se reposer, bien manger, être entourée. Mais certaines pratiques peuvent être dangereuses : prendre des plantes pour accélérer l'accouchement, attendre trop longtemps à la maison, retenir une femme qui veut aller au centre. En cas de doute, demandez conseil à la sage-femme. On peut respecter la tradition et protéger la vie.",
+  "g": "88"
  }
 ]

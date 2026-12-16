@@ -117,7 +117,7 @@ c.10.0	Va au centre : la sage-femme va trouver ton mois
 c.10.1	Comment savoir si je suis enceinte ?
 c.10.2	Combien de temps dure une grossesse ?
 c.10.3	Je découvre ma grossesse tard, que faire ?
-a.00	Bonjour. Ici, tu vas trouver des conseils simples pour ta grossesse. Tu peux les lire quand tu veux, même sans internet. Ces conseils t'aident, mais ils ne remplacent pas la sage-femme ni le centre de santé. Va à toutes tes consultations. Et retiens une chose : si tu as un signe de danger, ne reste pas à la maison. Va au centre de santé tout de suite. Regarde la partie rouge pour connaître les signes de danger. Prends soin de toi.
+a.00	Bonjour mon amie, comment tu vas ? Ici, tu vas trouver des conseils simples pour ta grossesse. Tu peux les lire quand tu veux, même sans internet. Ces conseils t'aident, mais ils ne remplacent pas la sage-femme ni le centre de santé. Va à toutes tes consultations. Et retiens une chose : si tu as un signe de danger, ne reste pas à la maison. Va au centre de santé tout de suite. Regarde la partie rouge pour connaître les signes de danger. Prends soin de toi.
 q.01	Que faire si je saigne pendant la grossesse ?
 a.01	Si tu saignes du vagin pendant la grossesse, c'est un signe de danger. Même si le sang est peu abondant. Même si tu n'as pas mal. Ne reste pas à la maison. Va au centre de santé tout de suite. Allonge-toi en attendant le transport. Ne mets rien dans le vagin, ni plante, ni produit. Demande à quelqu'un de t'accompagner. Si le sang coule beaucoup, ou si tu te sens faible, appelle de l'aide tout de suite. Va maintenant. N'attends pas demain.
 q.02	Quand un mal de tête est-il dangereux ?
@@ -292,3 +292,5 @@ q.86	Et si j'ai pris quelque chose ou fait quelque chose pour faire partir la gr
 a.86	Si tu as pris une plante, un produit ou un médicament, ou si on t'a fait quelque chose, et que tu saignes, que tu as de la fièvre ou très mal au ventre, va au centre de santé tout de suite. C'est très dangereux de rester à la maison. Les soignants sont là pour te soigner, pas pour te juger. Ne cache rien : cela aide à mieux te soigner. Ta vie compte.
 q.87	Comment me sentir mieux après avoir perdu un bébé ?
 a.87	Perdre un bébé fait très mal, même tôt dans la grossesse. Tu as le droit d'être triste. Repose-toi, mange bien, parle à une personne de confiance. Continue à surveiller ton saignement et ta fièvre : si tu saignes beaucoup, si tu as de la fièvre ou des douleurs fortes, retourne au centre. Si tu veux un autre bébé plus tard, la sage-femme peut t'aider à te préparer.
+q.88	Que faire des conseils traditionnels ?
+a.88	Les conseils des anciens sont souvent précieux : se reposer, bien manger, être entourée. Mais certaines pratiques peuvent être dangereuses : prendre des plantes pour accélérer l'accouchement, attendre trop longtemps à la maison, retenir une femme qui veut aller au centre. En cas de doute, demandez conseil à la sage-femme. On peut respecter la tradition et protéger la vie.
