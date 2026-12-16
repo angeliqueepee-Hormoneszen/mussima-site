@@ -1,4 +1,4 @@
-# Nyango : versions écrites (sans audio) dans les autres langues
+# Nyango : versions dans les autres langues (texte ; avec audio quand audio-XX/ et dur-XX.json existent)
 #   python3 build.py en pt ...  ->  nyango/app/index-XX.html + manifest-XX.webmanifest
 import json, re, sys, os, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -7,6 +7,8 @@ SRC = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 src_keys = [l.split('\t', 1)[0] for l in open(os.path.join(HERE, 'src.tsv'), encoding='utf-8').read().split('\n') if l]
 # Langues validées (à garder en accord avec NY_PUBLIC dans app/index.html)
 PUBLIC = ['fr']
+# Langues avec audio : textes d'interface en plus
+AUDIO_UI = {'en': {'soon': 'soon', 'avail': 'available', 'play': 'Play', 'pause': 'Pause', 'test1': 'Test version: ', 'test2': ' audios out of ', 'test3': 'The others are coming soon.', 'test4': 'The last one is coming soon.'}}
 JSK = ['mois', 'nsp', 'nais', 'res', 'nq', 'none']
 
 def load(lang):
@@ -43,6 +45,9 @@ def build(lang):
          'th': [tr['t.%d' % k] for k in range(12)], 'cal': cal,
          'q': {k[2:]: v for k, v in tr.items() if k.startswith('q.')},
          'a': {k[2:]: v for k, v in tr.items() if k.startswith('a.')}}
+    if lang in AUDIO_UI:
+        S['audio'] = True; S['dir'] = 'audio-' + lang; S['ui'].update(AUDIO_UI[lang])
+        S['dur'] = json.load(open(os.path.join(HERE, 'dur-%s.json' % lang)))
     s, n = re.subn(r'/\*S\*/.*?/\*/S\*/', lambda m: '/*S*/' + json.dumps(S, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '/*/S*/', s, flags=re.S)
     assert n == 1
     # textes de la page

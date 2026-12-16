@@ -191,6 +191,7 @@ const T=[
  ["La famille",[82,83,84,88]],
  ["Perte d'un bébé",[85,86,87]]];
 if(S.q)D.forEach(x=>{if(S.q[x[0]])x[1]=S.q[x[0]]});
+if(S.dur)D.forEach(x=>{if(S.dur[x[0]])x[2]=S.dur[x[0]]});
 if(S.th)T.forEach((t,i)=>{if(S.th[i])t[0]=S.th[i]});
 const U=S.ui,AUD=S.audio,AN=n=>S.a[String(n).padStart(2,'0')]||'';
 const byN=Object.fromEntries(D.map(x=>[+x[0],x]));

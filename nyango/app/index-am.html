@@ -190,6 +190,7 @@ const T=[
  ["La famille",[82,83,84,88]],
  ["Perte d'un bébé",[85,86,87]]];
 if(S.q)D.forEach(x=>{if(S.q[x[0]])x[1]=S.q[x[0]]});
+if(S.dur)D.forEach(x=>{if(S.dur[x[0]])x[2]=S.dur[x[0]]});
 if(S.th)T.forEach((t,i)=>{if(S.th[i])t[0]=S.th[i]});
 const U=S.ui,AUD=S.audio,AN=n=>S.a[String(n).padStart(2,'0')]||'';
 const byN=Object.fromEntries(D.map(x=>[+x[0],x]));
@@ -261,7 +262,7 @@ function play(n){const x=byN[n];if(!x)return;
  if(!AUD){sel=sel===n?null:n;if(sel!==null){done[n]=1;try{localStorage.setItem('hz-done',JSON.stringify(done))}catch(e){}}render();return}
  if(!x[3])return;sel=n;
  if(cur===n){au.paused?au.play().catch(()=>{}):au.pause();return}
- cur=n;au.src='audio/'+x[0]+'.mp3';au.play().catch(()=>{});
+ cur=n;au.src=(S.dir||'audio')+'/'+x[0]+'.mp3';au.play().catch(()=>{});
  $('now').textContent=x[1];$('dur').textContent=fmt(x[2]);$('player').classList.add('show');render();}
 const order=()=>[0,...T.flatMap(t=>t[1])].filter(n=>byN[n][3]);
 function next(){const o=order();const i=o.indexOf(cur);if(i>-1&&i<o.length-1)play(o[i+1]);}
