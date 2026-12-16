@@ -1401,24 +1401,26 @@ function home(){
  $('home').innerHTML=(isPlus()?homeT():homePlus())+
  '<div class="card acc-mini nop"><div><div class="qth">Samun taimako</div><p style="font-weight:600;margin:2px 0 8px">Kin fi son a jagorance ki da kanki? Mussima tana taimaka miki ta bidiyo (da Faransanci), duk inda kike, ke kaɗai ko a ƙungiya.</p><div class="row"><button class="btn alt" data-go="accompagnement">Gano</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Matakin yau · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Dukan shawarwari '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">Motsa jiki · '+(st.mv&&st.mv[k]?'an yi yau ✓':'Minti 30')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Duba bin diddigina':'Atisayena na yau')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Ganawa ta gaba</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Domin shi</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Taimaka wa mijinki ya fahimci abin da kike ciki.</p><button class="btn alt" data-go="hommes">Duba shafin «Domin shi»</button></div>'+'<div class="card mist"><div class="qth">Sabo · Jerin sauti</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopause da sake haihuwa, littafin a shirye-shirye 10 na minti 4 (da Faransanci)</p><button class="btn alt" data-go="ecouter">Saurari jerin</button></div>'+
+ (S0=>'<div class="card"><div class="qth">Motsa jiki · '+(st.mv&&st.mv[k]?'an yi yau ✓':'Minti 30')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Duba bin diddigina':'Atisayena na yau')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Ganawa ta gaba</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Domin shi</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Taimaka wa mijinki ya fahimci abin da kike ciki.</p><button class="btn alt" data-go="hommes">Duba shafin «Domin shi»</button></div>'+'<div class="card mist"><div class="qth">Sabo · Jerin sauti</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopause da sake haihuwa, littafin a shirye-shirye 10 na minti 4 zuwa 5 (da Faransanci)</p><button class="btn alt" data-go="ecouter">Saurari jerin</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Girkin yau</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Takardar yau</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">Mafo manhajar Mussima ce</div><p style="margin:4px 0 10px">Ganawa, tarukan koyo, littattafai da shirye-shirye kai tsaye na Mussima: duka suna kan shafin (da Turanci da Faransanci).</p><a class="btn alt" href="https://mussima.fr/en/" target="_blank" rel="noopener">Ziyarci mussima.fr</a></div>'}
 
 /* ---------- Écouter ---------- */
 const EP=[
- ['Idan menopause za ta zama sabon farkonki mafi kyau fa?','Gabatarwa',242],
- ['Perimenopause: abin da ke farawa','Babi na 1 da 2',251],
- ['Menopause, sabon yanayin hormone','Babi na 3',249],
- ['Alamata, mafitata','Babi na 4 zuwa 6',258],
- ['Ciyar da hormones ɗinki','Babi na 7',271],
- ['Tsire-tsire da man ƙamshi','Babi na 8 da 9',252],
- ['Tsare-tsarena na yau da kullum','Babi na 10',254],
- ['Hikimar al\'adun duniya','Babi na 11 zuwa 13',247],
- ['Jiki, sha\'awa da ma\'aurata','Babi na 14 zuwa 16',230],
- ['Macen da kike zama','Babi na 17, 18 da kammalawa',237]];
+ ['Idan menopause za ta zama sabon farkonki mafi kyau fa?','Gabatarwa',261],
+ ['Perimenopause: abin da ke farawa','Babi na 1 da 2',272],
+ ['Menopause, sabon yanayin hormone','Babi na 3',264],
+ ['Alamata, mafitata','Babi na 4 zuwa 6',261],
+ ['Ciyar da hormones ɗinki','Babi na 7',268],
+ ['Tsire-tsire da man ƙamshi','Babi na 8 da 9',272],
+ ['Tsare-tsarena na yau da kullum','Babi na 10',247],
+ ['Hikimar al\'adun duniya','Babi na 11 zuwa 13',257],
+ ['Jiki, sha\'awa da ma\'aurata','Babi na 14 zuwa 16',302],
+ ['Macen da kike zama','Babi na 17, 18 da kammalawa',296]];
 const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 const au=$('au');let cur=-1;st.au=st.au||{};
+/* nouvelle série (déc. 2026) : on repart du début */
+if(st.auv!==2){st.au={};st.done={};st.lastEp=0;st.auv=2}
 const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function playEp(i){
@@ -1428,7 +1430,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Saurara</h2><p class="muted" style="margin:0 0 14px">Menopause da sake haihuwa, jerin sautin Mussima: littafin a shirye-shirye 10 na minti 4, don saurara bisa tsari ko bisa buƙatarki.</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Saurara</h2><p class="muted" style="margin:0 0 14px">Menopause da sake haihuwa, jerin sautin Mussima: littafin a shirye-shirye 10 na minti 4 zuwa 5, don saurara bisa tsari ko bisa buƙatarki.</p>'+
  '<div class="np"><div class="k" id="npk">Shiri na '+(i+1)+' cikin 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="Wuri a cikin shirin"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">Shiri na '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+

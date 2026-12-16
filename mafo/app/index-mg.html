@@ -1401,24 +1401,26 @@ function home(){
  $('home').innerHTML=(isPlus()?homeT():homePlus())+
  '<div class="card acc-mini nop"><div><div class="qth">Arahina</div><p style="font-weight:600;margin:2px 0 8px">Aleonao tarihina manokana? Mussima dia manaraka anao amin\'ny horonan-tsary, na aiza na aiza misy anao, irery na an-tarika (amin\'ny teny frantsay).</p><div class="row"><button class="btn alt" data-go="accompagnement">Hijery</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Fihetsika androany · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Ireo torohevitra rehetra '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">Mihetsika · '+(st.mv&&st.mv[k]?'vita androany ✓':'30 minitra')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Hijery ny fanaraha-masoko':'Ny fanatanjahan-tenako androany')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Fotoana manaraka</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Ho azy</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ampio ny vadinao hahatakatra izay iainanao.</p><button class="btn alt" data-go="hommes">Hijery ny pejy « Ho azy »</button></div>'+'<div class="card mist"><div class="qth">Vaovao · Andian-dahatsoratra audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause sy fahaterahana vaovao, ny boky amin\'ny fizarana 10 maharitra 4 minitra (amin\'ny teny frantsay)</p><button class="btn alt" data-go="ecouter">Hihaino ny andian-dahatsoratra</button></div>'+
+ (S0=>'<div class="card"><div class="qth">Mihetsika · '+(st.mv&&st.mv[k]?'vita androany ✓':'30 minitra')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Hijery ny fanaraha-masoko':'Ny fanatanjahan-tenako androany')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Fotoana manaraka</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Ho azy</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ampio ny vadinao hahatakatra izay iainanao.</p><button class="btn alt" data-go="hommes">Hijery ny pejy « Ho azy »</button></div>'+'<div class="card mist"><div class="qth">Vaovao · Andian-dahatsoratra audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause sy fahaterahana vaovao, ny boky amin\'ny fizarana 10 maharitra 4 ka hatramin\'ny 5 minitra (amin\'ny teny frantsay)</p><button class="btn alt" data-go="ecouter">Hihaino ny andian-dahatsoratra</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Fomba fanamboarana androany</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Taratasy androany</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">Fampiharana Mussima i Mafo</div><p style="margin:4px 0 10px">Fakan-kevitra, atrikasa, boky ary live an\'i Mussima: ao amin\'ny tranokala avokoa (amin\'ny teny anglisy sy frantsay).</p><a class="btn alt" href="https://mussima.fr/en/" target="_blank" rel="noopener">Hitsidika ny mussima.fr</a></div>'}
 
 /* ---------- Écouter ---------- */
 const EP=[
- ['Ahoana raha ny ménopause no fanombohana vaovao tsara indrindra ho anao?','Teny fampidirana',242],
- ['Ny périménopause: izay manomboka','Toko 1 sy 2',251],
- ['Ny ménopause, zava-misy ara-hormonina vaovao','Toko 3',249],
- ['Ny soritr\'aretiko, ny vahaolako','Toko 4 ka hatramin\'ny 6',258],
- ['Mamelona ny hormoninao','Toko 7',271],
- ['Zavamaniry sy menaka manitra','Toko 8 sy 9',252],
- ['Ny fandaharako isan\'andro','Toko 10',254],
- ['Ny fahendren\'ireo fomban-drazana eran-tany','Toko 11 ka hatramin\'ny 13',247],
- ['Ny vatana, ny faniriana ary ny mpivady','Toko 14 ka hatramin\'ny 16',230],
- ['Ilay vehivavy ho lasanao','Toko 17, 18 ary famaranana',237]];
+ ['Ahoana raha ny ménopause no fanombohana vaovao tsara indrindra ho anao?','Teny fampidirana',261],
+ ['Ny périménopause: izay manomboka','Toko 1 sy 2',272],
+ ['Ny ménopause, zava-misy ara-hormonina vaovao','Toko 3',264],
+ ['Ny soritr\'aretiko, ny vahaolako','Toko 4 ka hatramin\'ny 6',261],
+ ['Mamelona ny hormoninao','Toko 7',268],
+ ['Zavamaniry sy menaka manitra','Toko 8 sy 9',272],
+ ['Ny fandaharako isan\'andro','Toko 10',247],
+ ['Ny fahendren\'ireo fomban-drazana eran-tany','Toko 11 ka hatramin\'ny 13',257],
+ ['Ny vatana, ny faniriana ary ny mpivady','Toko 14 ka hatramin\'ny 16',302],
+ ['Ilay vehivavy ho lasanao','Toko 17, 18 ary famaranana',296]];
 const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 const au=$('au');let cur=-1;st.au=st.au||{};
+/* nouvelle série (déc. 2026) : on repart du début */
+if(st.auv!==2){st.au={};st.done={};st.lastEp=0;st.auv=2}
 const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function playEp(i){
@@ -1428,7 +1430,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Mihaino</h2><p class="muted" style="margin:0 0 14px">Ménopause sy fahaterahana vaovao, ny andian-dahatsoratra audio an\'i Mussima (amin\'ny teny frantsay): ny boky amin\'ny fizarana 10 maharitra 4 minitra, henoina araka ny filaharany na araka ny filanao.</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Mihaino</h2><p class="muted" style="margin:0 0 14px">Ménopause sy fahaterahana vaovao, ny andian-dahatsoratra audio an\'i Mussima (amin\'ny teny frantsay): ny boky amin\'ny fizarana 10 maharitra 4 ka hatramin\'ny 5 minitra, henoina araka ny filaharany na araka ny filanao.</p>'+
  '<div class="np"><div class="k" id="npk">Fizarana '+(i+1)+' amin\'ny 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="Toerana ao amin\'ny fizarana"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">Fizarana '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+

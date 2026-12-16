@@ -1,5 +1,5 @@
 // Mafo — mode hors-ligne. Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'mafo-2026-12-15e';
+const VERSION = 'mafo-2026-12-16a';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'images/icon-180.png', 'images/icon-192.png', 'images/icon-512.png', 'images/mafo-logo.webp',
@@ -8,7 +8,7 @@ const CORE = [
   'images/R02.jpg','images/R03.jpg','images/R04.jpg',
   'images/R07.jpg','images/R08.jpg','images/R09.jpg','images/R10.jpg','images/R11.jpg'
 ];
-const AUDIO = 'mafo-audio-v1';
+const AUDIO = 'mafo-audio-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

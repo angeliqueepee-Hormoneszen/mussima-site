@@ -1402,24 +1402,26 @@ function home(){
  $('home').innerHTML=(isPlus()?homeT():homePlus())+
  '<div class="card acc-mini nop"><div><div class="qth">المرافقة</div><p style="font-weight:600;margin:2px 0 8px">تفضّلين توجيهًا شخصيًا؟ ترافقك أنجيليك بالفيديو، أينما كنتِ، فرديًا أو ضمن مجموعة.</p><div class="row"><button class="btn alt" data-go="accompagnement">اكتشفي</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">واتساب</a></div></div></div>'+
  '<div class="card"><div class="qth">خطوة اليوم · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">كل النصائح '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">تحرّكي · '+(st.mv&&st.mv[k]?'أُنجز اليوم ✓':'30 دقيقة')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'اعرضي متابعتي':'حصّتي اليوم')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">الموعد القادم</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">للشريك</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ساعدي زوجك على فهم ما تعيشينه.</p><button class="btn alt" data-go="hommes">اعرضي صفحة « للشريك »</button></div>'+'<div class="card mist"><div class="qth">جديد · سلسلة صوتية</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">انقطاع الطمث والتجدّد، الكتاب في 10 حلقات من 4 دقائق (بالفرنسية)</p><button class="btn alt" data-go="ecouter">استمعي إلى السلسلة</button></div>'+
+ (S0=>'<div class="card"><div class="qth">تحرّكي · '+(st.mv&&st.mv[k]?'أُنجز اليوم ✓':'30 دقيقة')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'اعرضي متابعتي':'حصّتي اليوم')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">الموعد القادم</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">للشريك</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ساعدي زوجك على فهم ما تعيشينه.</p><button class="btn alt" data-go="hommes">اعرضي صفحة « للشريك »</button></div>'+'<div class="card mist"><div class="qth">جديد · سلسلة صوتية</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">انقطاع الطمث والتجدّد، الكتاب في 10 حلقات من 4 إلى 5 دقائق (بالفرنسية)</p><button class="btn alt" data-go="ecouter">استمعي إلى السلسلة</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">وصفة اليوم</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">بطاقة اليوم</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">مافو تطبيق من Mussima</div><p style="margin:4px 0 10px">استشارات وورشات وكتب وبثّ مباشر لأنجيليك إيبي: كل شيء على الموقع.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">زوري mussima.fr</a></div>'}
 
 /* ---------- Écouter ---------- */
 const EP=[
- ['وماذا لو كان انقطاع الطمث أجمل بداياتك الجديدة؟','تمهيد',242],
- ['مرحلة ما حول انقطاع الطمث: ما الذي يبدأ','الفصلان 1 و2',251],
- ['انقطاع الطمث، واقع هرموني جديد','الفصل 3',249],
- ['عَرَضي، حلّي','الفصول 4 إلى 6',258],
- ['تغذية الهرمونات','الفصل 7',271],
- ['النباتات والزيوت العطرية','الفصلان 8 و9',252],
- ['بروتوكولاتي اليومية','الفصل 10',254],
- ['حكمة تقاليد العالم','الفصول 11 إلى 13',247],
- ['الجسد والرغبة والحياة الزوجية','الفصول 14 إلى 16',230],
- ['المرأة التي تصبحينها','الفصلان 17 و18 والخاتمة',237]];
+ ['وماذا لو كان انقطاع الطمث أجمل بداياتك الجديدة؟','تمهيد',261],
+ ['مرحلة ما حول انقطاع الطمث: ما الذي يبدأ','الفصلان 1 و2',272],
+ ['انقطاع الطمث، واقع هرموني جديد','الفصل 3',264],
+ ['عَرَضي، حلّي','الفصول 4 إلى 6',261],
+ ['تغذية الهرمونات','الفصل 7',268],
+ ['النباتات والزيوت العطرية','الفصلان 8 و9',272],
+ ['بروتوكولاتي اليومية','الفصل 10',247],
+ ['حكمة تقاليد العالم','الفصول 11 إلى 13',257],
+ ['الجسد والرغبة والحياة الزوجية','الفصول 14 إلى 16',302],
+ ['المرأة التي تصبحينها','الفصلان 17 و18 والخاتمة',296]];
 const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 const au=$('au');let cur=-1;st.au=st.au||{};
+/* nouvelle série (déc. 2026) : on repart du début */
+if(st.auv!==2){st.au={};st.done={};st.lastEp=0;st.auv=2}
 const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function playEp(i){
@@ -1429,7 +1431,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">استمعي</h2><p class="muted" style="margin:0 0 14px">انقطاع الطمث والتجدّد، السلسلة الصوتية لأنجيليك إيبي: الكتاب في 10 حلقات من 4 دقائق، بالفرنسية، تُسمَع بالترتيب أو حسب حاجتك.</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">استمعي</h2><p class="muted" style="margin:0 0 14px">انقطاع الطمث والتجدّد، السلسلة الصوتية من Mussima: الكتاب في 10 حلقات من 4 إلى 5 دقائق، بالفرنسية، تُسمَع بالترتيب أو حسب حاجتك.</p>'+
  '<div class="np"><div class="k" id="npk">الحلقة '+(i+1)+' من 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="الموضع في الحلقة"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">الحلقة '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+

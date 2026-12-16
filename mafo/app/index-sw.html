@@ -1401,24 +1401,26 @@ function home(){
  $('home').innerHTML=(isPlus()?homeT():homePlus())+
  '<div class="card acc-mini nop"><div><div class="qth">Kupata msaada</div><p style="font-weight:600;margin:2px 0 8px">Unapendelea kuongozwa binafsi? Mussima anakusaidia kwa video (kwa Kifaransa), popote ulipo, peke yako au katika kikundi.</p><div class="row"><button class="btn alt" data-go="accompagnement">Gundua</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Hatua ya leo · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Ushauri wote '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">Mazoezi · '+(st.mv&&st.mv[k]?'yamefanyika leo ✓':'Dakika 30')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ona ufuatiliaji wangu':'Mazoezi yangu ya leo')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Tukio linalofuata</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Kwa ajili yake</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Msaidie mwenzi wako kuelewa unachopitia.</p><button class="btn alt" data-go="hommes">Ona ukurasa «Kwa ajili yake»</button></div>'+'<div class="card mist"><div class="qth">Mpya · Mfululizo wa sauti</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausi na kuzaliwa upya, kitabu katika vipindi 10 vya dakika 4 (kwa Kifaransa)</p><button class="btn alt" data-go="ecouter">Sikiliza mfululizo</button></div>'+
+ (S0=>'<div class="card"><div class="qth">Mazoezi · '+(st.mv&&st.mv[k]?'yamefanyika leo ✓':'Dakika 30')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ona ufuatiliaji wangu':'Mazoezi yangu ya leo')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Tukio linalofuata</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Kwa ajili yake</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Msaidie mwenzi wako kuelewa unachopitia.</p><button class="btn alt" data-go="hommes">Ona ukurasa «Kwa ajili yake»</button></div>'+'<div class="card mist"><div class="qth">Mpya · Mfululizo wa sauti</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausi na kuzaliwa upya, kitabu katika vipindi 10 vya dakika 4 hadi 5 (kwa Kifaransa)</p><button class="btn alt" data-go="ecouter">Sikiliza mfululizo</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Pishi la leo</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Kadi ya leo</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">Mafo ni programu ya Mussima</div><p style="margin:4px 0 10px">Mashauriano, warsha, vitabu na matangazo mubashara ya Mussima: yote yako kwenye tovuti (kwa Kiingereza na Kifaransa).</p><a class="btn alt" href="https://mussima.fr/en/" target="_blank" rel="noopener">Tembelea mussima.fr</a></div>'}
 
 /* ---------- Écouter ---------- */
 const EP=[
- ['Je, kama menopausi ingekuwa mwanzo wako mpya bora?','Dibaji',242],
- ['Perimenopausi: kinachoanza','Sura ya 1 na 2',251],
- ['Menopausi, hali mpya ya homoni','Sura ya 3',249],
- ['Dalili yangu, suluhisho langu','Sura ya 4 hadi 6',258],
- ['Kulisha homoni zako','Sura ya 7',271],
- ['Mimea na mafuta muhimu','Sura ya 8 na 9',252],
- ['Mipango yangu ya kila siku','Sura ya 10',254],
- ['Hekima ya mapokeo ya dunia','Sura ya 11 hadi 13',247],
- ['Mwili, tamaa na wanandoa','Sura ya 14 hadi 16',230],
- ['Mwanamke unayekuwa','Sura ya 17, 18 na hitimisho',237]];
+ ['Je, kama menopausi ingekuwa mwanzo wako mpya bora?','Dibaji',261],
+ ['Perimenopausi: kinachoanza','Sura ya 1 na 2',272],
+ ['Menopausi, hali mpya ya homoni','Sura ya 3',264],
+ ['Dalili yangu, suluhisho langu','Sura ya 4 hadi 6',261],
+ ['Kulisha homoni zako','Sura ya 7',268],
+ ['Mimea na mafuta muhimu','Sura ya 8 na 9',272],
+ ['Mipango yangu ya kila siku','Sura ya 10',247],
+ ['Hekima ya mapokeo ya dunia','Sura ya 11 hadi 13',257],
+ ['Mwili, tamaa na wanandoa','Sura ya 14 hadi 16',302],
+ ['Mwanamke unayekuwa','Sura ya 17, 18 na hitimisho',296]];
 const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 const au=$('au');let cur=-1;st.au=st.au||{};
+/* nouvelle série (déc. 2026) : on repart du début */
+if(st.auv!==2){st.au={};st.done={};st.lastEp=0;st.auv=2}
 const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function playEp(i){
@@ -1428,7 +1430,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Sikiliza</h2><p class="muted" style="margin:0 0 14px">Menopausi na kuzaliwa upya, mfululizo wa sauti wa Mussima: kitabu katika vipindi 10 vya dakika 4, vya kusikiliza kwa mpangilio au kulingana na mahitaji yako.</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Sikiliza</h2><p class="muted" style="margin:0 0 14px">Menopausi na kuzaliwa upya, mfululizo wa sauti wa Mussima: kitabu katika vipindi 10 vya dakika 4 hadi 5, vya kusikiliza kwa mpangilio au kulingana na mahitaji yako.</p>'+
  '<div class="np"><div class="k" id="npk">Kipindi '+(i+1)+' kati ya 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="Mahali katika kipindi"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">Kipindi '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+

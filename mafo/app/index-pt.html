@@ -1401,24 +1401,26 @@ function home(){
  $('home').innerHTML=(isPlus()?homeT():homePlus())+
  '<div class="card acc-mini nop"><div><div class="qth">Ser acompanhada</div><p style="font-weight:600;margin:2px 0 8px">Prefere ser guiada pessoalmente? A Mussima acompanha-a por videochamada (em francês), onde quer que esteja, individualmente ou em grupo.</p><div class="row"><button class="btn alt" data-go="accompagnement">Descobrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Gesto do dia · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Todos os conselhos '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">Mexer-se · '+(st.mv&&st.mv[k]?'feito hoje ✓':'30 minutos')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ver o meu acompanhamento':'A minha sessão de hoje')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Próximo encontro</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Para ele</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ajude o seu companheiro a compreender o que está a viver.</p><button class="btn alt" data-go="hommes">Ver a página «Para ele»</button></div>'+'<div class="card mist"><div class="qth">Novo · Série áudio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausa & renascimento, o livro em 10 episódios de 4 minutos (em francês)</p><button class="btn alt" data-go="ecouter">Ouvir a série</button></div>'+
+ (S0=>'<div class="card"><div class="qth">Mexer-se · '+(st.mv&&st.mv[k]?'feito hoje ✓':'30 minutos')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ver o meu acompanhamento':'A minha sessão de hoje')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Próximo encontro</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Para ele</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ajude o seu companheiro a compreender o que está a viver.</p><button class="btn alt" data-go="hommes">Ver a página «Para ele»</button></div>'+'<div class="card mist"><div class="qth">Novo · Série áudio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausa & renascimento, o livro em 10 episódios de 4 a 5 minutos (em francês)</p><button class="btn alt" data-go="ecouter">Ouvir a série</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Receita do dia</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Ficha do dia</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">A Mafo é uma aplicação Mussima</div><p style="margin:4px 0 10px">Consultas, workshops, livros e lives de Mussima: está tudo no site (em francês).</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visitar mussima.fr</a></div>'}
 
 /* ---------- Écouter ---------- */
 const EP=[
- ['E se a menopausa fosse o seu melhor recomeço?','Prefácio',242],
- ['A perimenopausa: o que começa','Capítulos 1 e 2',251],
- ['A menopausa, uma nova realidade hormonal','Capítulo 3',249],
- ['O meu sintoma, a minha solução','Capítulos 4 a 6',258],
- ['Alimentar as suas hormonas','Capítulo 7',271],
- ['Plantas e óleos essenciais','Capítulos 8 e 9',252],
- ['Os meus protocolos no dia a dia','Capítulo 10',254],
- ['A sabedoria das tradições do mundo','Capítulos 11 a 13',247],
- ['O corpo, o desejo e o casal','Capítulos 14 a 16',230],
- ['A mulher em que se está a tornar','Capítulos 17, 18 e conclusão',237]];
+ ['E se a menopausa fosse o seu melhor recomeço?','Prefácio',261],
+ ['A perimenopausa: o que começa','Capítulos 1 e 2',272],
+ ['A menopausa, uma nova realidade hormonal','Capítulo 3',264],
+ ['O meu sintoma, a minha solução','Capítulos 4 a 6',261],
+ ['Alimentar as suas hormonas','Capítulo 7',268],
+ ['Plantas e óleos essenciais','Capítulos 8 e 9',272],
+ ['Os meus protocolos no dia a dia','Capítulo 10',247],
+ ['A sabedoria das tradições do mundo','Capítulos 11 a 13',257],
+ ['O corpo, o desejo e o casal','Capítulos 14 a 16',302],
+ ['A mulher em que se está a tornar','Capítulos 17, 18 e conclusão',296]];
 const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 const au=$('au');let cur=-1;st.au=st.au||{};
+/* nouvelle série (déc. 2026) : on repart du début */
+if(st.auv!==2){st.au={};st.done={};st.lastEp=0;st.auv=2}
 const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function playEp(i){
@@ -1428,7 +1430,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Ouvir</h2><p class="muted" style="margin:0 0 14px">Menopausa & renascimento, a série áudio de Mussima: o livro em 10 episódios de 4 minutos, para ouvir pela ordem ou conforme as suas necessidades.</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Ouvir</h2><p class="muted" style="margin:0 0 14px">Menopausa & renascimento, a série áudio de Mussima: o livro em 10 episódios de 4 a 5 minutos, para ouvir pela ordem ou conforme as suas necessidades.</p>'+
  '<div class="np"><div class="k" id="npk">Episódio '+(i+1)+' de 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="Posição no episódio"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">Episódio '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+

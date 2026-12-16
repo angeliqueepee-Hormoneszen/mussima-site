@@ -1401,24 +1401,26 @@ function home(){
  $('home').innerHTML=(isPlus()?homeT():homePlus())+
  '<div class="card acc-mini nop"><div><div class="qth">ድጋፍ ማግኘት</div><p style="font-weight:600;margin:2px 0 8px">በግል መመራት ይመርጣሉ? Mussima የትም ቢሆኑ፣ ብቻዎን ወይም በቡድን፣ በቪዲዮ ትደግፍዎታለች (በፈረንሳይኛ)።</p><div class="row"><button class="btn alt" data-go="accompagnement">ይመልከቱ</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">የዛሬ ተግባር · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">ሁሉም ምክሮች '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">እንቅስቃሴ · '+(st.mv&&st.mv[k]?'ዛሬ ተሠርቷል ✓':'30 ደቂቃ')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'ክትትሌን አሳይ':'የዛሬ ልምምዴ')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">ቀጣይ ቀጠሮ</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">ለእሱ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">የሚያልፉበትን እንዲረዳ ባለቤትዎን ይርዱት።</p><button class="btn alt" data-go="hommes">የ« ለእሱ » ገጽን ይመልከቱ</button></div>'+'<div class="card mist"><div class="qth">አዲስ · የድምፅ ተከታታይ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ማረጥና ዳግም ልደት፣ መጽሐፉ በ10 የ4 ደቂቃ ክፍሎች (በፈረንሳይኛ)</p><button class="btn alt" data-go="ecouter">ተከታታዩን ያዳምጡ</button></div>'+
+ (S0=>'<div class="card"><div class="qth">እንቅስቃሴ · '+(st.mv&&st.mv[k]?'ዛሬ ተሠርቷል ✓':'30 ደቂቃ')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'ክትትሌን አሳይ':'የዛሬ ልምምዴ')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">ቀጣይ ቀጠሮ</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">ለእሱ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">የሚያልፉበትን እንዲረዳ ባለቤትዎን ይርዱት።</p><button class="btn alt" data-go="hommes">የ« ለእሱ » ገጽን ይመልከቱ</button></div>'+'<div class="card mist"><div class="qth">አዲስ · የድምፅ ተከታታይ</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ማረጥና ዳግም ልደት፣ መጽሐፉ በ10 ከ4 እስከ 5 ደቂቃ ክፍሎች (በፈረንሳይኛ)</p><button class="btn alt" data-go="ecouter">ተከታታዩን ያዳምጡ</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">የዛሬ የምግብ አሠራር</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">የዛሬ ገጽ</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">Mafo የMussima መተግበሪያ ነው</div><p style="margin:4px 0 10px">የMussima ምክክሮች፣ ዎርክሾፖች፣ መጻሕፍትና ቀጥታ ስርጭቶች፦ ሁሉም በድረ ገጹ ላይ ነው (በእንግሊዝኛና በፈረንሳይኛ)።</p><a class="btn alt" href="https://mussima.fr/en/" target="_blank" rel="noopener">mussima.frን ይጎብኙ</a></div>'}
 
 /* ---------- Écouter ---------- */
 const EP=[
- ['ማረጥ ምርጡ አዲስ ጅማሬዎ ቢሆንስ?','መቅድም',242],
- ['የቅድመ ማረጥ ወቅት፦ የሚጀምረው','ምዕራፍ 1 እና 2',251],
- ['ማረጥ፣ አዲስ የሆርሞን እውነታ','ምዕራፍ 3',249],
- ['ምልክቴ፣ መፍትሔዬ','ምዕራፍ 4 እስከ 6',258],
- ['ሆርሞኖችዎን መመገብ','ምዕራፍ 7',271],
- ['ዕፅዋትና አስፈላጊ ዘይቶች','ምዕራፍ 8 እና 9',252],
- ['የዕለት ፕሮቶኮሎቼ','ምዕራፍ 10',254],
- ['የዓለም ባህሎች ጥበብ','ምዕራፍ 11 እስከ 13',247],
- ['አካል፣ ፍላጎትና ጥንዶች','ምዕራፍ 14 እስከ 16',230],
- ['የሚሆኗት ሴት','ምዕራፍ 17፣ 18 እና ማጠቃለያ',237]];
+ ['ማረጥ ምርጡ አዲስ ጅማሬዎ ቢሆንስ?','መቅድም',261],
+ ['የቅድመ ማረጥ ወቅት፦ የሚጀምረው','ምዕራፍ 1 እና 2',272],
+ ['ማረጥ፣ አዲስ የሆርሞን እውነታ','ምዕራፍ 3',264],
+ ['ምልክቴ፣ መፍትሔዬ','ምዕራፍ 4 እስከ 6',261],
+ ['ሆርሞኖችዎን መመገብ','ምዕራፍ 7',268],
+ ['ዕፅዋትና አስፈላጊ ዘይቶች','ምዕራፍ 8 እና 9',272],
+ ['የዕለት ፕሮቶኮሎቼ','ምዕራፍ 10',247],
+ ['የዓለም ባህሎች ጥበብ','ምዕራፍ 11 እስከ 13',257],
+ ['አካል፣ ፍላጎትና ጥንዶች','ምዕራፍ 14 እስከ 16',302],
+ ['የሚሆኗት ሴት','ምዕራፍ 17፣ 18 እና ማጠቃለያ',296]];
 const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 const au=$('au');let cur=-1;st.au=st.au||{};
+/* nouvelle série (déc. 2026) : on repart du début */
+if(st.auv!==2){st.au={};st.done={};st.lastEp=0;st.auv=2}
 const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function playEp(i){
@@ -1428,7 +1430,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">ማዳመጥ</h2><p class="muted" style="margin:0 0 14px">ማረጥና ዳግም ልደት፣ የMussima የድምፅ ተከታታይ (በፈረንሳይኛ)፦ መጽሐፉ በ10 የ4 ደቂቃ ክፍሎች፣ በቅደም ተከተል ወይም እንደ ፍላጎትዎ የሚደመጥ።</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">ማዳመጥ</h2><p class="muted" style="margin:0 0 14px">ማረጥና ዳግም ልደት፣ የMussima የድምፅ ተከታታይ (በፈረንሳይኛ)፦ መጽሐፉ በ10 ከ4 እስከ 5 ደቂቃ ክፍሎች፣ በቅደም ተከተል ወይም እንደ ፍላጎትዎ የሚደመጥ።</p>'+
  '<div class="np"><div class="k" id="npk">ክፍል '+(i+1)+' ከ10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="በክፍሉ ውስጥ ያለ ቦታ"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">ክፍል '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+

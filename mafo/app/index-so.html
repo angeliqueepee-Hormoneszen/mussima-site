@@ -1401,24 +1401,26 @@ function home(){
  $('home').innerHTML=(isPlus()?homeT():homePlus())+
  '<div class="card acc-mini nop"><div><div class="qth">Taageero</div><p style="font-weight:600;margin:2px 0 8px">Ma doorbidaysaa in si shakhsi ah laguu hago? Mussima ayaa kugu taageerta muuqaal, meel kasta oo aad joogto, kaligaa ama koox (af Faransiis).</p><div class="row"><button class="btn alt" data-go="accompagnement">Ogaw</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+
  '<div class="card"><div class="qth">Ficilka maanta · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Dhammaan talooyinka '+esc(D.t.toLowerCase())+'</button></div>'+
- (S0=>'<div class="card"><div class="qth">Dhaqdhaqaaq · '+(st.mv&&st.mv[k]?'maanta la sameeyay ✓':'30 daqiiqo')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Arag la-socodkayga':'Tababarkayga maanta')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Ballanta xigta</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Isaga</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ka caawi lammaanahaaga inuu fahmo waxa aad ku nooshahay.</p><button class="btn alt" data-go="hommes">Arag bogga « Isaga »</button></div>'+'<div class="card mist"><div class="qth">Cusub · Taxane maqal ah</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Joogsiga caadada iyo dib-u-dhalasho, buugga oo 10 qaybood oo 4 daqiiqo ah (af Faransiis)</p><button class="btn alt" data-go="ecouter">Dhegeyso taxanaha</button></div>'+
+ (S0=>'<div class="card"><div class="qth">Dhaqdhaqaaq · '+(st.mv&&st.mv[k]?'maanta la sameeyay ✓':'30 daqiiqo')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Arag la-socodkayga':'Tababarkayga maanta')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Ballanta xigta</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Isaga</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ka caawi lammaanahaaga inuu fahmo waxa aad ku nooshahay.</p><button class="btn alt" data-go="hommes">Arag bogga « Isaga »</button></div>'+'<div class="card mist"><div class="qth">Cusub · Taxane maqal ah</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Joogsiga caadada iyo dib-u-dhalasho, buugga oo 10 qaybood oo 4 ilaa 5 daqiiqo ah (af Faransiis)</p><button class="btn alt" data-go="ecouter">Dhegeyso taxanaha</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Cuntada maanta</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div><div class="qth" style="margin:4px 0 6px">Warqadda maanta</div>'+card(fd)+
  '<div class="card mist" style="margin-top:14px"><div class="qth">Mafo waa app Mussima</div><p style="margin:4px 0 10px">La-tashiyada, aqoon-is-weydaarsiyada, buugaagta iyo live-yada Mussima: dhammaan waxay ku yaallaan bogga (af Ingiriis iyo Faransiis).</p><a class="btn alt" href="https://mussima.fr/en/" target="_blank" rel="noopener">Booqo mussima.fr</a></div>'}
 
 /* ---------- Écouter ---------- */
 const EP=[
- ['Ka warran haddii joogsiga caadadu yahay bilowgaaga cusub ee ugu fiican?','Hordhac',242],
- ['Perimenopause-ka: waxa bilaabma','Cutubyada 1 iyo 2',251],
- ['Joogsiga caadada, xaqiiq hormoon oo cusub','Cutubka 3',249],
- ['Calaamaddayda, xalkayga','Cutubyada 4 ilaa 6',258],
- ['Quudinta hormoonnadaada','Cutubka 7',271],
- ['Dhir iyo saliidaha muhiimka ah','Cutubyada 8 iyo 9',252],
- ['Barnaamijyadayda maalinlaha ah','Cutubka 10',254],
- ['Xikmadda dhaqammada adduunka','Cutubyada 11 ilaa 13',247],
- ['Jirka, rabitaanka iyo lammaanaha','Cutubyada 14 ilaa 16',230],
- ['Haweeneyda aad noqonayso','Cutubyada 17, 18 iyo gabagabada',237]];
+ ['Ka warran haddii joogsiga caadadu yahay bilowgaaga cusub ee ugu fiican?','Hordhac',261],
+ ['Perimenopause-ka: waxa bilaabma','Cutubyada 1 iyo 2',272],
+ ['Joogsiga caadada, xaqiiq hormoon oo cusub','Cutubka 3',264],
+ ['Calaamaddayda, xalkayga','Cutubyada 4 ilaa 6',261],
+ ['Quudinta hormoonnadaada','Cutubka 7',268],
+ ['Dhir iyo saliidaha muhiimka ah','Cutubyada 8 iyo 9',272],
+ ['Barnaamijyadayda maalinlaha ah','Cutubka 10',247],
+ ['Xikmadda dhaqammada adduunka','Cutubyada 11 ilaa 13',257],
+ ['Jirka, rabitaanka iyo lammaanaha','Cutubyada 14 ilaa 16',302],
+ ['Haweeneyda aad noqonayso','Cutubyada 17, 18 iyo gabagabada',296]];
 const IPLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>',IPAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
 const au=$('au');let cur=-1;st.au=st.au||{};
+/* nouvelle série (déc. 2026) : on repart du début */
+if(st.auv!==2){st.au={};st.done={};st.lastEp=0;st.auv=2}
 const asrc=i=>(typeof AU!=='undefined'&&AU[i])?AU[i]:'audio/ep'+String(i+1).padStart(2,'0')+'.mp3';
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 function playEp(i){
@@ -1428,7 +1430,7 @@ function playEp(i){
  au.play().catch(()=>{});st.lastEp=i;save();epUp()}
 function ecouter(){
  const i=cur>=0?cur:(st.lastEp||0),e=EP[i];
- $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Dhegeyso</h2><p class="muted" style="margin:0 0 14px">Joogsiga caadada iyo dib-u-dhalasho, taxanaha maqalka ee Mussima (af Faransiis): buugga oo 10 qaybood oo 4 daqiiqo ah, oo loo dhegaysto si isku xiga ama baahidaada.</p>'+
+ $('ecouter').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Dhegeyso</h2><p class="muted" style="margin:0 0 14px">Joogsiga caadada iyo dib-u-dhalasho, taxanaha maqalka ee Mussima (af Faransiis): buugga oo 10 qaybood oo 4 ilaa 5 daqiiqo ah, oo loo dhegaysto si isku xiga ama baahidaada.</p>'+
  '<div class="np"><div class="k" id="npk">Qaybta '+(i+1)+' ee 10</div><h2 id="npt">'+esc(e[0])+'</h2><input type="range" id="nps" min="0" max="'+e[2]+'" value="0" step="1" aria-label="Meesha qaybta"><div class="t"><span id="npc">0:00</span><span id="npd">'+mmss(e[2])+'</span></div>'+
  '<div class="ctl"><button id="npb" aria-label="Reculer de 15 secondes">−15 s</button><button class="big" id="npp" aria-label="Lecture ou pause">'+IPLAY+'</button><button id="npf" aria-label="Avancer de 15 secondes">+15 s</button></div></div>'+
  '<div id="eplist">'+EP.map((x,k)=>'<button class="ep" data-ep="'+k+'"><span class="pl">'+IPLAY+'</span><span style="flex:1"><span class="c">Qaybta '+(k+1)+' · '+esc(x[1])+' · '+mmss(x[2])+'</span><h3>'+esc(x[0])+'</h3><span class="bar"><i style="width:0"></i></span></span></button>').join('')+'</div>'+
