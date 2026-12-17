@@ -1,4 +1,4 @@
-# Page « signes de la ménopause » et tuiles de l'accueil, à partir de _signes.txt
+# Page « Les principaux signes de la ménopause », à partir de _signes.txt
 # python3 _signes.py puis python3 _build_en.py
 import html, re
 L = {'R': ('Bien reconnu', 'Well recognised'), 'P': ('Possible, causes variables', 'Possible, various causes'), 'I': ('Lien encore incertain', 'Link still uncertain')}
@@ -14,30 +14,13 @@ T = {}
 def t(fr, en): T[fr] = en; return html.escape(fr, quote=False)
 for c in L.values(): T[c[0]] = c[1]
 
-# ---- accueil
-tiles = ''.join(f'<a class="sg" href="signes-menopause.html#{i}"><b>{t(c[0], c[1])}</b><span>{t(c[7], c[8])}</span></a>\n  ' for i, c, s in cats)
-home = f'''<!-- signes -->
-<section id="signes"><div class="wrap">
- <div class="sec-head"><span class="eyebrow">{t('Comprendre son corps', 'Understanding your body')}</span><h2>{t('Les principaux signes de la ménopause', 'The main signs of menopause')}</h2><p class="lead">{t(f'{N} signes possibles, en {len(cats)} catégories. Choisissez celle qui vous parle pour en voir le détail.', f'{N} possible signs, in {len(cats)} categories. Choose the one that speaks to you to see the details.')}</p></div>
- <div class="sg-grid">
-  {tiles}<a class="sg sg-all" href="signes-menopause.html"><b>{t('Voir tous les signes', 'See all the signs')}</b><span>{t('Toutes les catégories, expliquées simplement', 'Every category, simply explained')}</span></a>
- </div>
-</div></section>
-<!-- /signes -->'''
-s = open('index.html', encoding='utf-8').read()
-if '<!-- signes -->' in s:
-    s = re.sub(r'<!-- signes -->.*?<!-- /signes -->', lambda m: home, s, flags=re.S)
-else:
-    a = s.rindex('<section', 0, s.index('Le chemin des femmes')); b = s.index('</section>', s.index('HormonesZen, le podcast')) + 10
-    s = s[:a] + home + s[b:]
-open('index.html', 'w', encoding='utf-8').write(s)
+tiles = ''.join(f'<a class="sg" href="#{i}"><b>{t(c[0], c[1])}</b><span>{t(c[7], c[8])}</span></a>\n  ' for i, c, s in cats)
 
 # ---- page détaillée
-chips = ''.join(f'<a href="#{i}">{t(c[0], c[1])}</a>' for i, c, _ in cats)
 body = ''
 for k, (i, c, sg) in enumerate(cats):
     items = ''.join(f'<li><b>{t(x[0], x[2])}</b><span>{t(x[1], x[3])}</span></li>' for x in sg)
-    body += f'''<section id="{i}" class="sig{' alt' if k % 2 else ''}"><div class="wrap">
+    body += f'''<section id="{i}" class="sig{'' if k % 2 else ' alt'}"><div class="wrap">
  <div class="sig-head"><h2>{t(c[0], c[1])}</h2><span class="tag lv-{c[2]}">{t(*L[c[2]])}</span></div>
  <p class="lead">{t(c[3], c[4])}</p>
  <ul class="sig-list">{items}</ul>
@@ -63,11 +46,18 @@ X = 'target="_blank" rel="noopener"'
 main = f'''<main id="contenu">
 
 <section class="hero" style="padding-bottom:80px"><div class="wrap" style="grid-template-columns:1fr">
- <div class="narrow"><span class="eyebrow">{t('Périménopause et ménopause', 'Perimenopause and menopause')}</span><h1>{t('Les signes de la ménopause, par catégorie', 'The signs of menopause, by category')}</h1>
+ <div class="narrow"><span class="eyebrow">{t('Périménopause et ménopause', 'Perimenopause and menopause')}</span><h1>{t('Les principaux signes de la ménopause', 'The main signs of menopause')}</h1>
  <p class="lead">{t(f'{N} signes possibles, en {len(cats)} catégories, expliqués simplement. Aucune femme ne les vit tous, et certaines sont peu gênées.', f'{N} possible signs, in {len(cats)} categories, simply explained. No woman has them all, and some are barely affected.')}</p></div>
 </div></section>
 
-<section class="alt" id="categories"><div class="wrap">
+<section class="alt" id="categories" style="padding-top:40px"><div class="wrap">
+ <h2 class="center" style="margin:0 0 26px">{t('Choisissez une catégorie', 'Choose a category')}</h2>
+ <nav class="sg-grid" aria-label="{t('Catégories de signes', 'Categories of signs')}">
+  {tiles}<a class="sg sg-all" href="#alerte"><b>{t('Signes d’alerte', 'Warning signs')}</b><span>{t('Quand appeler les secours ou consulter vite', 'When to call for help or see a doctor quickly')}</span></a>
+ </nav>
+</div></section>
+
+<section class="mist"><div class="wrap">
  <div class="grid g2">
   <div class="card"><h3>{t('Bon à savoir', 'Good to know')}</h3><ul class="checks">{li([
    ('La périménopause commence quand les cycles se dérèglent, en moyenne vers 47 ans.', 'Perimenopause begins when cycles become irregular, at around 47 on average.'),
@@ -79,8 +69,6 @@ main = f'''<main id="contenu">
    <p><span class="tag lv-P">{t(*L['P'])}</span><br>{t('Signes rapportés par des femmes, avec plusieurs causes possibles.', 'Signs reported by women, with several possible causes.')}</p>
    <p><span class="tag lv-I">{t(*L['I'])}</span><br>{t('Le lien avec les hormones est encore étudié.', 'The link with hormones is still being studied.')}</p></div>
  </div>
- <h2 class="center" style="margin:46px 0 18px">{t('Choisissez une catégorie', 'Choose a category')}</h2>
- <nav class="sig-nav" aria-label="{t('Catégories de signes', 'Categories of signs')}">{chips}<a class="al" href="#alerte">{t('Signes d’alerte', 'Warning signs')}</a></nav>
 </div></section>
 
 {body}<section id="alerte" class="mist"><div class="wrap">
@@ -103,7 +91,7 @@ main = f'''<main id="contenu">
 </main>'''
 p = open('a-propos.html', encoding='utf-8').read()
 p = re.sub(r'<main id="contenu">.*?</main>', lambda m: main, p, flags=re.S)
-TT = t('Les signes de la ménopause, par catégorie · Mussima', 'The signs of menopause, by category · Mussima')
+TT = t('Les principaux signes de la ménopause · Mussima', 'The main signs of menopause · Mussima')
 DD = t(f'Bouffées de chaleur, sommeil, humeur, douleurs, peau, cycle : {N} signes possibles de la périménopause et de la ménopause, expliqués simplement.', f'Hot flushes, sleep, mood, pain, skin, cycle: {N} possible signs of perimenopause and menopause, simply explained.')
 p = re.sub(r'<title>.*?</title>', f'<title>{TT}</title>', p)
 p = re.sub(r'(property="og:title" content=")[^"]*', lambda m: m[1] + TT, p)

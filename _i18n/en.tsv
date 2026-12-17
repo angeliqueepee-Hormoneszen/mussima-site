@@ -44,7 +44,7 @@ applications, pour la grossesse et la ménopause	apps, for pregnancy and menopau
 réponses audio enregistrées pour les futures mamans	audio answers recorded for mothers-to-be
 Communauté	Community
 Rejoignez la communauté	Join the community
-Recevez les dates des prochains ateliers, des conseils de saison et les nouveautés de nos applis. Une lettre douce, quelques fois par mois, jamais plus.	Get the dates of upcoming workshops, seasonal tips and news about our apps. A gentle newsletter, a few times a month, never more.
+Recevez les dates des prochains ateliers, des conseils de saison et les nouveautés de Mafo. Une lettre douce, quelques fois par mois, jamais plus.	Get the dates of upcoming workshops, seasonal tips and news about Mafo. A gentle newsletter, a few times a month, never more.
 Je m’inscris	Sign me up
 La santé hormonale des femmes, à chaque saison de la vie. Naturopathie, médecine traditionnelle chinoise et savoirs ancestraux africains.	Women’s hormonal health, in every season of life. Naturopathy, traditional Chinese medicine and ancestral African knowledge.
 Accompagnements & ateliers	Support & workshops
@@ -302,7 +302,7 @@ Les livres et le podcast	The books and the podcast
 Un partenariat ou un financement	A partnership or funding
 Votre message	Your message
 Dites-m’en un peu plus : votre question, vos disponibilités pour un appel, votre structure…	Tell me a little more: your question, your availability for a call, your organisation…
-Je souhaite recevoir les nouvelles de Hormones Zen et Mussima : ateliers, conseils de saison, nouveautés des applis. Désinscription possible à tout moment.	I would like to receive news from Hormones Zen and Mussima: workshops, seasonal tips, app updates. You can unsubscribe at any time.
+Je souhaite recevoir les nouvelles de Hormones Zen et Mussima : ateliers, conseils de saison, nouveautés de Mafo. Désinscription possible à tout moment.	I would like to receive news from Hormones Zen and Mussima: workshops, seasonal tips, Mafo news. You can unsubscribe at any time.
 J’accepte que mes informations soient utilisées pour me répondre, conformément à la	I agree that my information may be used to reply to me, in accordance with the
 Envoyer	Send
 Vous préférez les réseaux ? Retrouvez-nous sur	Prefer social media? Find us on
@@ -1181,11 +1181,23 @@ Femme aux cheveux argentés, de dos, au bord de la piscine d’un spa	Woman with
 Prendre du temps pour soi	Take time for yourself
 : 10 épisodes de 4 à 5 minutes, à écouter quand vous voulez.	: 10 episodes of 4 to 5 minutes, to listen to whenever you like.
 Couple qui s’embrasse, leur petite fille dans les bras, dans un salon clair	Couple kissing while holding their little girl in a bright living room
-Certaines photos d’illustration viennent de Pexels (Bruno Miranda, Helena Lopes, Rachel Claire, Ketut Subiyanto, Clement Eastwood, William Fortunato, Mikhail Nilov, Alena Evseenko, Shvets Production, Kampus, cottonbro, RDNE, Olly). Les personnes photographiées sont des modèles : elles ne sont ni clientes ni liées à Mussima. Ces photos restent la propriété de leurs auteurs.	Some illustration photos come from Pexels (Bruno Miranda, Helena Lopes, Rachel Claire, Ketut Subiyanto, Clement Eastwood, William Fortunato, Mikhail Nilov, Alena Evseenko, Shvets Production, Kampus, cottonbro, RDNE, Olly). The people pictured are models: they are neither clients of nor connected with Mussima. These photos remain the property of their authors.
+Certaines photos d’illustration viennent de Pexels (Bruno Miranda, Helena Lopes, Rachel Claire, Alena Evseenko, Shvets Production, Kampus, cottonbro, RDNE). Les personnes photographiées sont des modèles : elles ne sont ni clientes ni liées à Mussima. Ces photos restent la propriété de leurs auteurs.	Some illustration photos come from Pexels (Bruno Miranda, Helena Lopes, Rachel Claire, Alena Evseenko, Shvets Production, Kampus, cottonbro, RDNE). The people pictured are models: they are neither clients of nor connected with Mussima. These photos remain the property of their authors.
 Cinq femmes complices éclatent de rire ensemble	Five close friends bursting out laughing together
 Femme souriante, les yeux fermés, un petit pot de plante posé sur l’épaule	Smiling woman with her eyes closed, a small potted plant resting on her shoulder
 Trois femmes souriantes discutent dans un lieu chaleureux	Three smiling women chatting in a cosy place
 Signes de la ménopause	Signs of menopause
+Notre appli	Our app
+langues pour Mafo, l’appli gratuite de la ménopause	languages for Mafo, the free menopause app
+signes de la ménopause répertoriés et expliqués	signs of menopause listed and explained
+Deux manières de vous accompagner	Two ways to support you
+Accompagnement	Support
+: faire le point et construire un plan adapté à votre vie	: take stock and build a plan that fits your life
+Lives du jeudi	Thursday live sessions
+: 10 webinaires gratuits sur la périménopause et la ménopause	: 10 free webinars on perimenopause and menopause (in French)
+Ateliers et conférences	Workshops and talks
+: pour les communes, les associations et les entreprises	: for towns, associations and companies
+Consultations individuelles	Individual consultations
+Découvrir les accompagnements	Discover our support
 # signes
 Bien reconnu	Well recognised
 Possible, causes variables	Possible, various causes
@@ -1223,11 +1235,6 @@ Odeurs et toucher	Smell and touch
 Odeur corporelle, odorat, toucher modifiés	Changed body odour, smell, touch
 Vie quotidienne et relations	Daily life and relationships
 Travail, famille, couple, besoin de temps pour soi	Work, family, relationship, need for time alone
-Comprendre son corps	Understanding your body
-Les principaux signes de la ménopause	The main signs of menopause
-152 signes possibles, en 17 catégories. Choisissez celle qui vous parle pour en voir le détail.	152 possible signs, in 17 categories. Choose the one that speaks to you to see the details.
-Voir tous les signes	See all the signs
-Toutes les catégories, expliquées simplement	Every category, simply explained
 Cycles plus courts	Shorter cycles
 Les règles reviennent plus tôt que d’habitude.	Periods come back sooner than usual.
 Cycles plus longs	Longer cycles
@@ -1568,8 +1575,12 @@ Questionnement sur la maternité et la fertilité	Questions about motherhood and
 La fin de la fertilité peut réveiller des questions ou un deuil.	The end of fertility can stir up questions or grief.
 Ce ne sont pas des symptômes du corps, mais leurs effets sur la vie. Ils comptent autant que le reste.	These are not symptoms of the body, but their effects on life. They matter just as much.
 Si votre travail, votre couple ou votre moral en souffre, dites-le à un professionnel de santé. Le médecin du travail peut aussi vous aider.	If your work, relationship or morale suffers, tell a health professional. An occupational health doctor can also help.
-Les signes de la ménopause, par catégorie	The signs of menopause, by category
+Les principaux signes de la ménopause	The main signs of menopause
 152 signes possibles, en 17 catégories, expliqués simplement. Aucune femme ne les vit tous, et certaines sont peu gênées.	152 possible signs, in 17 categories, simply explained. No woman has them all, and some are barely affected.
+Choisissez une catégorie	Choose a category
+Catégories de signes	Categories of signs
+Signes d’alerte	Warning signs
+Quand appeler les secours ou consulter vite	When to call for help or see a doctor quickly
 La périménopause commence quand les cycles se dérèglent, en moyenne vers 47 ans.	Perimenopause begins when cycles become irregular, at around 47 on average.
 La ménopause est confirmée après 12 mois sans règles, en moyenne vers 51 ans.	Menopause is confirmed after 12 months without a period, at around 51 on average.
 Un signe pris seul ne prouve pas la ménopause : il peut avoir une autre cause.	One sign alone does not prove menopause: it can have another cause.
@@ -1578,9 +1589,6 @@ Trois repères de lecture	Three reading guides
 Signes décrits par les référentiels de santé.	Signs described in health guidelines.
 Signes rapportés par des femmes, avec plusieurs causes possibles.	Signs reported by women, with several possible causes.
 Le lien avec les hormones est encore étudié.	The link with hormones is still being studied.
-Choisissez une catégorie	Choose a category
-Catégories de signes	Categories of signs
-Signes d’alerte	Warning signs
 À ne pas laisser passer	Not to be ignored
 Les signes d’alerte	Warning signs
 Urgence : appelez le 15 ou le 112	Emergency: call 15 (France) or 112
@@ -1607,6 +1615,10 @@ Cette page informe. Elle ne pose pas de diagnostic et ne remplace pas une consul
 Suivez vos signes avec Mafo	Track your signs with Mafo
 L’appli gratuite de la périménopause et de la ménopause : notez vos symptômes et arrivez préparée à votre consultation.	The free app for perimenopause and menopause: note your symptoms and arrive prepared for your appointment.
 Découvrir Mafo	Discover Mafo
-Les signes de la ménopause, par catégorie · Mussima	The signs of menopause, by category · Mussima
+Les principaux signes de la ménopause · Mussima	The main signs of menopause · Mussima
 Bouffées de chaleur, sommeil, humeur, douleurs, peau, cycle : 152 signes possibles de la périménopause et de la ménopause, expliqués simplement.	Hot flushes, sleep, mood, pain, skin, cycle: 152 possible signs of perimenopause and menopause, simply explained.
 # /signes
+Mussima est l’entreprise d’Angélique Epee. Elle porte l’ensemble des activités : consultations, ateliers, livres et application. C’est l’éditrice de l’appli Mafo.	Mussima is Angélique Epee’s business. It covers all activities: consultations, workshops, books and app. It publishes the Mafo app.
+Être rappelée, en savoir plus sur les consultations, les ateliers, l’appli Mafo ou les livres : écrivez-nous.	Request a call back or find out more about consultations, workshops, the Mafo app or the books: write to us.
+Mussima accompagne les femmes à chaque saison de leur vie : naturopathie, ateliers, livres Hormones Zen et application Mafo (ménopause).	Mussima supports women in every season of their lives: naturopathy, workshops, Hormones Zen books and the Mafo app (menopause).
+Tous les liens de Mussima et Hormones Zen : communauté, appli Mafo, podcast, livres, ateliers et réseaux.	All the links for Mussima and Hormones Zen: community, Mafo app, podcast, books, workshops and social media.
