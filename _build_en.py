@@ -9,7 +9,7 @@ import glob, html, json, os, re, sys, urllib.parse as up
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 SITE = 'https://mussima.fr/'
-PAGES = sorted(p for p in glob.glob('*.html') if p != 'nyango.html')  # nyango.html : simple redirection
+PAGES = sorted(p for p in glob.glob('*.html') if p not in ('nyango.html', 'agenda.html'))  # nyango.html : simple redirection
 norm = lambda s: re.sub(r'\s+', ' ', s).strip()
 
 # ---- translations: "French<TAB>English" per line ("=" means unchanged)
