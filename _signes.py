@@ -42,12 +42,12 @@ c1 = ''.join(f'<article class="card"><h3>{t(a, c)}</h3><p>{t(b, d)}</p>' + (f'<p
 c2 = ''.join(f'<article class="card"><h3>{t(a, c)}</h3><p>{t(b, d)}</p></article>\n  ' for a, b, c, d in ALSO)
 main = f'''<main id="contenu">
 
-<section class="hero" style="padding-bottom:80px"><div class="wrap" style="grid-template-columns:1fr">
+<section class="hero" style="padding-bottom:48px"><div class="wrap" style="grid-template-columns:1fr">
  <div class="narrow"><span class="eyebrow">{t('Périménopause et ménopause', 'Perimenopause and menopause')}</span><h1>{t('Les principaux signes de la ménopause', 'The main signs of menopause')}</h1>
  <p class="lead">{t('Les signes cités par la Haute Autorité de santé (HAS). Aucune femme ne les vit forcément tous.', 'The signs listed by the French National Authority for Health (HAS). No woman necessarily has them all.')}</p></div>
 </div></section>
 
-<section class="alt" id="signes" style="padding-top:40px"><div class="wrap">
+<section class="alt" id="signes" style="padding-top:24px"><div class="wrap">
  <div class="sec-head"><h2>{t('Les quatre manifestations principales', 'The four main signs')}</h2></div>
  <div class="grid g2">
   {c1}</div>

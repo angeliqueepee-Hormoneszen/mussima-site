@@ -317,3 +317,27 @@ footer,.dark{background:linear-gradient(135deg,#A81636,#5F0C24);color:#FBE3E6}
 .sig-more summary:hover{background:var(--mist)}
 .sig-more .sig-list{margin:18px 0 0}
 @media (max-width:640px){.sg-grid{grid-template-columns:1fr 1fr}.sg{padding:14px 14px}.sg b{font-size:1rem;margin:0}.sg span,.sg::after{display:none}}
+/* Espacements resserrés (déc. 2026) */
+:root{--wrap:1200px}
+section,.sig{padding:34px 0}
+.sec-head{margin-bottom:22px}
+.eyebrow{margin-bottom:9px}
+.hero{padding:34px 0 44px}
+.p-hero{padding:34px 0 48px}
+.hero-big{padding:0}
+.hero .photo,.portrait{margin-bottom:22px}
+.split{gap:36px}
+.grid{gap:16px}
+.card{padding:20px 22px}
+.card p{margin-bottom:.7em}
+.checks li{padding-bottom:7px}
+.btns{margin-top:14px}
+.steps{gap:9px}.steps li{padding-top:11px;padding-bottom:11px}
+.event{padding:22px;gap:28px}
+.band{padding:30px 36px}
+.notice{padding:13px 18px}
+footer{padding:36px 0 22px}.legal{margin-top:22px;padding-top:16px}
+@media (max-width:820px){section,.sig{padding:26px 0}.hero,.p-hero{padding:24px 0 36px}.split{gap:22px}.card{padding:18px}.band{padding:24px 20px}.event{padding:16px;gap:18px}.hero-big{padding:0}}
+.hero::after{height:32px}
+.hero>.wrap{position:relative;z-index:1}
+.hero .portrait{margin-bottom:26px}
