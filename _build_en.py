@@ -136,7 +136,7 @@ JS = [  # contact form messages
     # structured data
     ('"Santé hormonale féminine, de l’adolescence à la ménopause : consultations de naturopathie, ateliers, livres Hormones Zen et applications Nyango et Mafo."', '"Women’s hormonal health, from adolescence to menopause: naturopathy consultations, workshops, Hormones Zen books and the Nyango and Mafo apps."'),
     ('"Naturopathe spécialisée en santé hormonale féminine"', '"Naturopath specialising in women’s hormonal health"'),
-    ('"Application d’accompagnement de la périménopause et de la ménopause : plus de 100 fiches et une série audio gratuites ; suivi des symptômes, bilan, plan de 90 jours, recettes et séances guidées avec l’abonnement Mafo Renaissance."', '"App supporting perimenopause and menopause: over 100 free cards and a free audio series; symptom tracking, review, 90-day plan, recipes and guided sessions with the Mafo Renaissance subscription."'),
+    ('"Application d’accompagnement de la périménopause et de la ménopause, gratuite : plus de 100 fiches, une série audio, suivi des symptômes, bilan, plan de 90 jours, recettes et séances guidées."', '"Free app supporting perimenopause and menopause: over 100 cards, an audio series, symptom tracking, review, 90-day plan, recipes and guided sessions."'),
     ('"Application gratuite de suivi de grossesse en audio, utilisable sans internet : 88 réponses audio, calendrier de grossesse illustré et signes d’alerte."', '"Free audio pregnancy app that works without internet: 88 audio answers (in French), illustrated pregnancy calendar and warning signs."'),
     ('"inLanguage": "fr", "publisher": {"@id": "https://mussima.fr/#mussima"}', '"inLanguage": "en", "publisher": {"@id": "https://mussima.fr/#mussima"}'),
 ]
