@@ -268,20 +268,6 @@ footer,.dark{background:linear-gradient(135deg,#A81636,#5F0C24);color:#FBE3E6}
 .p-hero .wrap.ph-split{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
 @media (max-width:820px){.p-hero .wrap.ph-split{grid-template-columns:1fr;gap:28px}.photo .badge{width:118px;left:12px;bottom:12px}.hero .photo{margin-bottom:34px}.mosaic{grid-template-columns:1fr 1fr;gap:12px}.mosaic img:nth-child(even){margin-top:18px}}
 
-/* carrousel des livres */
-.caro-track{display:flex;gap:22px;overflow-x:auto;overflow-anchor:none;scroll-snap-type:x proximity;scrollbar-width:none;padding:10px 4px 34px;margin:-10px -4px 0;position:relative}
-.caro-track::-webkit-scrollbar{display:none}
-.caro-track>.card{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start;scroll-margin-left:4px}
-.caro-nav{display:none;justify-content:center;align-items:center;gap:12px}
-.caro.ready .caro-nav{display:flex}
-.caro-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--forest);background:#fff;color:var(--forest);display:grid;place-items:center;cursor:pointer;padding:0}
-.caro-nav button:hover{background:var(--mist)}
-.caro-nav svg{width:22px;height:22px}
-.caro-play[aria-pressed=true] .i-play,.caro-play[aria-pressed=false] .i-pause{display:none}
-@media (max-width:960px){.caro-track>.card{flex-basis:calc((100% - 22px)/2)}}
-@media (max-width:640px){.caro-track{gap:16px}.caro-track>.card{flex-basis:82%}}
-.caro .cover-img{width:210px;max-width:80%;margin:0 auto 20px}
-
 /* grande photo d'accueil */
 .hero-big{position:relative;padding:0;background:#7E1230}
 .hero-big img{width:100%;height:auto;max-height:88vh;object-fit:cover;object-position:50% 0}
