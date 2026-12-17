@@ -112,7 +112,7 @@ p = p.replace('a-propos.html" aria-current="page"', 'a-propos.html"')
 nav = p.index('<nav class="menu"'); navend = p.index('</nav>', nav); foot = p.index('<footer>')
 head = p[:nav].replace('a-propos.html', 'signes-menopause.html')
 rest = p[navend:foot].replace('a-propos.html', 'signes-menopause.html')
-p = head + p[nav:navend] + rest + p[foot:]
+p = head + p[nav:navend].replace('signes-menopause.html"', 'signes-menopause.html" aria-current="page"') + rest + p[foot:]
 open('signes-menopause.html', 'w', encoding='utf-8').write(p)
 
 # ---- traductions : bloc régénéré à chaque fois

@@ -308,3 +308,7 @@ footer,.dark{background:linear-gradient(135deg,#A81636,#5F0C24);color:#FBE3E6}
 .dots{margin:0 0 1em;padding-left:20px}.dots li{margin-bottom:8px}
 @media (max-width:960px){.sg-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.sg-grid{grid-template-columns:1fr;gap:10px}.sg{padding:15px 44px 15px 18px}.sig-list{grid-template-columns:1fr}.sig{padding:48px 0}}
+
+/* menu à huit entrées */
+.top .wrap{max-width:1280px}
+@media (min-width:1181px){.menu a{padding:8px 9px;font-size:.93rem}}
