@@ -9,6 +9,24 @@ for l in open('_signes.txt', encoding='utf-8'):
     f = l.split('|')
     if l[0] == '@': cats.append((f[0][1:], f[1:], []))
     else: cats[-1][2].append(f)
+# signes montrés en premier (les autres sont repliés) ; catégories de 7 signes ou moins : tout est montré
+TOP = {
+ 'cycle': ['Cycles irréguliers', 'Absence de règles', 'Règles plus abondantes', 'Règles moins abondantes', 'Syndrome prémenstruel', 'Seins ou mamelons'],
+ 'memoire': ['Brouillard mental', 'Trous de mémoire', 'Difficulté à se concentrer', 'Difficulté à trouver', 'Maux de tête', 'Vertiges'],
+ 'humeur': ['Irritabilité', 'Sautes d’humeur', 'Anxiété', 'Tristesse', 'Baisse de l’estime', 'Sentiment de ne plus'],
+ 'sommeil': ['Difficulté à s’endormir', 'Réveils nocturnes', 'Difficulté à se rendormir', 'Réveil trop précoce', 'Sommeil non réparateur', 'Somnolence'],
+ 'intime': ['Sécheresse vaginale', 'Irritation', 'Douleurs pendant', 'Envies pressantes', 'Fuites urinaires', 'Infections urinaires'],
+ 'peau': ['Peau sèche', 'Démangeaisons', 'Peau plus fine', 'Chute de cheveux', 'Cheveux plus fins', 'Ongles cassants'],
+ 'digestion': ['Ballonnements', 'Constipation', 'Remontées acides', 'Digestion lente', 'Diarrhée', 'Aliments moins'],
+ 'bouche': ['Bouche sèche', 'Bouche ou langue', 'Yeux secs', 'Gencives qui saignent', 'Fatigue visuelle', 'Acouphènes'],
+ 'quotidien': ['Travail ou rythme', 'Difficulté à gérer', 'Retrait social', 'Vie de couple', 'Difficulté à exprimer', 'Besoin accru'],
+}
+def split(i, sg):
+    if i not in TOP: return sg, []
+    top = []
+    for a in TOP[i]:
+        m = [x for x in sg if x[0].startswith(a)]; assert len(m) == 1, (i, a, m); top += m
+    return top, [x for x in sg if x not in top]
 N = sum(len(c[2]) for c in cats)
 T = {}
 def t(fr, en): T[fr] = en; return html.escape(fr, quote=False)
@@ -19,11 +37,14 @@ tiles = ''.join(f'<a class="sg" href="#{i}"><b>{t(c[0], c[1])}</b><span>{t(c[7],
 # ---- page détaillée
 body = ''
 for k, (i, c, sg) in enumerate(cats):
-    items = ''.join(f'<li><b>{t(x[0], x[2])}</b><span>{t(x[1], x[3])}</span></li>' for x in sg)
-    body += f'''<section id="{i}" class="sig{'' if k % 2 else ' alt'}"><div class="wrap">
+    li2 = lambda xs: ''.join(f'<li><b>{t(x[0], x[2])}</b><span>{t(x[1], x[3])}</span></li>' for x in xs)
+    top, more = split(i, sg)
+    more = f'''
+ <details class="sig-more"><summary>{t(f'Voir les {len(more)} autres signes', f'See the {len(more)} other signs')}</summary><ul class="sig-list">{li2(more)}</ul></details>''' if more else ''
+    body += f'''<section id="{i}" class="sig"><div class="wrap">
  <div class="sig-head"><h2>{t(c[0], c[1])}</h2><span class="tag lv-{c[2]}">{t(*L[c[2]])}</span></div>
  <p class="lead">{t(c[3], c[4])}</p>
- <ul class="sig-list">{items}</ul>
+ <ul class="sig-list">{li2(top)}</ul>{more}
  <p class="notice"><b>{t('Quand en parler :', 'When to talk about it:')}</b> {t(c[5], c[6])}</p>
  <p class="sig-up"><a href="#categories">{t('↑ Toutes les catégories', '↑ All categories')}</a></p>
 </div></section>
@@ -51,13 +72,13 @@ main = f'''<main id="contenu">
 </div></section>
 
 <section class="alt" id="categories" style="padding-top:40px"><div class="wrap">
- <h2 class="center" style="margin:0 0 26px">{t('Choisissez une catégorie', 'Choose a category')}</h2>
+ <h2 class="center" style="margin:0 0 26px">{t('Choisissez une catégorie pour voir ses signes', 'Choose a category to see its signs')}</h2>
  <nav class="sg-grid" aria-label="{t('Catégories de signes', 'Categories of signs')}">
   {tiles}<a class="sg sg-all" href="#alerte"><b>{t('Signes d’alerte', 'Warning signs')}</b><span>{t('Quand appeler les secours ou consulter vite', 'When to call for help or see a doctor quickly')}</span></a>
  </nav>
 </div></section>
 
-<section class="mist"><div class="wrap">
+{body}<section class="mist"><div class="wrap">
  <div class="grid g2">
   <div class="card"><h3>{t('Bon à savoir', 'Good to know')}</h3><ul class="checks">{li([
    ('La périménopause commence quand les cycles se dérèglent, en moyenne vers 47 ans.', 'Perimenopause begins when cycles become irregular, at around 47 on average.'),
@@ -71,7 +92,7 @@ main = f'''<main id="contenu">
  </div>
 </div></section>
 
-{body}<section id="alerte" class="mist"><div class="wrap">
+<section id="alerte" class="mist"><div class="wrap">
  <div class="sec-head"><span class="eyebrow">{t('À ne pas laisser passer', 'Not to be ignored')}</span><h2>{t('Les signes d’alerte', 'Warning signs')}</h2></div>
  <div class="grid g2">
   <div class="card"><h3>{t('Urgence : appelez le 15 ou le 112', 'Emergency: call 15 (France) or 112')}</h3><ul class="dots">{li(urg)}</ul><p><b>{t('Idées suicidaires :', 'Suicidal thoughts:')}</b> {t('appelez le 3114, gratuit, 24 h/24. En danger immédiat, appelez le 15.', 'in France call 3114, free, 24/7. In immediate danger, call 15.')}</p></div>
