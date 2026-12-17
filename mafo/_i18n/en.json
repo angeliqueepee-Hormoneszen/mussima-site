@@ -2356,5 +2356,7 @@
 "<div><img src=\"": "=",
 "\" alt=\"\" loading=\"lazy\"><i>": "=",
 "<button class=\"k-": "=",
-"\" data-go=\"": "="
+"\" data-go=\"": "=",
+"Pour les entreprises : sensibiliser les salariées, les salariés et les managers à la périménopause et à la ménopause, sur devis. Les mairies et les associations trouvent nos interventions gratuites sur hormoneszen.com.": "For companies: raising awareness of perimenopause and menopause among employees and managers, price on request. Town halls and associations can find our free sessions on hormoneszen.com.",
+"<div class=\"card\"><div class=\"qth\">Pour votre groupe</div><h2>Ateliers et conférences</h2><p class=\"muted\" style=\"margin:0 0 10px\">Pour les entreprises : sensibiliser les salariées, les salariés et les managers à la périménopause et à la ménopause, sur devis. Les mairies et les associations trouvent nos interventions gratuites sur hormoneszen.com.</p><button class=\"btn alt\" data-acc=\"atelier\">Organiser un atelier</button></div>": "<div class=\"card\"><div class=\"qth\">For your group</div><h2>Workshops and talks</h2><p class=\"muted\" style=\"margin:0 0 10px\">For companies: raising awareness of perimenopause and menopause among employees and managers, price on request. Town halls and associations can find our free sessions on hormoneszen.com.</p><button class=\"btn alt\" data-acc=\"atelier\">Organise a workshop</button></div>"
 }
