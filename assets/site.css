@@ -399,4 +399,4 @@ main>section:first-child .photo,main>section:first-child .portrait,main>section:
 @keyframes hz-zoom{from{transform:scale(1.15);filter:brightness(.75) saturate(.85)}to{transform:none;filter:none}}
 @keyframes hz-wave{from{background-position:0% 40%}to{background-position:100% 60%}}
 /* en-tête : menu collé au logo, langues à droite */
-@media (min-width:1240px){.top .wrap{justify-content:flex-start}.menu{margin-left:4px}.lang{margin-left:auto}}
+@media (min-width:1240px){.top .wrap{justify-content:flex-start;max-width:none;padding-left:28px;padding-right:28px}.menu{margin-left:4px}.lang{margin-left:auto}}
