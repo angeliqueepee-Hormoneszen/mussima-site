@@ -567,7 +567,7 @@ const ICON={
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','Pour moi'],['explorer','Explorer'],['msuivi','Mon suivi']];
 const GROUPS={explorer:[['fiches','Fiches'],['ecouter','Écouter'],['cuisine','Cuisine'],['bouger','Bouger']],msuivi:[['suivi','Mon suivi'],['cycle','Mon cycle'],['hommes','Pour lui']]};
-const CYL=['fr','en'].includes(window.MAFO_LANG||'fr');if(!CYL)GROUPS.msuivi=GROUPS.msuivi.filter(x=>x[0]!=='cycle');
+const CYL=true;if(!CYL)GROUPS.msuivi=GROUPS.msuivi.filter(x=>x[0]!=='cycle');
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 const groupOf=v=>['sujet','miniconsult','accompagnement'].includes(v)?'accueil':Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.accueil='<path d="M12 20s-7-4.2-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.8 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/>';ICON.explorer='<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';ICON.msuivi=ICON.suivi='<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
@@ -1466,7 +1466,7 @@ function cuisine(){
  const R=RC.filter(r=>rk==='tout'||r.k===rk);
  $('cuisine').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Cuisine</h2>'+seg+'<p class="muted" style="margin:0 0 14px">L’essentiel de ce que la recherche dit sur l’alimentation à la ménopause, et des recettes d’Afrique saines et légères pour le mettre dans l’assiette.</p>'+
  '<div class="card mist"><h2>L’essentiel en 7 points</h2>'+ESS.map((e,i)=>'<details class="ess"'+(i<2?' open':'')+'><summary><b>'+(i+1)+'</b>'+esc(e.t)+'</summary><p>'+esc(e.d)+'</p><small>Source : '+esc(e.s)+'</small></details>').join('')+'</div>'+
- '<h2 style="font-size:22px;margin:22px 0 10px">'+RC.length+' recettes simples</h2><nav class="chips" aria-label="Type de recette">'+Object.entries(RK).map(k=>'<button class="chip" data-rk="'+k[0]+'" aria-pressed="'+(k[0]===rk)+'">'+esc(k[1])+(k[0]==='tout'?'':' ('+RC.filter(r=>r.k===k[0]).length+')')+'</button>').join('')+'</nav>'+
+ '<h2 style="font-size:22px;margin:22px 0 10px">Recettes simples ('+RC.length+')</h2><nav class="chips" aria-label="Type de recette">'+Object.entries(RK).map(k=>'<button class="chip" data-rk="'+k[0]+'" aria-pressed="'+(k[0]===rk)+'">'+esc(k[1])+(k[0]==='tout'?'':' ('+RC.filter(r=>r.k===k[0]).length+')')+'</button>').join('')+'</nav>'+
  '<div class="rgrid">'+R.map(rcard).join('')+'</div>'+
  '<details class="card src"><summary>Sources de cette page</summary><ul>'+CUI_SRC+'</ul></details>'}
 function recipe(id){
@@ -1974,7 +1974,7 @@ function noContact(){if(CONTACT)return;
   el.remove()})}
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
 /* ---------- Navigation ---------- */
-const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat(['fr','en'].includes(window.MAFO_LANG||'fr')?['cycle']:[]);
+const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat(['cycle']);
 function show(){
  let h=location.hash.slice(1);if(h.startsWith('sujet-')){SJK=h.slice(6);h='sujet'}
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}

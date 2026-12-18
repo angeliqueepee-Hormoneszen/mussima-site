@@ -208,7 +208,7 @@ function build(lang) {
     }
     out = out.slice(0, a) + JSON.stringify(FD).replace(/<\//g, '<\\/') + out.slice(b);
   }
-  out = out.split("'fr-FR'").join(`'${L.locale}'`);
+  out = out.split("'fr-FR'").join(lang === 'fr' || lang === 'en' ? `'${L.locale}'` : `['${L.locale}','en-GB']`);
   out = out.replace('href="manifest.webmanifest"', `href="manifest-${lang}.webmanifest"`);
   // spice ↔ recipe links are computed from French ingredient names: freeze them
   const spr = JSON.parse(fs.readFileSync(path.join(DIR, 'spr.json'), 'utf8'));
