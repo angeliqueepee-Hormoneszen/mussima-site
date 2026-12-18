@@ -297,6 +297,7 @@ body{background:#6B1F31}
 .lgm button[aria-current=true]{background:var(--chip);font-weight:800}
 .hero{position:relative}
 .warn a,.card .cl a{color:inherit;font-weight:600}
+.mussig{display:block;width:min(240px,70%);height:auto;margin:2px auto 14px;border-radius:20px;background:#2C0A2B;box-shadow:0 10px 26px -14px rgba(44,10,43,.6)}
 </style>
 <style>body,button,input,textarea,select{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif}h1,h2,h3,.gstm,.day b{font-family:"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,serif}body{line-height:1.7}.ep,.opt,.fi,.dom button,.rc,.lgm button,.rd td,.rd th{text-align:right}.rd .call{border-left:1px solid var(--line);border-right:4px solid var(--o)}.rd blockquote{padding:0 14px 0 0;border-left:0;border-right:3px solid var(--sage)}.rd ul,.src ul{padding-left:0;padding-right:20px}.legend i{margin-right:0;margin-left:4px}details.ess small{margin-left:0;margin-right:36px}.mini{padding:8px 14px 8px 10px}.renm{float:left;margin:0 10px 6px 0}.lgbtn,.lgm{right:auto;left:14px}input[type=email],input[type=tel],a[href^="mailto:"],a[href^="tel:"]{direction:ltr;unicode-bidi:plaintext}</style>
 </head>
@@ -386,7 +387,8 @@ const ICON={
 const TABS=[['accueil','الرئيسية'],['journal','متابعتي'],['savoirs','تعلّمي'],['vitalite','الحيوية'],['communaute','المجتمع'],['hommes','للشريك']];
 const GROUPS={savoirs:[['fiches','البطاقات'],['ecouter','استمعي'],['conseils','نصائح']],vitalite:[['cuisine','المطبخ'],['bouger','تحرّكي']]};
 /* onglet Cycle : en français seulement pour l'instant */
-if((window.MAFO_LANG||'fr')==='fr'){TABS[1][0]='suivi';GROUPS.suivi=[['journal','Mon parcours'],['cycle','Mon cycle']]}
+/* Mafo Renaissance retiré (déc. 2026) : plus d'onglet « Mon suivi » ; « Mon cycle » reste en français */
+if((window.MAFO_LANG||'fr')==='fr'){TABS[1]=['cycle','Mon cycle']}else{TABS.splice(1,1)}
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
@@ -1496,12 +1498,13 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(PAR()?homeT():homeSoon())+homeCy()+
+ $('home').innerHTML=homeCy()+
  '<div class="card acc-mini nop"><div><div class="qth">المرافقة</div><p style="font-weight:600;margin:2px 0 8px">تفضّلين توجيهًا شخصيًا؟ ترافقك أنجيليك بالفيديو، أينما كنتِ، فرديًا أو ضمن مجموعة.</p><div class="row"><button class="btn alt" data-go="accompagnement">اكتشفي</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">واتساب</a></div></div></div>'+mcCard(1)+
  '<div class="card"><div class="qth">خطوة اليوم · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">كل النصائح '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">تحرّكي · '+(st.mv&&st.mv[k]?'أُنجز اليوم ✓':'30 دقيقة')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'اعرضي متابعتي':'حصّتي اليوم')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">الموعد القادم</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">للشريك</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">ساعدي زوجك على فهم ما تعيشينه.</p><button class="btn alt" data-go="hommes">اعرضي صفحة « للشريك »</button></div>'+'<div class="card mist"><div class="qth">جديد · سلسلة صوتية</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">انقطاع الطمث والتجدّد، الكتاب في 10 حلقات من 4 إلى 5 دقائق (بالفرنسية)</p><button class="btn alt" data-go="ecouter">استمعي إلى السلسلة</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">وصفة اليوم</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div>'+'<div class="qth" style="margin:4px 0 6px">بطاقة اليوم</div>'+card(fd)+
- '<div class="card mist" style="margin-top:14px"><div class="qth">مافو تطبيق من Mussima</div><p style="margin:4px 0 10px">استشارات وورشات وكتب وبثّ مباشر لأنجيليك إيبي: كل شيء على الموقع.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">زوري mussima.fr</a></div>'}
+ '<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<video class="mussig" src="images/mussima-logo-anime.mp4" poster="images/mussima-logo-anime.webp" width="400" height="382" autoplay muted loop playsinline aria-hidden="true"></video>')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
+ const mv=document.querySelector('video.mussig');if(mv){mv.muted=true;const pp=mv.play();if(pp&&pp.catch)pp.catch(()=>{})}}
 
 /* ---------- Écouter ---------- */
 const EP=[
@@ -1700,7 +1703,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
- if(h==='bilan'){location.replace('#journal');return}
+ if(h==='bilan'||h==='journal'){location.replace('#accueil');return}
  if(!MC_ON&&h==='miniconsult'){location.replace('#accueil');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}

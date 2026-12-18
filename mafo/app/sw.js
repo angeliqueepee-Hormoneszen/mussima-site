@@ -1,8 +1,8 @@
 // Mafo — mode hors-ligne. Changer VERSION à chaque mise à jour de l'appli.
-const VERSION = 'mafo-2026-12-18a';
+const VERSION = 'mafo-2026-12-18b';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
-  'images/icon-180.png', 'images/icon-192.png', 'images/icon-512.png', 'images/mafo-logo.webp',
+  'images/icon-180.png', 'images/icon-192.png', 'images/icon-512.png', 'images/mafo-logo.webp', 'images/mussima-logo-anime.webp',
   'fonts/lora-latin-500-normal.woff2', 'fonts/lora-latin-600-normal.woff2', 'fonts/lora-latin-700-normal.woff2',
   'fonts/nunito-sans-latin-400-normal.woff2', 'fonts/nunito-sans-latin-600-normal.woff2', 'fonts/nunito-sans-latin-700-normal.woff2',
   'images/R02.jpg','images/R03.jpg','images/R04.jpg',

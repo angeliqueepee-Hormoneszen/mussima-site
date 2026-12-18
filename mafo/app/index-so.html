@@ -297,6 +297,7 @@ body{background:#6B1F31}
 .lgm button[aria-current=true]{background:var(--chip);font-weight:800}
 .hero{position:relative}
 .warn a,.card .cl a{color:inherit;font-weight:600}
+.mussig{display:block;width:min(240px,70%);height:auto;margin:2px auto 14px;border-radius:20px;background:#2C0A2B;box-shadow:0 10px 26px -14px rgba(44,10,43,.6)}
 </style>
 </head>
 <body>
@@ -385,7 +386,8 @@ const ICON={
 const TABS=[['accueil','Hoyga'],['journal','La-socodkayga'],['savoirs','Barasho'],['vitalite','Firfircooni'],['communaute','Bulsho'],['hommes','Isaga']];
 const GROUPS={savoirs:[['fiches','Warqado'],['ecouter','Dhegeyso'],['conseils','Talooyin']],vitalite:[['cuisine','Cunto-karin'],['bouger','Dhaqdhaqaaq']]};
 /* onglet Cycle : en français seulement pour l'instant */
-if((window.MAFO_LANG||'fr')==='fr'){TABS[1][0]='suivi';GROUPS.suivi=[['journal','Mon parcours'],['cycle','Mon cycle']]}
+/* Mafo Renaissance retiré (déc. 2026) : plus d'onglet « Mon suivi » ; « Mon cycle » reste en français */
+if((window.MAFO_LANG||'fr')==='fr'){TABS[1]=['cycle','Mon cycle']}else{TABS.splice(1,1)}
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
@@ -1495,12 +1497,13 @@ function home(){
  const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
  const D=DOM[n%4],g=D.g[n%D.g.length];
  const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=(PAR()?homeT():homeSoon())+homeCy()+
+ $('home').innerHTML=homeCy()+
  '<div class="card acc-mini nop"><div><div class="qth">Taageero</div><p style="font-weight:600;margin:2px 0 8px">Ma doorbidaysaa in si shakhsi ah laguu hago? Mussima ayaa kugu taageerta muuqaal, meel kasta oo aad joogto, kaligaa ama koox (af Faransiis).</p><div class="row"><button class="btn alt" data-go="accompagnement">Ogaw</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+mcCard(1)+
  '<div class="card"><div class="qth">Ficilka maanta · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Dhammaan talooyinka '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">Dhaqdhaqaaq · '+(st.mv&&st.mv[k]?'maanta la sameeyay ✓':'30 daqiiqo')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Arag la-socodkayga':'Tababarkayga maanta')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Ballanta xigta</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Isaga</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ka caawi lammaanahaaga inuu fahmo waxa aad ku nooshahay.</p><button class="btn alt" data-go="hommes">Arag bogga « Isaga »</button></div>'+'<div class="card mist"><div class="qth">Cusub · Taxane maqal ah</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Joogsiga caadada iyo dib-u-dhalasho, buugga oo 10 qaybood oo 4 ilaa 5 daqiiqo ah (af Faransiis)</p><button class="btn alt" data-go="ecouter">Dhegeyso taxanaha</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Cuntada maanta</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div>'+'<div class="qth" style="margin:4px 0 6px">Warqadda maanta</div>'+card(fd)+
- '<div class="card mist" style="margin-top:14px"><div class="qth">Mafo waa app Mussima</div><p style="margin:4px 0 10px">La-tashiyada, aqoon-is-weydaarsiyada, buugaagta iyo live-yada Mussima: dhammaan waxay ku yaallaan bogga (af Ingiriis iyo Faransiis).</p><a class="btn alt" href="https://mussima.fr/en/" target="_blank" rel="noopener">Booqo mussima.fr</a></div>'}
+ '<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<video class="mussig" src="images/mussima-logo-anime.mp4" poster="images/mussima-logo-anime.webp" width="400" height="382" autoplay muted loop playsinline aria-hidden="true"></video>')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
+ const mv=document.querySelector('video.mussig');if(mv){mv.muted=true;const pp=mv.play();if(pp&&pp.catch)pp.catch(()=>{})}}
 
 /* ---------- Écouter ---------- */
 const EP=[
@@ -1699,7 +1702,7 @@ const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','homm
 function show(){
  const h=location.hash.slice(1);
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
- if(h==='bilan'){location.replace('#journal');return}
+ if(h==='bilan'||h==='journal'){location.replace('#accueil');return}
  if(!MC_ON&&h==='miniconsult'){location.replace('#accueil');return}
  if(h.startsWith('fiche-')){read(h.slice(6));return}
  if(h.startsWith('recette-')){if(gs)gsClose();recipe(h.slice(8));return}
