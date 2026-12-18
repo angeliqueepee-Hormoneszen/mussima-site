@@ -297,7 +297,7 @@ body{background:#6B1F31}
 .lgm button[aria-current=true]{background:var(--chip);font-weight:800}
 .hero{position:relative}
 .warn a,.card .cl a{color:inherit;font-weight:600}
-.mussig{display:block;width:min(240px,70%);height:auto;margin:2px auto 14px;border-radius:20px;background:#2C0A2B;box-shadow:0 10px 26px -14px rgba(44,10,43,.6)}
+.mussig{display:block;width:min(130px,40%);height:auto;margin:2px auto 12px}
 </style>
 </head>
 <body>
@@ -1502,8 +1502,8 @@ function home(){
  '<div class="card"><div class="qth">Gesto do dia · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Todos os conselhos '+esc(D.t.toLowerCase())+'</button></div>'+
  (S0=>'<div class="card"><div class="qth">Mexer-se · '+(st.mv&&st.mv[k]?'feito hoje ✓':'30 minutos')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ver o meu acompanhamento':'A minha sessão de hoje')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Próximo encontro</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Para ele</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ajude o seu companheiro a compreender o que está a viver.</p><button class="btn alt" data-go="hommes">Ver a página «Para ele»</button></div>'+'<div class="card mist"><div class="qth">Novo · Série áudio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausa & renascimento, o livro em 10 episódios de 4 a 5 minutos (em francês)</p><button class="btn alt" data-go="ecouter">Ouvir a série</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Receita do dia</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div>'+'<div class="qth" style="margin:4px 0 6px">Ficha do dia</div>'+card(fd)+
- '<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<video class="mussig" src="images/mussima-logo-anime.mp4" poster="images/mussima-logo-anime.webp" width="400" height="382" autoplay muted loop playsinline aria-hidden="true"></video>')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
- const mv=document.querySelector('video.mussig');if(mv){mv.muted=true;const pp=mv.play();if(pp&&pp.catch)pp.catch(()=>{})}}
+ '<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<img class="mussig" src="images/mussima-symbole.webp" alt="Mussima" width="323" height="360">')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
+}
 
 /* ---------- Écouter ---------- */
 const EP=[
