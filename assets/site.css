@@ -398,3 +398,5 @@ main>section:first-child .photo,main>section:first-child .portrait,main>section:
 @keyframes hz-pop{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes hz-zoom{from{transform:scale(1.15);filter:brightness(.75) saturate(.85)}to{transform:none;filter:none}}
 @keyframes hz-wave{from{background-position:0% 40%}to{background-position:100% 60%}}
+/* en-tête : menu collé au logo, langues à droite */
+@media (min-width:1240px){.top .wrap{justify-content:flex-start}.menu{margin-left:4px}.lang{margin-left:auto}}
