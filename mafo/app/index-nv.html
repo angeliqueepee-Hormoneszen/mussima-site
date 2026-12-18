@@ -352,7 +352,7 @@ a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center
 .mc2t{flex:1}.mc2t small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F3D79A}.mc2t b{display:block;font:600 18px/1.25 Lora,Georgia,serif;margin-top:2px}
 .tag2{margin:22px 10px 6px;text-align:center;font:italic 500 15px/1.5 Lora,Georgia,serif;color:var(--soft)}
 .sjh{position:relative;height:280px;overflow:hidden}
-.sjh img{width:100%;height:100%;object-fit:cover}
+.sjh img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .sjh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,14,28,.2),rgba(0,0,0,0) 40%,var(--bg))}
 .sjh h1{position:absolute;left:20px;right:20px;bottom:4px;z-index:1;margin:0;font-size:32px;color:var(--g)}
 .sjb{position:absolute;top:16px;left:16px;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);color:#551827;display:grid;place-items:center}
@@ -1597,7 +1597,7 @@ function home(){
  $('hi').textContent=(hh<5||hh>=18)?'Bonsoir':'Bonjour';
  const last=st.sjl&&SJB[st.sjl];
  $('home').innerHTML=(last?'<a class="resume2" href="#sujet-'+last.k+'"><span>Reprendre</span><b>'+esc(last.t)+'</b><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>':'')+
- '<div class="sjg">'+SJ.map(s=>'<a class="sj" href="#sujet-'+s.k+'"><img src="images/sj/'+s.k+'.webp" alt="" loading="lazy"><span>'+esc(s.t)+'</span></a>').join('')+'</div>'+
+ '<div class="sjg">'+SJ.map(s=>'<a class="sj" href="#sujet-'+s.k+'"><img src="images/sj/'+s.k+'.svg" alt="" loading="lazy"><span>'+esc(s.t)+'</span></a>').join('')+'</div>'+
  '<div class="card flip'+(st.gx&&st.gx[k]?' on':'')+'" id="gflip"><div class="flip-in">'+'<div class="face front"><svg class="flipico" viewBox="0 0 32 32" aria-hidden="true">'+D.i+'</svg><div class="qth">Geste du jour · '+esc(D.t)+'</div><p class="muted" style="margin:4px 0 12px">Une petite attention pour vous, aujourd’hui.</p><button class="btn" data-flip aria-controls="gflip">Retourner la carte</button></div>'+'<div class="face back"><div class="qth">Geste du jour · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 12px">'+esc(g)+'</p><div class="row"><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Tous les conseils '+esc(D.t.toLowerCase())+'</button><button class="btn o" data-flip aria-controls="gflip">Retourner</button></div></div>'+'</div></div>'+
  mcCard2()+
  (n0=>n0?'<div class="qth" style="margin:18px 0 6px">Prochain rendez-vous</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+
@@ -1612,7 +1612,7 @@ function sujetPage(){
  const k=today();st.sjg=st.sjg||{};const dd=(st.sjg[k]&&st.sjg[k][s.k])||[];save();
  const Rc=s.R&&RC.find(r=>r.id===s.R),Se=SE[s.se];
  const more=[...s.S,...s.f].map(id=>byId[id]).filter(Boolean);
- $('sujet').innerHTML='<div class="sjh"><img src="images/sj/'+s.k+'.webp" alt=""><a class="sjb" href="#accueil" aria-label="Retour">'+IBACK+'</a><h1>'+esc(s.t)+'</h1></div><div class="wrap sjw">'+
+ $('sujet').innerHTML='<div class="sjh"><img src="images/sj/'+s.k+'.svg" alt=""><a class="sjb" href="#accueil" aria-label="Retour">'+IBACK+'</a><h1>'+esc(s.t)+'</h1></div><div class="wrap sjw">'+
  '<p class="muted" style="margin:0 0 4px">Votre programme, à suivre à votre rythme.</p>'+
  '<h2 class="sjt">Pourquoi ça m’arrive</h2>'+why.map((x,i)=>'<div class="why"><span>'+(i+1)+'</span><p>'+esc(x)+'</p></div>').join('')+
  '<h2 class="sjt">Ce que je peux faire</h2>'+dos.map((x,i)=>'<label class="gest2"><input type="checkbox" data-sjg="'+i+'"'+(dd.includes(i)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+
