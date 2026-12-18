@@ -563,6 +563,7 @@ const ICON={
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','Pour moi'],['explorer','Explorer'],['msuivi','Mon suivi']];
 const GROUPS={explorer:[['fiches','Fiches'],['ecouter','Écouter'],['cuisine','Cuisine'],['bouger','Bouger']],msuivi:[['suivi','Mon suivi'],['cycle','Mon cycle'],['hommes','Pour lui']]};
+const CYL=['fr','en'].includes(window.MAFO_LANG||'fr');if(!CYL)GROUPS.msuivi=GROUPS.msuivi.filter(x=>x[0]!=='cycle');
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 const groupOf=v=>['sujet','miniconsult','accompagnement'].includes(v)?'accueil':Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.accueil='<path d="M12 20s-7-4.2-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.8 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/>';ICON.explorer='<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';ICON.msuivi=ICON.suivi='<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
@@ -1080,7 +1081,7 @@ function cycle(){const D=cyData(),A=cyAlerts(D),ph=cyPhase(D),e=CY.d[cyS]||{},k=
  (A.length?'<div class="c2al" role="status"><b>À montrer à un professionnel de santé</b><ul>'+A.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>Ces signes ont souvent une cause bénigne, mais ils méritent un avis : médecin, gynécologue ou sage-femme.'+(A.some(x=>x.includes('toutes les heures'))?' <b>Si cela dure depuis plusieurs heures, ou si vous avez un malaise, appelez le 15 ou le 112.</b>':'')+'</p></div>':'')+
  '<h2 class="c2t">Mon calendrier</h2><section class="c2card">'+
  '<div class="c2mh"><button data-cym="-1" aria-label="Mois précédent">‹</button><b>'+esc(f1.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))+'</b><button data-cym="1" aria-label="Mois suivant"'+(cyM>=td.slice(0,7)?' disabled':'')+'>›</button></div>'+
- '<div class="c2g">'+['L','M','M','J','V','S','D'].map(x=>'<small aria-hidden="true">'+x+'</small>').join('')+cal+'</div>'+
+ '<div class="c2g">'+[0,1,2,3,4,5,6].map(i=>'<small aria-hidden="true">'+new Date(2024,0,1+i).toLocaleDateString('fr-FR',{weekday:'narrow'})+'</small>').join('')+cal+'</div>'+
  '<div class="c2lg"><span><i class="f1"></i>Léger</span><span><i class="f2"></i>Moyen</span><span><i class="f3"></i>Abondant</span>'+(pred.size?'<span><i class="pr"></i>Prévu</span>':'')+'</div>'+
  (cyS!==td||cyM!==td.slice(0,7)?'<button class="c2link" data-cyt="1">Revenir à aujourd’hui</button>':'')+
  '<div class="c2day"><h3>'+esc(fmtDay(cyS))+'</h3><div class="c2lab">Flux</div><div class="c2flow">'+CYF.map(x=>'<button data-cyf="'+x[0]+'" aria-pressed="'+(e.f===x[0])+'">'+(x[0]==='0'?'<span class="c2drops"><i></i></span>':drop(+x[0]))+'<span>'+x[1]+'</span></button>').join('')+'</div>'+
@@ -1725,9 +1726,10 @@ const SECOV=['squat','marcherapide','developpe','danse','rowing','chatvache','re
 const exImg=x=>'images/ex/'+x+(x==='ouverture'?'.svg':'.webp');
 const sjImg=k=>'images/sj/'+k+'.webp';
 const IBACK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function mcCard2(){if(!MC_ON)return'';return'<button class="mc2" data-go="miniconsult"><span class="mc2i"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h11a2 2 0 0 1 2 2v1l3-2v10l-3-2v1a2 2 0 0 1-2 2H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="mc2t"><small>En visio · 30 minutes · '+MC_PRIX+'</small><b>Parler à une naturopathe</b></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+mcLinks()}
+function mcCard2(){if(!MC_ON)return mcLinks();return'<button class="mc2" data-go="miniconsult"><span class="mc2i"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h11a2 2 0 0 1 2 2v1l3-2v10l-3-2v1a2 2 0 0 1-2 2H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="mc2t"><small>En visio · 30 minutes · '+MC_PRIX+'</small><b>Parler à une naturopathe</b></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+mcLinks()}
+const MSITE=(window.MAFO_LANG||'fr')==='fr'?'https://mussima.fr/':'https://mussima.fr/en/';
 const IEXT='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function mcLinks(){return'<div class="mc2l"><a href="https://mussima.fr/accompagnements.html#groupes" target="_blank" rel="noopener"><span><b>Sessions de groupe</b><small>Tarif sur devis</small></span>'+IEXT+'</a><a href="https://mussima.fr/accompagnements.html#ateliers" target="_blank" rel="noopener"><span><b>E-learning pour les entreprises</b><small>Tarif sur devis</small></span>'+IEXT+'</a></div>'}
+function mcLinks(){return'<div class="mc2l"><a href="'+MSITE+'accompagnements.html#groupes" target="_blank" rel="noopener"><span><b>Sessions de groupe</b><small>Tarif sur devis</small></span>'+IEXT+'</a><a href="'+MSITE+'accompagnements.html#ateliers" target="_blank" rel="noopener"><span><b>E-learning pour les entreprises</b><small>Tarif sur devis</small></span>'+IEXT+'</a></div>'}
 function home(){
  const k=today(),n=Math.floor(Date.now()/864e5),D=DOM[n%4],g=D.g[n%D.g.length],hh=new Date().getHours();
  $('hi').textContent=(hh<5||hh>=18)?'Bonsoir':'Bonjour';
@@ -1752,7 +1754,7 @@ function sujetPage(){
  '<p class="muted" style="margin:0 0 4px">Votre programme, à suivre à votre rythme.</p>'+
  '<h2 class="sjt">Pourquoi ça m’arrive</h2>'+why.map((x,i)=>'<div class="why"><span>'+(i+1)+'</span><p>'+esc(x)+'</p></div>').join('')+
  '<h2 class="sjt">Ce que je peux faire</h2>'+dos.map((x,i)=>'<label class="gest2"><input type="checkbox" data-sjg="'+i+'"'+(dd.includes(i)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+
- (s.cy?'<button class="btn alt" data-go="cycle" style="margin-top:4px">Ouvrir Mon cycle</button>':'')+
+ (s.cy&&CYL?'<button class="btn alt" data-go="cycle" style="margin-top:4px">Ouvrir Mon cycle</button>':'')+
  (Rc?'<h2 class="sjt">Dans mon assiette</h2><div class="rgrid">'+rcard(Rc)+'</div>':'')+
  (Se?'<h2 class="sjt">Pour mon corps</h2><button class="sec2" data-gs="'+s.se+'"><img src="'+exImg(SECOV[s.se])+'" alt=""><span><small>Séance · '+Math.round(secs(Se)/60)+' min</small><b>'+esc(Se.t)+'</b><em>Commencer la séance</em></span></button>':'')+
  '<h2 class="sjt">Pour aller plus loin</h2>'+more.map(card).join('')+
@@ -1767,11 +1769,11 @@ function suiviPage(){
  const vis=Object.keys(st.sjv||{}).filter(x=>SJB[x]);
  const fav=(st.fav||[]).map(id=>byId[id]).filter(Boolean);
  $('suivi').innerHTML='<p class="muted" style="margin:0 0 14px">Ce que vous avez fait pour vous. Pas de score, pas de bilan.</p>'+
- '<div class="stat3"><div><b>'+mv+'</b><span>séance'+(mv>1?'s':'')+' cette semaine</span></div><div><b>'+ge+'</b><span>geste'+(ge>1?'s':'')+' cette semaine</span></div><div><b>'+lus+'</b><span>fiche'+(lus>1?'s':'')+' lue'+(lus>1?'s':'')+'</span></div></div>'+
+ '<div class="stat3"><div><b>'+mv+'</b><span>'+(mv>1?'séances cette semaine':'séance cette semaine')+'</span></div><div><b>'+ge+'</b><span>'+(ge>1?'gestes cochés cette semaine':'geste coché cette semaine')+'</span></div><div><b>'+lus+'</b><span>'+(lus>1?'fiches consultées':'fiche consultée')+'</span></div></div>'+
  (vis.length?'<div class="qth" style="margin:18px 0 8px">Mes sujets</div><nav class="chips">'+vis.map(x=>'<a class="chip" href="#sujet-'+x+'">'+esc(SJB[x].t)+'</a>').join('')+'</nav>':'')+
  '<div style="margin-top:16px">'+bdCard()+'</div>'+
  '<div class="qth" style="margin:18px 0 8px">Mes favoris</div>'+(fav.length?fav.map(card).join(''):'<p class="muted">Touchez l’étoile ☆ d’une fiche pour la retrouver ici.</p>')+
- '<div class="lk2"><button data-go="cycle">Mon cycle</button><button data-go="hommes">Pour lui</button><button data-go="communaute">Agenda et lives</button><button data-go="conseils">Tous les conseils</button></div>'+
+ '<div class="lk2">'+(CYL?'<button data-go="cycle">Mon cycle</button>':'')+'<button data-go="hommes">Pour lui</button><button data-go="communaute">Agenda et lives</button><button data-go="conseils">Tous les conseils</button></div>'+
  '<div class="card mist" style="margin-top:16px"><div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
 }
 
@@ -1968,7 +1970,7 @@ function noContact(){if(CONTACT)return;
   el.remove()})}
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
 /* ---------- Navigation ---------- */
-const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat((window.MAFO_LANG||'fr')==='fr'?['cycle']:[]);
+const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat(['fr','en'].includes(window.MAFO_LANG||'fr')?['cycle']:[]);
 function show(){
  let h=location.hash.slice(1);if(h.startsWith('sujet-')){SJK=h.slice(6);h='sujet'}
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}

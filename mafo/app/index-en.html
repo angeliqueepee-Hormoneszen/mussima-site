@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>window.MAFO_LANG='en';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so','ar'];
+<script>var PREVIEW_NO_REDIRECT=/index-nv/.test(location.pathname)?0:1;window.MAFO_LANG='en';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so','ar'];
 (function(){if(window.MAFO_OFFLINE||/mafoplus=test2jours/i.test(location.search))return;var cur=window.MAFO_LANG,L=window.MAFO_LANGS,saved=null;try{saved=localStorage.getItem('mafo-lang')}catch(e){}
 var want=saved;if(!want&&cur==='fr'){var nl=(navigator.languages||[navigator.language||'fr']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0){want=c;break}}}
-if(want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
+if(PREVIEW_NO_REDIRECT&&want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mafo · Ménopause</title>
@@ -322,6 +322,160 @@ body{background:#6B1F31}
 .bdtoast button{margin-left:auto;align-self:flex-start;border:0;background:none;font-size:22px;color:var(--soft);min-width:44px;min-height:44px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.bdtoast{transition:opacity .2s;transform:translate(-50%,0)}}
 .mussig{display:block;width:min(130px,40%);height:auto;margin:2px auto 12px}
+
+/* ---- Nouvelle version ---- */
+.tabs{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:0 8px;border:0;border-radius:999px;background:rgba(53,14,28,.96);box-shadow:0 16px 34px -14px rgba(53,14,28,.65);max-width:600px;margin:0 auto}
+.tabs .in{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 0}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 8px;border-radius:999px;color:rgba(255,255,255,.82);font-size:14px;font-weight:800}
+.tab svg{width:22px;height:22px;flex:none}
+.tab[aria-current]{background:#D9A453;color:#3A0F1C}
+@media(max-width:360px){.tab{font-size:12.5px;gap:5px}}
+.app{padding-bottom:110px}
+.bgwax{display:none}
+body{background:var(--bg)}
+a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.hero2{background:var(--bg)!important;color:var(--ink)!important;padding:18px 20px 4px!important}
+.hero2::before,.hero2::after{display:none!important}
+.hero2 .logo2{display:block;width:46px;height:46px;object-fit:cover;object-position:top;border-radius:14px;margin:0 0 18px}
+.hero2 .hi{margin:0;font-weight:700;color:#9A3A4E}
+.hero2 h1{font-size:30px;line-height:1.15;margin:6px 0 8px;color:var(--g)}
+.hero2 .hs{margin:0;color:var(--soft)}
+.sjg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
+.sj{position:relative;display:block;aspect-ratio:1/0.92;border-radius:20px;overflow:hidden;background:#551827;text-decoration:none}
+.sj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,14,28,0) 35%,rgba(53,14,28,.88))}
+.sj span{position:absolute;left:12px;right:10px;bottom:11px;z-index:1;color:#fff;font:600 16px/1.2 Lora,Georgia,serif}
+.resume2{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--chip);color:var(--g);text-decoration:none;margin:4px 0 14px}
+.resume2 span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9A3A4E}.resume2 b{flex:1;font-family:Lora,Georgia,serif;font-size:17px}
+.mc2{display:flex;width:100%;gap:14px;align-items:center;padding:16px;border:0;border-radius:22px;background:linear-gradient(135deg,#551827,#8E3348);color:#fff;text-align:left;cursor:pointer;font:inherit;margin:4px 0 14px}
+.mc2i{flex:none;width:52px;height:52px;border-radius:50%;background:#D9A453;color:#3A0F1C;display:grid;place-items:center}
+.mc2t{flex:1}.mc2t small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F3D79A}.mc2t b{display:block;font:600 18px/1.25 Lora,Georgia,serif;margin-top:2px}
+.mc2l{display:grid;gap:8px;margin:-4px 0 14px}
+.mc2l a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--g);text-decoration:none}
+.mc2l span{flex:1}.mc2l b{display:block;font-size:15px}.mc2l small{display:block;color:var(--soft);font-size:13px}
+.tag2{margin:22px 10px 6px;text-align:center;font:italic 500 15px/1.5 Lora,Georgia,serif;color:var(--soft)}
+.sjh{position:relative;height:280px;overflow:hidden}
+.sjh img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.sjh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,14,28,.2),rgba(0,0,0,0) 40%,var(--bg))}
+.sjh h1{position:absolute;left:20px;right:20px;bottom:4px;z-index:1;margin:0;font-size:32px;color:var(--g)}
+.sjb{position:absolute;top:16px;left:16px;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);color:#551827;display:grid;place-items:center}
+.sjw{padding-top:4px}
+.sjt{font-size:21px;margin:22px 0 10px}
+.why{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+.why span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--chip);color:#9A3A4E;font-weight:800;display:grid;place-items:center}.why p{margin:0}
+.gest2{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;cursor:pointer}
+.gest2 input{flex:none;width:24px;height:24px;accent-color:#551827}
+.gest2:has(input:checked) span{color:var(--soft);text-decoration:line-through}
+.sec2{display:flex;width:100%;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.sec2 img{flex:none;width:96px;height:96px;border-radius:14px;object-fit:cover}
+.sec2 small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9A3A4E}.sec2 b{display:block;font:600 18px/1.25 Lora,Georgia,serif;color:var(--g);margin:2px 0 6px}.sec2 em{font-style:normal;font-weight:800;color:#B8843A}
+.qd{margin:20px 0 14px;padding:16px;border-radius:18px;background:var(--tb);color:var(--ink)}.qd b{color:var(--t)}.qd p{margin:4px 0 0}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat3 div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
+.stat3 b{display:block;font:700 30px/1 Lora,Georgia,serif;color:var(--g)}.stat3 span{display:block;font-size:13px;color:var(--soft);margin-top:6px;line-height:1.3}
+.lk2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.lk2 button{min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--g);font:700 15px inherit;font-family:inherit;cursor:pointer}
+.secov{display:block;width:calc(100% + 32px);margin:-16px -16px 14px;height:200px;object-fit:cover;border-radius:18px 18px 0 0}
+.exd summary{display:flex;align-items:center;gap:12px}.exth{flex:none;width:60px;height:60px;border-radius:12px;object-fit:cover}.exd summary>span:first-of-type{flex:1}
+.gsimg{display:block;width:100%;max-width:360px;aspect-ratio:1;object-fit:cover;border-radius:24px;margin:6px auto 10px}
+
+/* ---- Couleurs sobres : fond blanc, accents marron ---- */
+:root{--bg:light-dark(#FFFFFF,#1d1416);--card:light-dark(#FFFFFF,#2a1d20);--line:light-dark(#ECE5E2,#3d2b2f);--chip:light-dark(#F6F2F0,#3a2a2e);--mist:light-dark(#F6F2F0,#3a2428)}
+body{background:var(--bg)}
+.card{box-shadow:none}
+.tabs{background:#7A1F35;box-shadow:0 10px 24px -14px rgba(40,10,18,.55)}
+.tab[aria-current]{background:#FFFFFF;color:#7A1F35}
+.mc2{background:#F6B3A0;color:#5A1420}
+.mc2i{background:#FFFFFF;color:#7A1F35}
+.mc2t small{color:#7A2A35}
+.mc2l a{background:#F6B3A0;border-color:#F6B3A0;color:#5A1420}
+.mc2l small{color:#7A2A35}
+.sec2 em{color:#551827}
+.secov{border-bottom:0}
+.subnav{background:var(--chip);box-shadow:none}
+.subnav button{--k:#7A1F35;background:color-mix(in srgb,var(--k) 12%,#fff)!important;color:var(--k)!important}
+.subnav button[aria-pressed=true]{background:var(--k)!important;color:#fff!important;box-shadow:none}
+.subnav .k-fiches{--k:#7A2A63}.subnav .k-ecouter{--k:#2F6B7A}.subnav .k-cuisine{--k:#B5532A}.subnav .k-bouger{--k:#3F7A4A}
+.subnav .k-suivi{--k:#7A1F35}.subnav .k-cycle{--k:#B23A5A}.subnav .k-hommes{--k:#3D5A80}
+.resume2{background:var(--chip)}
+.qd{background:#FBF3EF}
+.flip .front{background:var(--card)}
+.flipico{color:#551827}
+.prof{border-top:1px solid var(--line)}
+.chip[aria-pressed=true]{background:#551827;border-color:#551827;color:#fff}
+.lgbtn{border-color:var(--line)}
+.qth{color:#551827}
+
+/* ---- Mon cycle, nouvelle version ---- */
+#v-cycle .wrap{padding-top:8px}
+.c2hero{text-align:center;padding:8px 4px 4px}
+.c2ring{display:block;width:180px;height:180px;margin:4px auto 6px}
+.c2rn{font:700 44px Lora,Georgia,serif;fill:#551827}.c2rl{font:700 12px 'Nunito Sans',sans-serif;fill:#8A7780;letter-spacing:.02em}
+.c2k{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9A3A4E}
+.c2hx h2{font-size:26px;margin:4px 0 6px;color:var(--g)}.c2hx p{margin:0 auto;max-width:30em;color:var(--soft)}
+.c2go{display:block;width:100%;min-height:54px;margin:16px 0 6px;border:0;border-radius:999px;background:#7A1F35;color:#fff;font:800 16px 'Nunito Sans',sans-serif;cursor:pointer}
+.c2go.alt{background:var(--chip);color:#7A1F35}
+.c2t{font-size:21px;margin:26px 0 10px}
+.c2card{display:block;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.c2mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.c2mh b{font:600 18px Lora,Georgia,serif;color:var(--g);text-transform:capitalize}
+.c2mh button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g);font-size:22px;cursor:pointer}
+.c2mh button[disabled]{opacity:.3;cursor:default}
+.c2g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.c2g small{font-size:12px;font-weight:800;color:#A8999E;padding:4px 0}
+.c2d{position:relative;aspect-ratio:1;border:0;border-radius:50%;background:none;color:var(--ink);font:600 15px 'Nunito Sans',sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.c2d span{display:grid;place-items:center;width:84%;height:84%;border-radius:50%}
+.c2d[disabled]{color:#C9BFC2;cursor:default}
+.c2d.f0 span{box-shadow:inset 0 0 0 2px #F2B8C4}
+.c2d.f1 span{background:#F8D3DB}.c2d.f2 span{background:#E58A9E;color:#fff}.c2d.f3 span{background:#B3263E;color:#fff}
+.c2d.pr span{box-shadow:inset 0 0 0 2px #E58A9E;border:0;background:repeating-linear-gradient(45deg,#fff 0 3px,#FBE7EB 3px 6px)}
+.c2d.td span{font-weight:800;color:#7A1F35;box-shadow:inset 0 0 0 2px #7A1F35}
+.c2d.td.f2 span,.c2d.td.f3 span{color:#fff}
+.c2d[aria-pressed=true]::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid #551827}
+.c2d i{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#7A1F35}
+.c2lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 2px;font-size:13px;color:var(--soft)}
+.c2lg span{display:flex;align-items:center;gap:6px}.c2lg i{width:12px;height:12px;border-radius:50%}
+.c2lg .f1{background:#F8D3DB}.c2lg .f2{background:#E58A9E}.c2lg .f3{background:#B3263E}.c2lg .pr{box-shadow:inset 0 0 0 2px #E58A9E}
+.c2link{display:block;margin:10px auto 0;border:0;background:none;color:#7A1F35;font:800 14px 'Nunito Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.c2day{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.c2day h3{font-size:18px;margin:0 0 10px;text-transform:capitalize}
+.c2lab{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9A3A4E;margin:12px 0 8px}
+.c2flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.c2flow button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:#B3263E;font:700 13px 'Nunito Sans',sans-serif;cursor:pointer}
+.c2flow button span:last-child{color:var(--ink)}
+.c2flow button[aria-pressed=true]{background:#FBE7EB;border-color:#B3263E}
+.c2drops{display:flex;gap:2px;height:18px;align-items:center}.c2drops svg{width:11px;height:15px}
+.c2drops i{width:7px;height:7px;border-radius:50%;background:#F2B8C4}
+.c2sg{display:flex;flex-wrap:wrap;gap:8px}
+.c2sg button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px 'Nunito Sans',sans-serif;cursor:pointer}
+.c2sg button[aria-pressed=true]{background:#551827;border-color:#551827;color:#fff}
+.c2bars{margin-top:16px}
+.c2b{display:grid;grid-template-columns:58px 1fr 40px;gap:10px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:8px}
+.c2b i{position:relative;height:12px;border-radius:99px;background:#F3ECEA;overflow:hidden}
+.c2b i b{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#7A1F35;z-index:1}
+.c2b i u{position:absolute;top:0;bottom:0;background:#EBDDD9}
+.c2b span:last-child{text-align:right;font-weight:800;color:var(--g)}
+.c2note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.c2info{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:14px}
+.c2empty{margin:0;color:var(--soft)}
+.c2sw{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.c2sw input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#7A1F35}
+.c2more{margin-top:14px}
+.c2more summary{cursor:pointer;font-weight:800;color:#7A1F35;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.c2more summary::after{content:"+";font-size:22px;line-height:1}.c2more[open] summary::after{content:"–"}
+.c2more summary::-webkit-details-marker{display:none}
+details.c2card.c2more{margin-top:0}
+.c2form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.c2form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--soft)}
+.c2form input{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;color:var(--ink);background:var(--card)}
+.c2ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+.c2ph button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:#7A1F35;font:700 12px/1.25 'Nunito Sans',sans-serif;text-align:center;cursor:pointer}
+.c2ph svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c2ph button[aria-pressed=true]{background:#7A1F35;border-color:#7A1F35;color:#fff}
+.c2tip{padding:12px 14px;border-radius:14px;background:var(--chip);margin-top:8px}.c2tip b{color:var(--g)}.c2tip p{margin:2px 0 0}
+.c2al{margin:16px 0;padding:16px;border-radius:20px;background:#FBF3EF;border:1px solid #F1DDD5}
+.c2al b{color:#9A3412}.c2al ul{margin:8px 0;padding-left:20px}.c2al p{margin:6px 0 0;font-size:14px}
+.c2card h3{font-size:16px;margin:14px 0 4px}
 </style>
 </head>
 <body>
@@ -330,13 +484,10 @@ body{background:#6B1F31}
 <nav class="subnav" id="subnav" aria-label="Sections" hidden></nav>
 
 <section class="view" id="v-accueil">
- <header class="hero wx">
+ <header class="hero wx hero2">
   <button class="lgbtn" id="lgbtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue · Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="lgcur">FR</span></button>
   <div class="lgm" id="lgm" hidden><button data-lang="fr" lang="fr">Français</button><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt">Português</button><button data-lang="es" lang="es">Español</button><button data-lang="sw" lang="sw">Kiswahili</button><button data-lang="ha" lang="ha">Hausa</button><button data-lang="mg" lang="mg">Malagasy</button><button data-lang="am" lang="am">አማርኛ</button><button data-lang="so" lang="so">Soomaali</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button></div>
-  <img class="logo" src="images/mafo-logo.webp" alt="Mafo" width="489" height="700">
-  <div class="hsheet"><h1>Understanding what is happening inside you</h1>
-  <p>Your transition</p></div>
-  <div class="sp"></div>
+  <img class="logo2" src="images/mafo-logo.webp" alt="Mafo" width="489" height="700"><p class="hi" id="hi">Good morning</p><h1>What is bothering you right now?</h1><p class="hs">Tap a topic: you get answers straight away.</p>
  </header>
  <div class="wrap" id="home"></div>
 </section>
@@ -369,6 +520,9 @@ body{background:#6B1F31}
 <section class="view" id="v-communaute"><div class="wrap" id="communaute"></div></section>
 
 <section class="view" id="v-conseils"><div class="wrap" id="conseils"></div></section>
+
+<section class="view" id="v-suivi"><div class="wrap" id="suivi"></div></section>
+<section class="view" id="v-sujet"><div id="sujet"></div></section>
 
 <p class="note wrap" style="margin-top:0">This content informs and supports you. It is not a substitute for the advice of a doctor or midwife, especially if you are taking a treatment or have a history of hormone-dependent cancer.</p>
 </div>
@@ -407,14 +561,12 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Home'],['journal','My tracking'],['savoirs','Learn'],['vitalite','Vitality'],['communaute','Community'],['hommes','For him']];
-const GROUPS={savoirs:[['fiches','Cards'],['ecouter','Listen'],['conseils','Tips']],vitalite:[['cuisine','Cooking'],['bouger','Move']]};
-/* onglet Cycle : en français seulement pour l'instant */
-/* Mafo Renaissance retiré (déc. 2026) : plus d'onglet « Mon suivi » ; « Mon cycle » reste en français */
-if((window.MAFO_LANG||'fr')==='fr'){TABS[1]=['cycle','Mon cycle']}else{TABS.splice(1,1)}
+const TABS=[['accueil','For me'],['explorer','Explore'],['msuivi','My log']];
+const GROUPS={explorer:[['fiches','Cards'],['ecouter','Listen'],['cuisine','Cooking'],['bouger','Move']],msuivi:[['suivi','My log'],['cycle','My cycle'],['hommes','For him']]};
+const CYL=['fr','en'].includes(window.MAFO_LANG||'fr');if(!CYL)GROUPS.msuivi=GROUPS.msuivi.filter(x=>x[0]!=='cycle');
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
-const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
-ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
+const groupOf=v=>['sujet','miniconsult','accompagnement'].includes(v)?'accueil':Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
+ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.accueil='<path d="M12 20s-7-4.2-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.8 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/>';ICON.explorer='<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';ICON.msuivi=ICON.suivi='<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -623,7 +775,7 @@ const QCYC=[['reg','Règles régulières'],['irr','Règles irrégulières ou esp
 const QHORM=[['hyst','Ablation de l’utérus (hystérectomie)'],['ova','Ablation des ovaires'],['contra','Contraception hormonale ou stérilet hormonal'],['ths','Traitement hormonal de la ménopause']];
 const QANT=[['cancer','Cancer du sein, de l’utérus ou de l’ovaire (vous-même)'],['fam','Cancer du sein ou de l’ovaire chez votre mère ou votre sœur'],['throm','Phlébite, embolie ou AVC'],['foie','Maladie du foie'],['thyr','Problème de thyroïde'],['diab','Diabète'],['hta','Hypertension'],['endo','Endométriose ou fibromes'],['aura','Migraines avec aura'],['epi','Épilepsie']];
 const QMED=[['anticoag','Anticoagulant ou antiagrégant (médicament qui fluidifie le sang)'],['antidep','Antidépresseur ou anxiolytique'],['mthyr','Traitement de la thyroïde'],['mhta','Traitement de la tension'],['mdiab','Traitement du diabète'],['autre','Autre traitement régulier']];
-const QLIFE=[['cafe','Café',[['0','Pas de café'],['1','1 à 2 tasses par jour'],['2','3 tasses ou plus par jour']]],['alc','Alcohol',[['0','Jamais'],['1','De temps en temps'],['2','Plusieurs fois par semaine']]],['tab','Tabac',[['0','Non'],['1','Oui']]],['act','Physical activity',[['0','Rarement'],['1','1 à 2 fois par semaine'],['2','3 fois ou plus par semaine']]],['som','Sleep',[['0','Moins de 6 heures'],['1','6 à 7 heures'],['2','Plus de 7 heures']]],['str','Niveau de stress',[['0','Faible'],['1','Moyen'],['2','Élevé']]]];
+const QLIFE=[['cafe','Café',[['0','Pas de café'],['1','1 à 2 tasses par jour'],['2','3 tasses ou plus par jour']]],['alc','Alcohol',[['0','Jamais'],['1','De temps en temps'],['2','Plusieurs fois par semaine']]],['tab','Tabac',[['0','Non'],['1','Oui']]],['act','Physical activity',[['0','Rarement'],['1','1 à 2 fois par semaine'],['2','3 fois ou plus par semaine']]],['som','Sleep',[['0','Moins de 6 heures'],['1','6 à 7 heures'],['2','Plus de 7 heures']]],['str','Niveau de stress',[['0','Faible'],['1','Medium'],['2','Élevé']]]];
 const QPREF=[['pl','Accepteriez-vous des conseils de plantes en infusion ?'],['he','Accepteriez-vous des conseils d’huiles essentielles ?']];
 const qf=()=>{const q=T.q||{},a=q.ant||[],m=q.med||[];return{phyto:a.includes('cancer'),he:a.includes('cancer')||a.includes('epi')||q.he==='0',plante:q.pl==='0',anticoag:m.includes('anticoag'),soja:a.includes('thyr')||m.includes('mthyr'),meds:m.length>0}};
 function tipTxt(x){if(typeof x==='string')return x;const f=qf(),tg=x[1].split(',');if(tg.some(t=>f[t]))return x[2];return x[0]+((tg.includes('plante')||tg.includes('he'))&&f.meds?PMED:'')}
@@ -861,8 +1013,8 @@ function conseils(){
 /* ---------- Cycle menstruel (français pour l'instant, comme le parcours) · données dans st.cy, sur le téléphone seulement ---------- */
 const CY=st.cy=Object.assign({d:{},h:0},st.cy||{});
 let cyS=today(),cyM=today().slice(0,7),cyP=null,cyDel=false,cyMsg='';
-const CYF=[['0','Petites traces'],['1','Léger'],['2','Moyen'],['3','Abondant']];
-const CYX=[['dou','Douleurs'],['cai','Gros caillots'],['hr','Protection changée toutes les heures'],['rap','Saignement après un rapport'],['sei','Seins sensibles'],['hum','Humeur à fleur de peau'],['bal','Ventre gonflé'],['fat','Fatigue']];
+const CYF=[['0','Spotting'],['1','Light'],['2','Medium'],['3','Heavy']];
+const CYX=[['dou','Pain'],['cai','Large clots'],['hr','Protection changed every hour'],['rap','Bleeding after sex'],['sei','Tender breasts'],['hum','Mood on edge'],['bal','Bloated belly'],['fat','Tiredness']];
 const CYB=k=>CY.d[k]&&CY.d[k].f!=null&&+CY.d[k].f>=1;
 /* règles = jours de saignement (hors petites traces) séparés d'un jour au plus */
 function cyPer(){const P=[];Object.keys(CY.d).filter(CYB).sort().forEach(k=>{const l=P[P.length-1];if(l&&dd(l.e,k)<=2)l.e=k;else P.push({s:k,e:k})});return P.map(p=>Object.assign(p,{n:dd(p.s,p.e)+1}))}
@@ -873,19 +1025,19 @@ function cyData(){const P=cyPer(),C=P.slice(1).map((p,i)=>({s:P[i].s,n:dd(P[i].s
  return{P,C,L,R,day,av,vary,reg,on:!!(L&&dd(L.e,today())<=1&&CYB(L.e))}}
 function cyPhase(D){if(D.on)return'r';if(!D.reg)return null;const o=D.av-13;return D.day<o-2?'f':D.day<=o+2?'o':'l'}
 const PH4={
- r:{t:'Les règles',j:'Jours 1 à 5 environ',d:'Œstrogènes et progestérone sont au plus bas. La muqueuse de l’utérus se détache : c’est le premier jour du cycle.',a:[['Dans l’assiette','Du fer à chaque repas : lentilles, niébé, feuilles vertes, poisson ou viande, avec un fruit riche en vitamine C. Gardez le thé et le café loin des repas, ils freinent l’absorption du fer.'],['Côté mouvement','Marche douce, étirements, respiration. Bouger un peu soulage souvent les douleurs.'],['Côté repos','Une bouillotte sur le bas du ventre et un coucher plus tôt.']]},
- f:{t:'Avant l’ovulation',j:'Après les règles',d:'Un follicule mûrit dans l’ovaire et les œstrogènes remontent. L’énergie et l’humeur suivent souvent. C’est cette phase qui raccourcit ou s’allonge à la périménopause.',a:[['Dans l’assiette','Protéines à chaque repas, légumes de saison et céréales complètes : fonio, mil, riz complet.'],['Côté mouvement','Un bon moment pour le renforcement musculaire, précieux pour vos os.'],['Côté repos','Profitez de l’élan sans remplir tout l’agenda : gardez une vraie pause par jour.']]},
- o:{t:'Autour de l’ovulation',j:'Environ 14 jours avant les règles suivantes',d:'L’ovaire libère un ovule. Les pertes deviennent souvent plus claires et plus glissantes. À la périménopause, certains cycles se passent sans ovulation.',a:[['Dans l’assiette','Couleurs et fibres : feuilles vertes, gombo, papaye, légumineuses. Buvez suffisamment.'],['Côté mouvement','Danse, marche rapide, séance complète : suivez votre envie.'],['Côté repos','Gardez des heures de coucher régulières, même si vous vous sentez en forme.']]},
- l:{t:'Avant les règles',j:'Les deux dernières semaines',d:'La progestérone prend le relais, puis chute. Seins sensibles, ventre gonflé, irritabilité, sommeil plus léger : ces signes peuvent s’accentuer à la périménopause.',a:[['Dans l’assiette','Repas réguliers et rassasiants, moins de sel, d’alcool et de café. Une poignée de noix ou d’amandes si une fringale arrive.'],['Côté mouvement','Marche, yoga, natation : l’activité régulière aide l’humeur et le sommeil.'],['Côté repos','Chambre fraîche, écrans coupés plus tôt, et le droit de dire non.']]}};
+ r:{t:'The period',j:'Days 1 to 5 or so',d:'Oestrogen and progesterone are at their lowest. The lining of the womb comes away: this is day one of the cycle.',a:[['On your plate','Iron at every meal: lentils, cowpeas, leafy greens, fish or meat, with a fruit rich in vitamin C. Keep tea and coffee away from meals, as they reduce iron absorption.'],['Movement','Gentle walking, stretching, breathing. Moving a little often eases the pain.'],['Rest','A hot water bottle on your lower belly and an earlier bedtime.']]},
+ f:{t:'Before ovulation',j:'After the period',d:'A follicle matures in the ovary and oestrogen rises again. Energy and mood often follow. This is the phase that gets shorter or longer during perimenopause.',a:[['On your plate','Protein at every meal, seasonal vegetables and whole grains: fonio, millet, brown rice.'],['Movement','A good time for strength training, which is precious for your bones.'],['Rest','Make the most of the energy without filling your whole diary: keep one real break a day.']]},
+ o:{t:'Around ovulation',j:'About 14 days before the next period',d:'The ovary releases an egg. Discharge often becomes clearer and more slippery. During perimenopause, some cycles happen without ovulation.',a:[['On your plate','Colour and fibre: leafy greens, okra, papaya, pulses. Drink enough.'],['Movement','Dancing, brisk walking, a full session: follow what you feel like.'],['Rest','Keep regular bedtimes, even if you feel full of energy.']]},
+ l:{t:'Before the period',j:'The last two weeks',d:'Progesterone takes over, then falls. Tender breasts, bloating, irritability, lighter sleep: these signs can become stronger during perimenopause.',a:[['On your plate','Regular, filling meals, less salt, alcohol and coffee. A handful of nuts or almonds if a craving hits.'],['Movement','Walking, yoga, swimming: regular activity helps mood and sleep.'],['Rest','A cool bedroom, screens off earlier, and the right to say no.']]}};
 function cyAlerts(D){const A=[],rec=k=>dd(k,today())<=90,ks=Object.keys(CY.d).filter(rec),x=c=>ks.some(k=>(CY.d[k].x||[]).includes(c)),pr=D.P.filter(p=>rec(p.e));
  const back=D.C.filter(c=>c.n>=365).length>0&&D.P.some((p,i)=>i&&rec(p.e)&&dd(D.P[i-1].s,p.s)>=365);
- if(back)A.push('Vous avez saigné après 12 mois ou plus sans règles.');
- if(x('hr'))A.push('Vous avez dû changer de protection toutes les heures.');
- if(x('cai'))A.push('Vous avez noté de gros caillots.');
- if(x('rap'))A.push('Vous avez saigné après un rapport.');
- if(pr.some(p=>p.n>7))A.push('Vos règles ont duré plus de 7 jours.');
- if(D.C.some(c=>c.n<21&&rec(addK(c.s,c.n))))A.push('Deux saignements sont espacés de moins de 3 semaines.');
- if(ks.some(k=>CY.d[k].f==='0'&&!D.P.some(p=>dd(p.s,k)>=-2&&dd(p.e,k)<=2)))A.push('Vous avez noté des petites traces entre les règles.');
+ if(back)A.push('You bled after 12 months or more without a period.');
+ if(x('hr'))A.push('You had to change your protection every hour.');
+ if(x('cai'))A.push('You noted large clots.');
+ if(x('rap'))A.push('You bled after sex.');
+ if(pr.some(p=>p.n>7))A.push('Your period lasted more than 7 days.');
+ if(D.C.some(c=>c.n<21&&rec(addK(c.s,c.n))))A.push('Two bleeds are less than 3 weeks apart.');
+ if(ks.some(k=>CY.d[k].f==='0'&&!D.P.some(p=>dd(p.s,k)>=-2&&dd(p.e,k)<=2)))A.push('You noted spotting between periods.');
  return A}
 function cySvg(per){const W=320,H=96,X=i=>8+i*(W-16)/56,pt=a=>a.map((y,i)=>(i?'L':'M')+X(i*56/(a.length-1)).toFixed(1)+' '+(H-10-y*(H-22)).toFixed(1)).join(' ');
  const sm=(g)=>Array.from({length:113},(x,i)=>Math.min(1,g(i/2))),b=(t,c,w)=>Math.exp(-((t-c)**2)/(2*w*w));
@@ -894,41 +1046,73 @@ function cySvg(per){const W=320,H=96,X=i=>8+i*(W-16)/56,pt=a=>a.map((y,i)=>(i?'L
  return'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" aria-hidden="true">'+(per?[0,21,55]:[0,28,55.5]).map(d=>'<rect x="'+X(d)+'" y="'+(H-8)+'" width="'+(d>50?6:22)+'" height="5" rx="2.5" fill="#B3263E"/>').join('')+'<path d="'+pt(sm(E))+'" fill="none" stroke="var(--t)" stroke-width="2.6" stroke-linejoin="round"/><path d="'+pt(sm(G))+'" fill="none" stroke="var(--o)" stroke-width="2.6" stroke-dasharray="5 4" stroke-linejoin="round"/></svg>'}
 function cyCal(){const[y,m]=cyM.split('-').map(Number),f=new Date(y,m-1,1),n=new Date(y,m,0).getDate(),o=(f.getDay()+6)%7,t=today();let h='';
  for(let i=0;i<o;i++)h+='<span></span>';
- for(let d=1;d<=n;d++){const k=cyM+'-'+String(d).padStart(2,'0'),e=CY.d[k],fl=e&&e.f!=null?e.f:'',lab=fmtDay(k)+(fl!==''?', '+CYF[+fl][1].toLowerCase():'')+(e&&e.x&&e.x.length?', signes notés':'');
+ for(let d=1;d<=n;d++){const k=cyM+'-'+String(d).padStart(2,'0'),e=CY.d[k],fl=e&&e.f!=null?e.f:'',lab=fmtDay(k)+(fl!==''?', '+CYF[+fl][1].toLowerCase():'')+(e&&e.x&&e.x.length?', signs noted':'');
   h+='<button class="cyd'+(fl!==''?' f'+fl:'')+(k===t?' td':'')+'" data-cyd="'+k+'" aria-pressed="'+(k===cyS)+'" aria-label="'+esc(lab)+'"'+(k>t?' disabled':'')+'>'+d+(e&&e.x&&e.x.length?'<i></i>':'')+'</button>'}
- return'<div class="day"><button data-cym="-1" aria-label="Mois précédent">‹</button><b>'+esc(f.toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'</b><button data-cym="1" aria-label="Mois suivant"'+(cyM>=t.slice(0,7)?' disabled style="opacity:.35"':'')+'>›</button></div><div class="cyg">'+['L','M','M','J','V','S','D'].map(x=>'<small aria-hidden="true">'+x+'</small>').join('')+h+'</div>'}
+ return'<div class="day"><button data-cym="-1" aria-label="Mois précédent">‹</button><b>'+esc(f.toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'</b><button data-cym="1" aria-label="Next month"'+(cyM>=t.slice(0,7)?' disabled style="opacity:.35"':'')+'>›</button></div><div class="cyg">'+['L','M','M','J','V','S','D'].map(x=>'<small aria-hidden="true">'+x+'</small>').join('')+h+'</div>'}
 function cycle(){const D=cyData(),A=cyAlerts(D),ph=cyPhase(D),e=CY.d[cyS]||{},k=cyP||ph||'r',F=PH4[k],R=D.R,mx=Math.max(35,...R.map(c=>c.n));
- const big=!D.L?'<h2>Notez vos premières règles</h2><p style="margin:0">Touchez un jour du calendrier, puis choisissez le flux. Pour aller plus vite, ajoutez aussi vos règles passées.</p>':
-  '<h2 style="font-size:30px">'+(D.on?'Règles · jour '+D.day:D.day>=365?'12 mois sans règles':'Jour '+D.day+' du cycle')+'</h2><p style="margin:0">'+(D.on?'Prenez soin de vous aujourd’hui.':D.day>=365?(CY.h?'Votre contraception peut masquer l’arrêt naturel des règles. Faites le point avec un médecin ou une sage-femme.':'Sans contraception hormonale, c’est le repère de la ménopause. Parlez-en à un professionnel de santé. À partir de maintenant, tout saignement doit vous amener à consulter.'):
-   D.day>=60?'Plus de 60 jours depuis vos dernières règles. C’est fréquent quand la transition avance. Si une grossesse est possible, faites un test.':
-   ph?esc(PH4[ph].t)+' (estimation). '+(D.day>D.av?'Vos règles étaient attendues vers le ':'Prochaines règles vers le ')+esc(kd(addK(D.L.s,D.av)).toLocaleDateString('en-GB',{day:'numeric',month:'long'}))+'.':CY.h?'Avec une contraception hormonale, Mafo n’estime pas les phases.':D.C.length<2?'Notez encore quelques cycles : Mafo pourra alors estimer vos phases si elles sont régulières.':'Vos cycles varient : Mafo ne peut pas estimer vos phases. Fiez-vous à ce que vous ressentez.')+'</p>';
- $('cycle').innerHTML='<h2 style="font-size:28px;margin:4px 0 12px">Mon cycle</h2><div class="card prof"><div class="k">Aujourd’hui</div>'+big+'</div>'+
- (A.length?'<div class="card cyal" role="status"><h2 style="font-size:19px">À montrer à un professionnel de santé</h2><ul class="cl">'+A.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p style="margin:8px 0 0">Ces signes ont souvent une cause bénigne, mais ils méritent un avis : médecin, gynécologue ou sage-femme.'+(A.some(x=>x.includes('toutes les heures'))?' <b>Si cela dure depuis plusieurs heures, ou si vous avez un malaise, appelez le 15 ou le 112, ou les urgences de votre pays.</b>':'')+'</p></div>':'')+
- '<div class="card">'+cyCal()+'<div class="cyl"><span><i class="f0"></i>Traces</span><span><i class="f1"></i>Léger</span><span><i class="f2"></i>Moyen</span><span><i class="f3"></i>Abondant</span></div>'+
- (cyS!==today()||cyM!==today().slice(0,7)?'<button class="btn alt" data-cyt="1" style="margin-top:12px">Revenir à aujourd’hui</button>':'')+'<h3 style="margin:16px 0 8px">'+esc(fmtDay(cyS))+'</h3><div class="qth">Flux</div><div class="row" style="gap:8px;margin:6px 0 12px">'+CYF.map(x=>'<button class="chip" data-cyf="'+x[0]+'" aria-pressed="'+(e.f===x[0])+'">'+x[1]+'</button>').join('')+'</div><div class="qth">Signes</div><div class="row" style="gap:8px;margin-top:6px">'+CYX.map(x=>'<button class="chip" data-cyx="'+x[0]+'" aria-pressed="'+!!(e.x&&e.x.includes(x[0]))+'">'+x[1]+'</button>').join('')+'</div></div>'+
- '<details class="card cyp"'+(D.P.length<2?' open':'')+'><summary>Ajouter des règles passées</summary><p class="muted" style="margin:8px 0 0">Deux ou trois suffisent pour commencer. Une date approximative convient.</p><label class="fl">Premier jour<input type="date" id="cy-s" max="'+today()+'"></label><label class="fl">Nombre de jours<input type="number" id="cy-n" min="1" max="15" value="5" inputmode="numeric"></label><button class="btn alt" id="cy-a" style="margin-top:12px">Ajouter</button><p class="saved" id="cy-m" role="status">'+esc(cyMsg)+'</p></details>'+
- '<div class="card"><h2>Ce que montrent vos cycles</h2>'+(R.length?'<p class="muted" style="margin:0 0 10px">'+(R.length>1?R.every(c=>c.n===R[0].n)?R[0].n+' jours à chaque cycle.':'Entre '+Math.min(...R.map(c=>c.n))+' et '+Math.max(...R.map(c=>c.n))+' jours, '+D.av+' en moyenne.':'Un premier cycle complet.')+'</p>'+R.map(c=>'<div class="cyb"><span>'+esc(kd(c.s).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span><i><b style="width:'+Math.round(c.n/mx*100)+'%"></b></i><span>'+c.n+' j</span></div>').join('')+
-  (!CY.h&&D.vary>=2?'<p style="margin:12px 0 0">La durée de vos cycles change de 7 jours ou plus, à plusieurs reprises. C’est l’un des repères que les médecins utilisent pour décrire le début de la transition vers la ménopause. Ce n’est pas un diagnostic : d’autres causes existent.</p>':''):'<p class="muted" style="margin:0">Dès que deux règles sont notées, la durée de vos cycles s’affiche ici.</p>')+
-  '<label class="gest" style="margin-top:12px"><input type="checkbox" id="cy-h"'+(CY.h?' checked':'')+'><span>Je prends une contraception hormonale (pilule, implant, stérilet hormonal…)</span></label></div>'+
- '<div class="card"><h2>Conseils selon la phase</h2><p class="muted" style="margin:0 0 10px">'+(ph?'Votre phase du moment est déjà choisie.':'Choisissez la phase qui ressemble à ce que vous vivez.')+'</p><div class="row" style="gap:8px;margin-bottom:12px">'+Object.keys(PH4).map(x=>'<button class="chip" data-cyh="'+x+'" aria-pressed="'+(x===k)+'">'+esc(PH4[x].t)+'</button>').join('')+'</div><div class="qth">'+esc(F.j)+'</div><p style="margin:4px 0 12px">'+esc(F.d)+'</p>'+F.a.map(a=>'<h3 style="margin:10px 0 2px">'+esc(a[0])+'</h3><p style="margin:0">'+esc(a[1])+'</p>').join('')+'<p class="muted" style="font-size:14px;margin:14px 0 0">Ce sont des conseils de confort. La recherche n’a pas montré qu’il faille manger ou bouger autrement à chaque phase : votre énergie reste le meilleur guide.</p></div>'+
- '<div class="card"><h2>Comprendre ce qui change</h2><h3 style="margin:8px 0 4px">Un cycle régulier</h3>'+cySvg(0)+'<h3 style="margin:14px 0 4px">À la périménopause</h3>'+cySvg(1)+'<div class="cyl"><span><i style="background:var(--t)"></i>Œstrogènes</span><span><i style="background:var(--o)"></i>Progestérone</span><span><i style="background:#B3263E"></i>Règles</span></div><p class="muted" style="font-size:13px;margin:4px 0 12px">Schéma simplifié sur deux mois. Chaque femme a le sien.</p><ul class="cl"><li>L’ovulation devient irrégulière. Sans ovulation, l’ovaire produit très peu de progestérone.</li><li>Les cycles raccourcissent souvent d’abord, puis s’espacent.</li><li>Les règles peuvent devenir plus abondantes, ou au contraire plus légères.</li><li>Certaines femmes ne voient presque aucun changement avant leurs dernières règles.</li></ul><p style="margin:12px 0 0"><b>Une grossesse reste possible.</b> Ne vous servez pas de ce calendrier comme contraception. Sans contraception hormonale, on conseille en général de la garder jusqu’à 12 mois sans règles après 50 ans, et 24 mois avant 50 ans.</p></div>'+
+ const pl=D.P.slice(-6).map(p=>p.n),pav=pl.length?Math.round(pl.reduce((a,b)=>a+b,0)/pl.length):5;
+ const nx=D.L&&D.av&&D.reg?addK(D.L.s,D.av):null,pred=new Set();if(nx&&!D.on)for(let i=0;i<Math.max(3,pav);i++)pred.add(addK(nx,i));
+ const fdt=x=>kd(x).toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+ /* anneau du jour */
+ const C=2*Math.PI*62,tot=D.av||28,fr=D.L?Math.min(1,D.day/tot):0,pf=Math.min(1,pav/tot);
+ const ang=fr*360-90,mxp=80+62*Math.cos(ang*Math.PI/180),myp=80+62*Math.sin(ang*Math.PI/180);
+ const ring='<svg class="c2ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="62" fill="none" stroke="#F3ECEA" stroke-width="14"/>'+
+  (D.L?'<circle cx="80" cy="80" r="62" fill="none" stroke="'+(D.on?'#B3263E':'#7A1F35')+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+Math.max(1,C*fr).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 80 80)"/>'+
+  '<circle cx="80" cy="80" r="62" fill="none" stroke="#E58A9E" stroke-width="14" stroke-dasharray="'+(C*Math.min(pf,fr)).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 80 80)"/>'+
+  '<circle cx="'+mxp.toFixed(1)+'" cy="'+myp.toFixed(1)+'" r="10" fill="#fff" stroke="'+(D.on?'#B3263E':'#7A1F35')+'" stroke-width="4"/>':'')+
+  '<text x="80" y="'+(D.L?74:86)+'" text-anchor="middle" class="c2rn">'+(D.L?(D.day>=365?'12+':D.day):'–')+'</text>'+(D.L?'<text x="80" y="100" text-anchor="middle" class="c2rl">'+(D.day>=365?'mois':D.on?'day of period':'day of cycle')+'</text>':'')+'</svg>';
+ const title=!D.L?'Log your first period':D.on?'Period in progress':D.day>=365?'12 months without a period':ph?PH4[ph].t:'Cycle in progress';
+ const sub=!D.L?'Tap “My period started” on the first day, or add your past periods further down.':
+  D.on?'Take care of yourself today. Log your flow each day, it only takes a second.':
+  D.day>=365?(CY.h?'Your contraception may hide the natural end of your periods. Talk it over with a doctor or a midwife.':'Without hormonal contraception, this is the marker of menopause. Any new bleeding should lead you to see a doctor.'):
+  D.day>=60?'More than 60 days since your last period: this is common as the transition progresses. If pregnancy is possible, take a test.':
+  nx?(D.day>D.av?'Your period was expected around '+fdt(nx)+'. A late period is common at this stage.':'Next period expected around '+fdt(nx)+'.'):
+  CY.h?'With hormonal contraception, Mafo does not estimate the phases.':D.C.length<2?'Log a few more cycles: Mafo will then be able to estimate your next period.':'Your cycles vary: Mafo does not make a prediction. Trust what you feel.';
+ /* calendrier */
+ const [y,m]=cyM.split('-').map(Number),f1=new Date(y,m-1,1),nd=new Date(y,m,0).getDate(),o=(f1.getDay()+6)%7,td=today();
+ let cal='';for(let i=0;i<o;i++)cal+='<span></span>';
+ for(let d=1;d<=nd;d++){const q=cyM+'-'+String(d).padStart(2,'0'),en=CY.d[q],fl=en&&en.f!=null?en.f:'',sg=en&&en.x&&en.x.length,lab=fmtDay(q)+(fl!==''?', '+CYF[+fl][1].toLowerCase():'')+(sg?', signs noted':'')+(pred.has(q)?', period expected':'');
+  cal+='<button class="c2d'+(fl!==''?' f'+fl:'')+(q===td?' td':'')+(pred.has(q)&&fl===''?' pr':'')+'" data-cyd="'+q+'" aria-pressed="'+(q===cyS)+'" aria-label="'+esc(lab)+'"'+(q>td?' disabled':'')+'><span>'+d+'</span>'+(sg?'<i></i>':'')+'</button>'}
+ const drop=n=>'<span class="c2drops">'+Array.from({length:Math.max(1,n)},()=>'<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c3 4 5 6.6 5 9a5 5 0 0 1-10 0c0-2.4 2-5 5-9z" fill="currentColor"/></svg>').join('')+'</span>';
+ const PI={r:'<path d="M12 3c3.6 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.4-6.4 6-11z"/>',f:'<path d="M12 20v-8M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.4-5-6-5 0 3 2.4 5 6 5z"/>',o:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',l:'<path d="M16 4a8 8 0 1 0 4 14A9.5 9.5 0 0 1 16 4z"/>'};
+ $('cycle').innerHTML=
+ '<section class="c2hero">'+ring+'<div class="c2hx"><span class="c2k">Today · '+esc(fmtDay(td))+'</span><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+
+ (D.on?'<button class="c2go alt" data-cyt="1">Log today’s flow</button>':'<button class="c2go" data-cyq="1">My period started today</button>')+'</section>'+
+ (A.length?'<div class="c2al" role="status"><b>To show a health professional</b><ul>'+A.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>These signs often have a harmless cause, but they deserve a medical opinion: doctor, gynaecologist or midwife.'+(A.some(x=>x.includes('every hour'))?' <b>If this has lasted several hours, or if you feel faint, call your local emergency number.</b>':'')+'</p></div>':'')+
+ '<h2 class="c2t">My calendar</h2><section class="c2card">'+
+ '<div class="c2mh"><button data-cym="-1" aria-label="Mois précédent">‹</button><b>'+esc(f1.toLocaleDateString('en-GB',{month:'long',year:'numeric'}))+'</b><button data-cym="1" aria-label="Next month"'+(cyM>=td.slice(0,7)?' disabled':'')+'>›</button></div>'+
+ '<div class="c2g">'+[0,1,2,3,4,5,6].map(i=>'<small aria-hidden="true">'+new Date(2024,0,1+i).toLocaleDateString('en-GB',{weekday:'narrow'})+'</small>').join('')+cal+'</div>'+
+ '<div class="c2lg"><span><i class="f1"></i>Light</span><span><i class="f2"></i>Medium</span><span><i class="f3"></i>Heavy</span>'+(pred.size?'<span><i class="pr"></i>Expected</span>':'')+'</div>'+
+ (cyS!==td||cyM!==td.slice(0,7)?'<button class="c2link" data-cyt="1">Back to today</button>':'')+
+ '<div class="c2day"><h3>'+esc(fmtDay(cyS))+'</h3><div class="c2lab">Flow</div><div class="c2flow">'+CYF.map(x=>'<button data-cyf="'+x[0]+'" aria-pressed="'+(e.f===x[0])+'">'+(x[0]==='0'?'<span class="c2drops"><i></i></span>':drop(+x[0]))+'<span>'+x[1]+'</span></button>').join('')+'</div>'+
+ '<div class="c2lab">Signs</div><div class="c2sg">'+CYX.map(x=>'<button data-cyx="'+x[0]+'" aria-pressed="'+!!(e.x&&e.x.includes(x[0]))+'">'+x[1]+'</button>').join('')+'</div></div></section>'+
+ '<h2 class="c2t">My cycles</h2><section class="c2card">'+(R.length?'<div class="stat3"><div><b>'+(D.av||'–')+'</b><span>days per cycle on average</span></div><div><b>'+pav+'</b><span>days of bleeding on average</span></div><div><b>'+R.length+'</b><span>cycle'+(R.length>1?'s':'')+' recorded'+(R.length>1?'s':'')+'</span></div></div>'+
+  '<div class="c2bars">'+R.map(c=>'<div class="c2b"><span>'+esc(kd(c.s).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+'</span><i><b style="width:'+Math.round(c.n/mx*100)+'%"></b><u style="left:'+Math.round(21/mx*100)+'%;width:'+Math.round(14/mx*100)+'%"></u></i><span>'+c.n+' j</span></div>').join('')+'</div><p class="c2note">The light band shows cycles of 21 to 35 days.</p>'+
+  (!CY.h&&D.vary>=2?'<p class="c2info">The length of your cycles changes by 7 days or more, several times. This is one of the markers doctors use to describe the start of the menopause transition. It is not a diagnosis: there are other possible causes.</p>':''):
+  '<p class="c2empty">As soon as two periods are logged, the length of your cycles appears here.</p>')+
+ '<label class="c2sw"><input type="checkbox" id="cy-h"'+(CY.h?' checked':'')+'><span>I use hormonal contraception (pill, implant, hormonal IUD…)</span></label>'+
+ '<details class="cyp c2more"'+(D.P.length<2?' open':'')+'><summary>Add past periods</summary><p class="c2note">Two or three are enough to start. An approximate date is fine.</p><div class="c2form"><label>First day<input type="date" id="cy-s" max="'+td+'"></label><label>Number of days<input type="number" id="cy-n" min="1" max="15" value="5" inputmode="numeric"></label></div><button class="c2go alt" id="cy-a">Add</button><p class="saved" id="cy-m" role="status">'+esc(cyMsg)+'</p></details></section>'+
+ '<h2 class="c2t">Tips for each phase</h2><section class="c2card"><p class="c2note" style="margin-top:0">'+(ph?'Your current phase is already selected.':'Choose the phase that matches what you are going through.')+'</p><div class="c2ph">'+Object.keys(PH4).map(x=>'<button data-cyh="'+x+'" aria-pressed="'+(x===k)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+PI[x]+'</svg><span>'+esc(PH4[x].t)+'</span></button>').join('')+'</div>'+
+ '<div class="c2lab">'+esc(F.j)+'</div><p>'+esc(F.d)+'</p>'+F.a.map(a=>'<div class="c2tip"><b>'+esc(a[0])+'</b><p>'+esc(a[1])+'</p></div>').join('')+'<p class="c2note">These are comfort tips. Research has not shown that you need to eat or move differently in each phase: your energy remains the best guide.</p></section>'+
+ '<details class="c2card c2more"><summary>Understanding what changes</summary><h3>A regular cycle</h3>'+cySvg(0)+'<h3>During perimenopause</h3>'+cySvg(1)+'<div class="c2lg"><span><i style="background:var(--t)"></i>Oestrogens</span><span><i style="background:var(--o)"></i>Progesterone</span><span><i style="background:#B3263E"></i>Period</span></div><ul class="cl"><li>Ovulation becomes irregular. Without ovulation, the ovary produces very little progesterone.</li><li>Cycles often get shorter first, then further apart.</li><li>Periods may become heavier, or on the contrary lighter.</li><li>Some women notice almost no change before their last period.</li></ul><p><b>Pregnancy is still possible.</b> Do not use this calendar as contraception. Without hormonal contraception, it is generally advised to keep using contraception until 12 months without a period after 50, and 24 months before 50.</p></details>'+
  ['L01','L04'].filter(i=>byId[i]).map(i=>card(byId[i])).join('')+
- '<div class="card cyal"><h2>Quand consulter</h2><ul class="cl"><li>Vos règles durent plus de 7 jours, ou reviennent à moins de 3 semaines d’intervalle.</li><li>Elles sont très abondantes, avec de gros caillots.</li><li>Vous saignez entre les règles ou après un rapport.</li><li>Vous saignez après 12 mois ou plus sans règles.</li><li>Vos règles s’arrêtent ou s’espacent nettement avant 45 ans.</li><li>Vous êtes très fatiguée, pâle ou essoufflée : un manque de fer est possible.</li></ul><p style="margin:10px 0 0"><b>En urgence, appelez le 15 ou le 112, ou les urgences de votre pays</b>, si vous changez de protection toutes les heures pendant plusieurs heures, si vous faites un malaise, ou si vous saignez avec de fortes douleurs alors qu’une grossesse est possible.</p></div>'+
- '<details class="card src"><summary>Sources de cette page</summary><ul><li><a href="https://www.sante.fr/menopause-perimenopause/symptomes-menopause" target="_blank" rel="noopener">Santé.fr : les symptômes de la ménopause et quand consulter</a></li><li><a href="https://www.sante.fr/menopause-perimenopause/idees-recues-sur-menopause" target="_blank" rel="noopener">Santé.fr : idées reçues, dont la contraception</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3232023" target="_blank" rel="noopener">Les saignements pendant la périménopause (revue, en anglais)</a></li><li><a href="https://www.larevuedupraticien.fr/article/regles-hemorragiques" target="_blank" rel="noopener">La Revue du praticien : règles hémorragiques</a></li></ul></details>'+
- '<p class="note">Vos dates et vos signes restent sur votre téléphone. Cette page informe, elle ne remplace pas un avis médical.</p>'+(Object.keys(CY.d).length?'<div class="row" style="margin-bottom:14px"><button class="btn alt" id="cy-x">'+(cyDel?'Confirmer : tout effacer':'Effacer mon suivi du cycle')+'</button>'+(cyDel?'<button class="btn" id="cy-n0">Garder</button>':'')+'</div>':'');
+ '<div class="c2al"><b>When to see a doctor</b><ul><li>Your periods last more than 7 days, or come back less than 3 weeks apart.</li><li>They are very heavy, with large clots.</li><li>You bleed between periods or after sex.</li><li>You bleed after 12 months or more without a period.</li><li>Your periods stop or become much further apart before 45.</li><li>You are very tired, pale or short of breath: you may be low in iron.</li></ul><p><b>In an emergency, call your local emergency number</b>, if you change your protection every hour for several hours, if you feel faint, or if you bleed with severe pain when pregnancy is possible.</p></div>'+
+'<details class="card src"><summary>Sources for this page (in French)</summary><ul><li><a href="https://www.sante.fr/menopause-perimenopause/symptomes-menopause" target="_blank" rel="noopener">Santé.fr : les symptômes de la ménopause et quand consulter</a></li><li><a href="https://www.sante.fr/menopause-perimenopause/idees-recues-sur-menopause" target="_blank" rel="noopener">Santé.fr : idées reçues, dont la contraception</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3232023" target="_blank" rel="noopener">Les saignements pendant la périménopause (revue, en anglais)</a></li><li><a href="https://www.larevuedupraticien.fr/article/regles-hemorragiques" target="_blank" rel="noopener">La Revue du praticien : règles hémorragiques</a></li></ul></details>'+
+ '<p class="note">Your dates and signs stay on your phone. This page informs you; it does not replace medical advice.</p>'+(Object.keys(CY.d).length?'<div class="row" style="margin-bottom:14px"><button class="btn alt" id="cy-x">'+(cyDel?'Confirm: delete everything':'Delete my cycle tracking')+'</button>'+(cyDel?'<button class="btn" id="cy-n0">Keep</button>':'')+'</div>':'');
  const re=()=>{save();home();cyKeep()};
  $('cy-h').onchange=ev=>{CY.h=ev.target.checked?1:0;re()};
  $('cy-a').onclick=()=>{const s=$('cy-s').value,n=+$('cy-n').value,bad=m=>{$('cy-m').textContent=m};
-  if(!/^\d{4}-\d\d-\d\d$/.test(s)||s>today()||dd(s,today())>1100)return bad('Choisissez un premier jour dans le passé.');
-  if(!(n>=1&&n<=15))return bad('Indiquez entre 1 et 15 jours.');
+  if(!/^\d{4}-\d\d-\d\d$/.test(s)||s>today()||dd(s,today())>1100)return bad('Choose a first day in the past.');
+  if(!(n>=1&&n<=15))return bad('Enter between 1 and 15 days.');
   for(let i=0;i<Math.round(n);i++){const q=addK(s,i);if(q>today())break;CY.d[q]=Object.assign({x:[]},CY.d[q]);if(!CYB(q))CY.d[q].f='2'}
-  cyS=s;cyM=s.slice(0,7);cyMsg='Ajouté ✓';re();cyMsg='';const p=document.querySelector('.cyp');if(p)p.open=true};
+  cyS=s;cyM=s.slice(0,7);cyMsg='Added ✓';re();cyMsg='';const p=document.querySelector('.cyp');if(p)p.open=true};
  const x=$('cy-x');if(x)x.onclick=()=>{if(cyDel){CY.d={};cyDel=false;re()}else{cyDel=true;cyKeep()}};
  const n0=$('cy-n0');if(n0)n0.onclick=()=>{cyDel=false;cyKeep()}}
 function cyKeep(){const p0=document.querySelector('.cyp'),op=p0&&p0.open,y=scrollY,a=document.activeElement,q=a&&['cyd','cyf','cyx','cyh','cym'].map(k=>a.dataset&&a.dataset[k]!=null?'[data-'+k+'="'+a.dataset[k]+'"]':'').find(Boolean)||(a&&a.id&&a.id.startsWith('cy-')?'#'+a.id:'');cycle();if(op)document.querySelector('.cyp').open=true;scrollTo(0,y);const el=q&&document.querySelector(q);if(el)el.focus({preventScroll:true})}
 function cyClick(ev){const g=n=>{const b=ev.target.closest('[data-'+n+']');return b?b.dataset[n]:null};let v;
  if((v=g('cyd'))!=null){cyS=v;cyKeep();return true}
  if((v=g('cym'))!=null){const[y,m]=cyM.split('-').map(Number),d=new Date(y,m-1+ +v,1);cyM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');cyKeep();return true}
+ if(g('cyq')!=null){const q=today();CY.d[q]=Object.assign({x:[]},CY.d[q]);if(!CYB(q))CY.d[q].f='2';cyS=q;cyM=q.slice(0,7);save();home();cyKeep();return true}
  if(g('cyt')!=null){cyS=today();cyM=cyS.slice(0,7);cyKeep();return true}
  if((v=g('cyh'))!=null){cyP=v;cyKeep();return true}
  const f=g('cyf'),x=g('cyx');if(f==null&&x==null)return false;
@@ -936,7 +1120,7 @@ function cyClick(ev){const g=n=>{const b=ev.target.closest('[data-'+n+']');retur
  if(f!=null){if(e.f===f)delete e.f;else e.f=f}else e.x=e.x.includes(x)?e.x.filter(z=>z!==x):e.x.concat(x);
  if(e.f==null&&!e.x.length)delete CY.d[cyS];save();home();cyKeep();return true}
 function homeCy(){if(!PAR()||(T.q&&T.q.cyc==='m12'&&!Object.keys(CY.d).length))return'';const D=cyData();
- return'<div class="card"><div class="qth">Mon cycle</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+(D.L?(D.on?'Règles · jour '+D.day:D.day>=365?'12 mois sans règles':'Jour '+D.day+' du cycle'):'Suivez vos règles et comprenez ce qui change')+'</p><button class="btn alt" data-go="cycle">'+(D.L?'Voir mon cycle':'Noter mes règles')+'</button></div>'}
+ return'<div class="card"><div class="qth">My cycle</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+(D.L?(D.on?'Period · day '+D.day:D.day>=365?'12 months without a period':'Day '+D.day+' of the cycle'):'Track your periods and understand what changes')+'</p><button class="btn alt" data-go="cycle">'+(D.L?'See my cycle':'Log my periods')+'</button></div>'}
 
 /* ---------- Cuisine ---------- */
 const ESS=[
@@ -1313,8 +1497,8 @@ function bouger(){
  let streak=0;for(let k=td?0:1;k<365;k++){if(st.mv[dayKey(-k)])streak++;else break}
  $('bouger').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Move</h2><p class="muted" style="margin:0 0 12px">30 minutes a day, at home, with no equipment: a chair, two water bottles and a mat are enough. A different session every day of the week.</p>'+
  '<nav class="chips" aria-label="Jour">'+JOURS.map((j,k)=>'<button class="chip" data-sk="'+k+'" aria-pressed="'+(k===i)+'">'+j+(k===di?' · today':'')+'</button>').join('')+'</nav>'+
- '<div class="card prof"><div class="k">'+(i===di?'Today’s session':'Session for '+['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'][i])+' · '+Math.round(secs(S)/60)+' min</div><h2>'+esc(S.t)+'</h2><p>'+esc(S.d)+'</p><button class="btn o" data-gs="'+i+'">'+(i===di&&td?'Redo the session':'Start the session')+'</button></div>'+
- '<div class="card"><h2>The sequence</h2><p class="muted" style="margin:0 0 6px">Tap an exercise to see how to do it.</p>'+S.s.map(([x,t])=>'<details class="exd"><summary><span><b>'+esc(EX[x].t)+'</b><small>'+esc(EX[x].z)+'</small></span><span class="muted">'+dur(t)+'</span></summary><ol class="steps">'+EX[x].d.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol><p class="adapt"><b>Adapt</b> · '+esc(EX[x].a)+'</p></details>').join('')+'</div>'+
+ '<div class="card prof"><img class="secov" src="'+exImg(SECOV[i])+'" alt=""><div class="k">'+(i===di?'Today’s session':'Session for '+['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'][i])+' · '+Math.round(secs(S)/60)+' min</div><h2>'+esc(S.t)+'</h2><p>'+esc(S.d)+'</p><button class="btn o" data-gs="'+i+'">'+(i===di&&td?'Redo the session':'Start the session')+'</button></div>'+
+ '<div class="card"><h2>The sequence</h2><p class="muted" style="margin:0 0 6px">Tap an exercise to see how to do it.</p>'+S.s.map(([x,t])=>'<details class="exd"><summary><img class="exth" src="'+exImg(x)+'" alt="" loading="lazy"><span><b>'+esc(EX[x].t)+'</b><small>'+esc(EX[x].z)+'</small></span><span class="muted">'+dur(t)+'</span></summary><ol class="steps">'+EX[x].d.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol><p class="adapt"><b>Adapt</b> · '+esc(EX[x].a)+'</p></details>').join('')+'</div>'+
  '<div class="card"><h2>My tracking</h2><p class="muted" style="margin:0 0 8px">'+done+(done>1?' sessions':' session')+' in the last 28 days'+(streak>1?' · '+streak+' days in a row':'')+'.</p><div class="mvg">'+days.map(d=>'<i title="'+esc(fmtDay(d))+'" class="'+(st.mv[d]?'on':'')+(d===today()?' td':'')+'"></i>').join('')+'</div>'+
  (td?'<p style="margin:10px 0 0;font-weight:700;color:var(--g)">Session done today. Well done.</p>':'<button class="btn alt" id="mvd" style="margin-top:12px">I moved for 30 minutes today</button>')+'</div>'+
  '<div class="card mist"><h2>Why move, in 4 points</h2>'+BOUGER_ESS.map((e,k)=>'<details class="ess"'+(k<1?' open':'')+'><summary><b>'+(k+1)+'</b>'+esc(e.t)+'</summary><p>'+esc(e.d)+'</p><small>Source: '+esc(e.s)+'</small></details>').join('')+'</div>'+
@@ -1338,7 +1522,7 @@ function gsDraw(){
  const [x,sec]=S.s[gs.k],E=EX[x],nx=S.s[gs.k+1];
  const el=S.s.slice(0,gs.k).reduce((a,y)=>a+y[1],0);
  $('gsa').innerHTML='<div class="gsh"><span>Step '+(gs.k+1)+' of '+n+' · '+esc(E.z)+'</span><span>'+Math.round(el/60)+' / '+Math.round(secs(S)/60)+' min</span></div><div class="gsp"><i style="width:'+(100*el/secs(S))+'%"></i></div>'+
- '<h2 class="gstt">'+esc(E.t)+'</h2><div class="gstm" id="gst" aria-live="off">'+mmss(gs.left)+'</div><div class="gsbar"><i id="gsb" style="width:'+(100-100*gs.left/sec)+'%"></i></div>'+
+ '<img class="gsimg" src="'+exImg(x)+'" alt=""><h2 class="gstt">'+esc(E.t)+'</h2><div class="gstm" id="gst" aria-live="off">'+mmss(gs.left)+'</div><div class="gsbar"><i id="gsb" style="width:'+(100-100*gs.left/sec)+'%"></i></div>'+
  '<div class="gsc"><button id="gsprev" aria-label="Previous exercise" '+(gs.k?'':'disabled')+'>‹</button><button class="big" id="gspp" aria-label="'+(gs.run?'Pause':'Start')+'">'+(gs.run?IPAUSE:IPLAY)+'</button><button id="gsnext" aria-label="Exercice suivant">›</button></div>'+
  '<ol class="steps">'+E.d.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol><p class="adapt"><b>Adapt</b> · '+esc(E.a)+'</p>'+
  (nx?'<p class="muted" style="font-size:14px;margin-top:14px">Next: <b>'+esc(EX[nx[0]].t)+'</b> · '+dur(nx[1])+'</p>':'<p class="muted" style="font-size:14px;margin-top:14px">Last exercise.</p>');
@@ -1515,18 +1699,82 @@ function rdv(id){
 setTimeout(agLoad,800);
 
 /* ---------- Accueil ---------- */
+
+/* ---------- Nouvelle version (déc. 2026) : accueil par sujet, sans questionnaire ---------- */
+let SJK='';
+const SJ=[
+ {k:'bouffees',t:'Hot flushes',S:['S00','S01','S15'],R:'R44',se:6,f:['L26'],
+  q:'If palpitations come with faintness, chest pain or breathlessness, call your local emergency number. If hot flushes stop you from living normally, talk to your doctor: treatments exist.'},
+ {k:'sommeil',t:'Sleep',S:['S02'],R:'R03',se:6,f:['L27','L33'],
+  q:'If you have slept badly for more than a month, if tiredness affects your days, or if you are told you snore with pauses in your breathing, talk to your doctor.'},
+ {k:'humeur',t:'Mood and anxiety',S:['S04','S06'],R:'R08',se:3,f:['L29','L33'],
+  q:'If sadness or anxiety lasts more than two weeks, talk to your doctor. If you have thoughts of suicide, contact a crisis line or emergency services in your country straight away.'},
+ {k:'fatigue',t:'Tiredness',S:['S03','S05'],R:'R17',se:1,f:['L23'],
+  q:'If tiredness lasts more than a month, ask for a blood test to check your iron and thyroid, especially if your periods are heavy.'},
+ {k:'poids',t:'Weight and belly',S:['S07','S16'],R:'R13',se:4,f:['L23'],
+  q:'Have your blood pressure, blood sugar and cholesterol checked at least once a year. If one leg swells on one side only with pain, see a doctor quickly.'},
+ {k:'intimite',t:'Intimacy and libido',S:['S13','S14'],R:'',se:3,f:['L79'],
+  q:'If sex is painful, if you have repeated burning when passing urine, or any bleeding after menopause, see your doctor or a midwife.'},
+ {k:'douleurs',t:'Pain and joints',S:['S09','S10'],R:'R51',se:5,f:['L40'],
+  q:'If a joint is red, hot and swollen, or if you are in pain after a fall, see a doctor. After 50, ask your doctor whether a bone density scan would be useful.'},
+ {k:'regles',t:'Irregular periods',S:[],R:'R32',se:6,f:['L01','L04','L94'],cy:1,
+  why:['The ovaries ovulate less often: cycles get longer or shorter.','Progesterone falls first, which can make periods heavier.','Stress, the thyroid or a fibroid can also play a part.'],
+  dos:['Log my periods in “My cycle”','Eat iron-rich foods: lentils, beans, leafy greens, fish','Ask for an iron test if I am very tired'],
+  q:'See a doctor if your periods last more than 7 days, if you change your protection every hour, if you bleed between periods or after sex, or if you bleed again after 12 months without a period.'}];
+const SJB=Object.fromEntries(SJ.map(s=>[s.k,s]));
+const SECOV=['squat','marcherapide','developpe','danse','rowing','chatvache','respiration'];
+const exImg=x=>'images/ex/'+x+(x==='ouverture'?'.svg':'.webp');
+const sjImg=k=>'images/sj/'+k+'.webp';
+const IBACK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function mcCard2(){if(!MC_ON)return mcLinks();return'<button class="mc2" data-go="miniconsult"><span class="mc2i"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h11a2 2 0 0 1 2 2v1l3-2v10l-3-2v1a2 2 0 0 1-2 2H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="mc2t"><small>Video call · 30 minutes · '+MC_PRIX+'</small><b>Talk to a naturopath</b></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+mcLinks()}
+const MSITE=(window.MAFO_LANG||'fr')==='fr'?'https://mussima.fr/':'https://mussima.fr/en/';
+const IEXT='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function mcLinks(){return'<div class="mc2l"><a href="'+MSITE+'accompagnements.html#groupes" target="_blank" rel="noopener"><span><b>Group sessions</b><small>Price on request</small></span>'+IEXT+'</a><a href="'+MSITE+'accompagnements.html#ateliers" target="_blank" rel="noopener"><span><b>E-learning for companies</b><small>Price on request</small></span>'+IEXT+'</a></div>'}
 function home(){
- const q=st.quiz,k=today(),e=st.j[k];
- const n=Math.floor(Date.now()/864e5);const fd=L[n%L.length];
- const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
- const D=DOM[n%4],g=D.g[n%D.g.length];
- const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=homeCy()+
- '<div class="card acc-mini nop"><div><div class="qth">Getting support</div><p style="font-weight:600;margin:2px 0 8px">Would you prefer to be guided personally? Our naturopath supports you by video call, wherever you are, one-to-one or in a group.</p><div class="row"><button class="btn alt" data-go="accompagnement">Discover</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+mcCard(1)+
+ const k=today(),n=Math.floor(Date.now()/864e5),D=DOM[n%4],g=D.g[n%D.g.length],hh=new Date().getHours();
+ $('hi').textContent=(hh<5||hh>=18)?'Good evening':'Good morning';
+ const last=st.sjl&&SJB[st.sjl];
+ $('home').innerHTML=(last?'<a class="resume2" href="#sujet-'+last.k+'"><span>Continue</span><b>'+esc(last.t)+'</b><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>':'')+
+ '<div class="sjg">'+SJ.map(s=>'<a class="sj" href="#sujet-'+s.k+'"><img src="'+sjImg(s.k)+'" alt="" loading="lazy"><span>'+esc(s.t)+'</span></a>').join('')+'</div>'+
  '<div class="card flip'+(st.gx&&st.gx[k]?' on':'')+'" id="gflip"><div class="flip-in">'+'<div class="face front"><svg class="flipico" viewBox="0 0 32 32" aria-hidden="true">'+D.i+'</svg><div class="qth">Today’s action · '+esc(D.t)+'</div><p class="muted" style="margin:4px 0 12px">A small treat for you today.</p><button class="btn" data-flip aria-controls="gflip">Turn the card over</button></div>'+'<div class="face back"><div class="qth">Today’s action · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 12px">'+esc(g)+'</p><div class="row"><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">All the tips '+esc(D.t.toLowerCase())+'</button><button class="btn o" data-flip aria-controls="gflip">Turn back</button></div></div>'+'</div></div>'+
- (S0=>'<div class="card"><div class="qth">Move · '+(st.mv&&st.mv[k]?'done today ✓':'30 minutes')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'See my tracking':'My session for today')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Next event</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">For him</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Help your partner understand what you are going through.</p><button class="btn alt" data-go="hommes">See the “For him” page</button></div>'+'<div class="card mist"><div class="qth">New · Audio series</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopause & renaissance, the book in 10 four-to-five-minute episodes (in French)</p><button class="btn alt" data-go="ecouter">Listen to the series</button></div>'+
- '<div class="qth" style="margin:4px 0 6px">Recipe of the day</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div>'+'<div class="qth" style="margin:4px 0 6px">Card of the day</div>'+card(fd)+
- bdCard()+'<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<img class="mussig" src="images/mussima-symbole.webp" alt="Mussima" width="323" height="360">')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
+ mcCard2()+
+ (n0=>n0?'<div class="qth" style="margin:18px 0 6px">Next event</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+
+ '<p class="tag2">Mafo does not ask you questions.<br>It gives you answers.</p>';
+}
+function sujetPage(){
+ const s=SJB[SJK];if(!s){location.replace('#accueil');return}
+ st.sjl=s.k;st.sjv=st.sjv||{};st.sjv[s.k]=(st.sjv[s.k]||0)+1;
+ const F=s.S.map(id=>byId[id]).filter(Boolean);
+ const why=s.why||[...new Set(F.flatMap(f=>f.causes||[]))].slice(0,3);
+ const dos=s.dos||[...new Set(F.flatMap(f=>(f.sol||[]).filter(x=>!/consult|médecin|professionnel|gynéco|bilan/i.test(x))))].slice(0,4);
+ const k=today();st.sjg=st.sjg||{};const dd=(st.sjg[k]&&st.sjg[k][s.k])||[];save();
+ const Rc=s.R&&RC.find(r=>r.id===s.R),Se=SE[s.se];
+ const more=[...s.S,...s.f].map(id=>byId[id]).filter(Boolean);
+ $('sujet').innerHTML='<div class="sjh"><img src="'+sjImg(s.k)+'" alt=""><a class="sjb" href="#accueil" aria-label="Back">'+IBACK+'</a><h1>'+esc(s.t)+'</h1></div><div class="wrap sjw">'+
+ '<p class="muted" style="margin:0 0 4px">Your programme, to follow at your own pace.</p>'+
+ '<h2 class="sjt">Why is this happening to me</h2>'+why.map((x,i)=>'<div class="why"><span>'+(i+1)+'</span><p>'+esc(x)+'</p></div>').join('')+
+ '<h2 class="sjt">What I can do</h2>'+dos.map((x,i)=>'<label class="gest2"><input type="checkbox" data-sjg="'+i+'"'+(dd.includes(i)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+
+ (s.cy&&CYL?'<button class="btn alt" data-go="cycle" style="margin-top:4px">Open My cycle</button>':'')+
+ (Rc?'<h2 class="sjt">On my plate</h2><div class="rgrid">'+rcard(Rc)+'</div>':'')+
+ (Se?'<h2 class="sjt">For my body</h2><button class="sec2" data-gs="'+s.se+'"><img src="'+exImg(SECOV[s.se])+'" alt=""><span><small>Session · '+Math.round(secs(Se)/60)+' min</small><b>'+esc(Se.t)+'</b><em>Start the session</em></span></button>':'')+
+ '<h2 class="sjt">To go further</h2>'+more.map(card).join('')+
+ '<div class="qd"><b>When to see a doctor</b><p>'+esc(s.q)+'</p></div>'+mcCard2()+'</div>';
+}
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-sjg]');if(!c||!SJK)return;const k=today();st.sjg=st.sjg||{};st.sjg[k]=st.sjg[k]||{};let a=st.sjg[k][SJK]||[];const i=+c.dataset.sjg;a=c.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);st.sjg[k][SJK]=a;save()});
+function suiviPage(){
+ const d7=[...Array(7)].map((_,i)=>dayKey(-i));
+ const mv=d7.filter(d=>st.mv&&st.mv[d]).length;
+ const ge=d7.reduce((a,d)=>a+Object.values((st.sjg&&st.sjg[d])||{}).reduce((x,y)=>x+y.length,0)+((st.gx&&st.gx[d])?1:0),0);
+ const lus=Object.keys(st.done||{}).filter(x=>byId[x]).length;
+ const vis=Object.keys(st.sjv||{}).filter(x=>SJB[x]);
+ const fav=(st.fav||[]).map(id=>byId[id]).filter(Boolean);
+ $('suivi').innerHTML='<p class="muted" style="margin:0 0 14px">What you have done for yourself. No score, no assessment.</p>'+
+ '<div class="stat3"><div><b>'+mv+'</b><span>'+(mv>1?'sessions this week':'session this week')+'</span></div><div><b>'+ge+'</b><span>'+(ge>1?'small steps this week':'small step this week')+'</span></div><div><b>'+lus+'</b><span>'+(lus>1?'fact sheets read':'fact sheet read')+'</span></div></div>'+
+ (vis.length?'<div class="qth" style="margin:18px 0 8px">My topics</div><nav class="chips">'+vis.map(x=>'<a class="chip" href="#sujet-'+x+'">'+esc(SJB[x].t)+'</a>').join('')+'</nav>':'')+
+ '<div style="margin-top:16px">'+bdCard()+'</div>'+
+ '<div class="qth" style="margin:18px 0 8px">My favourites</div>'+(fav.length?fav.map(card).join(''):'<p class="muted">Tap the star ☆ on a fact sheet to find it here.</p>')+
+ '<div class="lk2">'+(CYL?'<button data-go="cycle">My cycle</button>':'')+'<button data-go="hommes">For him</button><button data-go="communaute">Events and lives</button><button data-go="conseils">All tips</button></div>'+
+ '<div class="card mist" style="margin-top:16px"><div class="qth">Mafo is a Mussima app</div><p style="margin:4px 0 10px">Consultations, workshops, books and lives: everything is on the website.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visit mussima.fr</a></div>';
 }
 
 /* ---------- Écouter ---------- */
@@ -1722,9 +1970,9 @@ function noContact(){if(CONTACT)return;
   el.remove()})}
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
 /* ---------- Navigation ---------- */
-const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat((window.MAFO_LANG||'fr')==='fr'?['cycle']:[]);
+const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat(['fr','en'].includes(window.MAFO_LANG||'fr')?['cycle']:[]);
 function show(){
- const h=location.hash.slice(1);
+ let h=location.hash.slice(1);if(h.startsWith('sujet-')){SJK=h.slice(6);h='sujet'}
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
  if(h==='bilan'||h==='journal'){location.replace('#accueil');return}
  if(!MC_ON&&h==='miniconsult'){location.replace('#accueil');return}
@@ -1739,7 +1987,7 @@ function show(){
  const gv=groupOf(v),sn=$('subnav');
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===gv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
  if(GROUPS[gv]){st.sub=st.sub||{};st.sub[gv]=v;save();sn.hidden=false;sn.style.gridTemplateColumns='repeat('+GROUPS[gv].length+',minmax(0,1fr))';sn.innerHTML=GROUPS[gv].map(x=>'<button class="k-'+x[0]+'" data-go="'+x[0]+'" aria-pressed="'+(x[0]===v)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[x[0]]+'</svg>'+esc(x[1])+'</button>').join('')}else{sn.hidden=true;sn.innerHTML=''}
- ({accueil:home,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult})[v]();miniUp();window.scrollTo(0,0)}
+ ({accueil:home,suivi:suiviPage,sujet:sujetPage,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult})[v]();miniUp();window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{
  if(cyClick(ev))return;
  const ep=ev.target.closest('[data-ep]');if(ep){playEp(+ep.dataset.ep);return}
@@ -1764,7 +2012,7 @@ document.addEventListener('click',ev=>{
  const tb=ev.target.closest('[data-tb]');if(tb){tv='b'+tb.dataset.tb;if(location.hash==='#journal')journal();else location.hash='journal';return}
  const c=ev.target.closest('[data-cat]');if(c){cat=c.dataset.cat;lib();return}
  const d=ev.target.closest('[data-d]');if(d){dk=d.dataset.d;conseils();return}
- const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0&&T.q)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
+ const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=to==='msuivi'?'suivi':(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0&&T.q)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if($('gsv').classList.contains('on'))$('gsx').click();else if($('rd').classList.contains('on'))$('rdx').click()});
 /* ---------- Geste du jour (carte à retourner) et badges ---------- */
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-flip]');if(!b)return;const c=b.closest('.flip');if(!c)return;
