@@ -297,6 +297,30 @@ body{background:#6B1F31}
 .lgm button[aria-current=true]{background:var(--chip);font-weight:800}
 .hero{position:relative}
 .warn a,.card .cl a{color:inherit;font-weight:600}
+.flip{padding:0;perspective:1200px;background:none;border:0}
+.flip-in{display:grid;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip .face{grid-area:1/1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .front{background:linear-gradient(140deg,var(--card),light-dark(#f7ebe4,#3a2a2e));text-align:center;display:flex;flex-direction:column;align-items:center}
+.flip .back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center}.flip .front{justify-content:center}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flipico{width:52px;height:52px;color:var(--o);margin:4px 0 8px}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}.flip .face{transition:opacity .25s}.flip .back{transform:none;opacity:0;visibility:hidden}.flip.on .flip-in{transform:none}.flip.on .back{opacity:1;visibility:visible}.flip.on .front{opacity:0;visibility:hidden}}
+.bdc summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;min-height:44px}
+.bdc summary::-webkit-details-marker{display:none}
+.bdsum{font-weight:700;color:var(--o);margin-left:auto}
+.bdc summary:after{content:'›';font-size:22px;color:var(--soft);margin-left:8px;transition:transform .2s}.bdc[open] summary:after{transform:rotate(90deg)}
+.bdg{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bdg li{display:grid;grid-template-columns:44px 1fr;column-gap:10px;align-items:start;padding:10px;border-radius:14px;background:var(--chip);opacity:.8}
+.bdg li.on{opacity:1;background:light-dark(#FBF1E1,#3a3024)}
+.bdg li svg{grid-row:1/4;width:40px;height:50px}.bdg b{font-size:14px;line-height:1.25}.bdg span{font-size:12.5px;color:var(--soft);line-height:1.3}.bdg i{font-style:normal;font-size:12px;font-weight:700;color:var(--soft)}
+.bdm{color:#9b8f95}.bdm .disc{fill:light-dark(#e9e3e6,#4a4046)}.bdm .ring{stroke:light-dark(#d4cbd0,#5a5056);stroke-width:1.2}.bdm .gl{color:light-dark(#a99ca3,#8a7c84)}
+.bdm.on .rib{color:#7A2A3A}.bdm.on .disc{fill:#D9A453}.bdm.on .ring{stroke:#F3D79A}.bdm.on .gl{color:#fff}
+@media (max-width:560px){.bdg{grid-template-columns:1fr}}
+.bdtoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,24px);opacity:0;z-index:90;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--o);border-radius:18px;padding:12px 14px;box-shadow:0 14px 34px -12px rgba(0,0,0,.35);width:min(92vw,380px);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.bdtoast.in{opacity:1;transform:translate(-50%,0)}
+.bdtoast svg{width:46px;height:58px;flex:none}.bdtoast b{display:block}.bdtoast span{font-size:13px;color:var(--soft)}
+.bdtoast button{margin-left:auto;align-self:flex-start;border:0;background:none;font-size:22px;color:var(--soft);min-width:44px;min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.bdtoast{transition:opacity .2s;transform:translate(-50%,0)}}
 .mussig{display:block;width:min(130px,40%);height:auto;margin:2px auto 12px}
 </style>
 </head>
@@ -371,7 +395,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={quiz:null,j:{},obs:{},fav:[],done:{}};
 try{const v=JSON.parse(localStorage.getItem('hzm')||'null');if(v)st=Object.assign(st,v)}catch(e){}
-const save=()=>{try{localStorage.setItem('hzm',JSON.stringify(st))}catch(e){}};
+const save=()=>{try{localStorage.setItem('hzm',JSON.stringify(st))}catch(e){}if(window.BDON)setTimeout(bdCheck,0)};
 const CAT={symptomes:'Síntomas',comprendre:'Comprender',nutrition:'Nutrición',plantes:'Plantas y aceites',protocoles:'Protocolos',corps:'Cuerpo e intimidad',relations:'Relaciones e identidad',sagesse:'Sabidurías del mundo'};
 const ICON={
  accueil:'<path d="M4 11l8-7 8 7v9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="currentColor"/>',
@@ -1258,7 +1282,7 @@ function cuisine(){
  '<div class="rgrid">'+R.map(rcard).join('')+'</div>'+
  '<details class="card src"><summary>Fuentes de esta página</summary><ul>'+CUI_SRC+'</ul></details>'}
 function recipe(id){
- const r=RC.find(x=>x.id===id);if(!r)return;open=null;
+ const r=RC.find(x=>x.id===id);if(!r)return;open=null;st.rv=st.rv||[];if(!st.rv.includes(id)){st.rv.push(id);save()}
  const sps=SP.filter(s=>SPR[s.id].includes(r));
  $('rda').innerHTML='<div class="rpic">'+(r.ph===0?pic(r,true):'<img src="'+IMG(r.id)+'" alt="'+esc(r.t)+'" width="1200" height="800">')+'</div><div class="src">'+esc(RK[r.k])+' · '+r.m+' min · '+r.p+(r.p>1?' raciones':' ración')+(r.rg?' · '+esc(r.rg):'')+'</div><h1 id="rdt">'+esc(r.t)+'</h1><p class="lead">'+esc(r.b)+'</p><h2 class="rh">Ingredientes</h2><ul class="cl">'+r.i.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h2 class="rh">Preparación</h2><ol class="steps">'+r.e.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="call"><p><b>El consejo</b> · '+esc(r.tip)+'</p></div>'+
  (sps.length?'<h2 class="rh">Las especias de esta receta</h2><div class="spl">'+sps.map(s=>'<button class="chip" data-sp="'+s.id+'">'+esc(s.t)+'</button>').join('')+'</div>':'');
@@ -1499,10 +1523,10 @@ function home(){
  const nj=e?Object.keys(e.s).length:0;
  $('home').innerHTML=homeCy()+
  '<div class="card acc-mini nop"><div><div class="qth">Acompañamiento</div><p style="font-weight:600;margin:2px 0 8px">¿Prefiere que la guíen personalmente? Mussima la acompaña por videollamada (en francés), esté donde esté, de forma individual o en grupo.</p><div class="row"><button class="btn alt" data-go="accompagnement">Descubrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+mcCard(1)+
- '<div class="card"><div class="qth">Gesto del día · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(g)+'</p><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Todos los consejos '+esc(D.t.toLowerCase())+'</button></div>'+
+ '<div class="card flip'+(st.gx&&st.gx[k]?' on':'')+'" id="gflip"><div class="flip-in">'+'<div class="face front"><svg class="flipico" viewBox="0 0 32 32" aria-hidden="true">'+D.i+'</svg><div class="qth">Gesto del día · '+esc(D.t)+'</div><p class="muted" style="margin:4px 0 12px">Un pequeño cuidado para ti, hoy.</p><button class="btn" data-flip aria-controls="gflip">Dar la vuelta a la tarjeta</button></div>'+'<div class="face back"><div class="qth">Gesto del día · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 12px">'+esc(g)+'</p><div class="row"><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Todos los consejos '+esc(D.t.toLowerCase())+'</button><button class="btn o" data-flip aria-controls="gflip">Volver</button></div></div>'+'</div></div>'+
  (S0=>'<div class="card"><div class="qth">Moverse · '+(st.mv&&st.mv[k]?'hecho hoy ✓':'30 minutos')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Ver mi seguimiento':'Mi sesión de hoy')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Próxima cita</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Para él</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ayude a su compañero a entender lo que está viviendo.</p><button class="btn alt" data-go="hommes">Ver la página «Para él»</button></div>'+'<div class="card mist"><div class="qth">Nuevo · Serie de audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Menopausia y renacimiento, el libro en 10 episodios de 4 a 5 minutos (en francés)</p><button class="btn alt" data-go="ecouter">Escuchar la serie</button></div>'+
  '<div class="qth" style="margin:4px 0 6px">Receta del día</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div>'+'<div class="qth" style="margin:4px 0 6px">Ficha del día</div>'+card(fd)+
- '<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<img class="mussig" src="images/mussima-symbole.webp" alt="Mussima" width="323" height="360">')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
+ bdCard()+'<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<img class="mussig" src="images/mussima-symbole.webp" alt="Mussima" width="323" height="360">')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
 }
 
 /* ---------- Écouter ---------- */
@@ -1742,6 +1766,56 @@ document.addEventListener('click',ev=>{
  const d=ev.target.closest('[data-d]');if(d){dk=d.dataset.d;conseils();return}
  const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0&&T.q)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if($('gsv').classList.contains('on'))$('gsx').click();else if($('rd').classList.contains('on'))$('rdx').click()});
+/* ---------- Geste du jour (carte à retourner) et badges ---------- */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-flip]');if(!b)return;const c=b.closest('.flip');if(!c)return;
+ const on=c.classList.toggle('on');if(on){st.gx=st.gx||{};if(!st.gx[today()]){st.gx[today()]=1;save()}}
+ const f=c.querySelector(on?'.back [data-flip]':'.front [data-flip]');if(f)setTimeout(()=>f.focus({preventScroll:true}),on?420:0)});
+const BG={
+ livre:'<path d="M9 10h7v13H9zM16 10h7v13h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ feuille:'<path d="M10 22c0-8 5-12 12-12 0 8-5 12-12 12zM10 22l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ etoile:'<path d="M16 9l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="currentColor"/>',
+ coeur:'<path d="M16 23s-6-3.6-6-8a3.4 3.4 0 0 1 6-2.2A3.4 3.4 0 0 1 22 15c0 4.4-6 8-6 8z" fill="currentColor"/>',
+ pas:'<path d="M12 11c1.6 0 2.4 2 2.2 4.4-.2 2-1 3.2-2.4 3.2S9.6 17 10 14.6c.3-2 .7-3.6 2-3.6zM20 13c1.3 0 1.9 1.6 1.7 3.6-.2 1.7-.9 2.7-2 2.7s-1.8-1.1-1.5-3c.2-1.7.6-3.3 1.8-3.3z" fill="currentColor"/>',
+ bol:'<path d="M9 15h14a7 6 0 0 1-14 0zM13 11c0-1.5 1.5-1.5 1.5-3M17.5 11c0-1.5 1.5-1.5 1.5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ casque:'<path d="M10 19v-3a6 6 0 0 1 12 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8.5" y="17.5" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="19.5" y="17.5" width="4" height="6" rx="1.5" fill="currentColor"/>',
+ soleil:'<circle cx="16" cy="16" r="3.4" fill="currentColor"/><path d="M16 8.5v2M16 21.5v2M8.5 16h2M21.5 16h2M10.7 10.7l1.4 1.4M19.9 19.9l1.4 1.4M10.7 21.3l1.4-1.4M19.9 12.1l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'};
+const bdN={
+ fiches:()=>Object.keys(st.done||{}).filter(x=>byId[x]).length,
+ seances:()=>Object.keys(st.mv||{}).filter(x=>st.mv[x]).length,
+ gestes:()=>Object.keys(st.gx||{}).length,
+ recettes:()=>(st.rv||[]).length,
+ favoris:()=>(st.fav||[]).length,
+ jours:()=>(st.days||[]).length,
+ episodes:()=>Object.keys(st.done||{}).filter(x=>/^\d$/.test(x)).length};
+const BADGES=[
+ {id:'b1',g:'livre',n:'fiches',v:1,t:'Primera ficha',d:'Leer una primera ficha.'},
+ {id:'b2',g:'livre',n:'fiches',v:10,t:'Curiosa',d:'Leer 10 fichas.'},
+ {id:'b3',g:'etoile',n:'fiches',v:30,t:'Erudita',d:'Leer 30 fichas.'},
+ {id:'b4',g:'pas',n:'seances',v:1,t:'Primer paso',d:'Hacer una primera sesión «Moverse».'},
+ {id:'b5',g:'pas',n:'seances',v:10,t:'En movimiento',d:'Hacer 10 sesiones «Moverse».'},
+ {id:'b6',g:'soleil',n:'gestes',v:7,t:'Pequeños gestos',d:'Dar la vuelta a la tarjeta del gesto del día 7 días.'},
+ {id:'b7',g:'bol',n:'recettes',v:5,t:'Golosa',d:'Abrir 5 recetas.'},
+ {id:'b8',g:'coeur',n:'favoris',v:5,t:'Mi selección',d:'Guardar 5 fichas en favoritos.'},
+ {id:'b9',g:'casque',n:'episodes',v:10,t:'Toda la serie',d:'Escuchar los 10 episodios de la serie de audio.'},
+ {id:'b10',g:'feuille',n:'jours',v:7,t:'Fiel',d:'Abrir Mafo 7 días distintos.'}];
+const bdHas=b=>bdN[b.n]()>=b.v;
+const bdIcon=(b,on)=>'<svg class="bdm'+(on?' on':'')+'" viewBox="0 0 32 40" aria-hidden="true"><path d="M10 2h5l3 8h-6zM22 2h-5l-3 8h6z" fill="currentColor" class="rib"/><circle cx="16" cy="24" r="13" class="disc"/><circle cx="16" cy="24" r="10.5" fill="none" class="ring"/><g transform="translate(0 8)" class="gl">'+BG[b.g]+'</g></svg>';
+function bdCard(){const got=BADGES.filter(bdHas).length;
+ return '<details class="card bdc"'+(st.bdo?' open':'')+'><summary><span class="qth">Mis insignias</span><span class="bdsum">'+got+' / '+BADGES.length+'</span></summary><ul class="bdg">'+BADGES.map(b=>{const on=bdHas(b),c=bdN[b.n]();return '<li class="'+(on?'on':'')+'">'+bdIcon(b,on)+'<b>'+esc(b.t)+'</b><span>'+esc(b.d)+'</span>'+(on?'':'<i>'+Math.min(c,b.v)+' / '+b.v+'</i>')+'</li>'}).join('')+'</ul></details>'}
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('bdc')){st.bdo=e.target.open;try{localStorage.setItem('hzm',JSON.stringify(st))}catch(x){}}},true);
+let bdQ=[],bdT=null;
+function bdShow(){if(bdT||!bdQ.length)return;const b=bdQ.shift(),el=$('bdtoast');
+ el.innerHTML=bdIcon(b,true)+'<div><div class="qth">Nueva insignia</div><b>'+esc(b.t)+'</b><span>'+esc(b.d)+'</span></div><button aria-label="Fermer">×</button>';
+ el.hidden=false;requestAnimationFrame(()=>el.classList.add('in'));
+ const close=()=>{el.classList.remove('in');clearTimeout(bdT);bdT=setTimeout(()=>{el.hidden=true;bdT=null;bdShow()},350)};
+ el.querySelector('button').onclick=close;bdT=setTimeout(close,5200)}
+function bdCheck(){st.bd=st.bd||{};const nw=[];BADGES.forEach(b=>{if(!st.bd[b.id]&&bdHas(b)){st.bd[b.id]=today();nw.push(b)}});
+ if(!nw.length)return;try{localStorage.setItem('hzm',JSON.stringify(st))}catch(e){}
+ bdQ.push(...nw);bdShow();const c=document.querySelector('.bdc');if(c&&$('v-accueil').classList.contains('on'))c.outerHTML=bdCard()}
+(()=>{const t=document.createElement('div');t.id='bdtoast';t.className='bdtoast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.hidden=true;document.body.appendChild(t);
+ st.days=st.days||[];if(!st.days.includes(today()))st.days.push(today());
+ if(!st.bd){st.bd={};BADGES.forEach(b=>{if(bdHas(b))st.bd[b.id]=today()})}
+ try{localStorage.setItem('hzm',JSON.stringify(st))}catch(e){}window.BDON=1;setTimeout(bdCheck,800)})();
 addEventListener('hashchange',show);addEventListener('popstate',show);
 show();
 }
