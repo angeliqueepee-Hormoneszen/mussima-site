@@ -28,6 +28,13 @@ def build(lang):
     old = "const IMG=id=>'images/'+id+'.jpg';"
     assert old in s, 'IMG not found'
     s = s.replace(old, "const IMG=id=>'data:image/jpeg;base64,'+PH[id];")
+    # Nouvelle version (déc. 2026) : photos des exercices et des sujets
+    if "const exImg=" in s:
+        exi = {os.path.splitext(n)[0]: ('data:image/svg+xml;base64,' if n.endswith('.svg') else 'data:image/webp;base64,') + b64('images/ex/' + n) for n in sorted(os.listdir(os.path.join(APP, 'images', 'ex')))}
+        sji = {os.path.splitext(n)[0]: 'data:image/webp;base64,' + b64('images/sj/' + n) for n in sorted(os.listdir(os.path.join(APP, 'images', 'sj'))) if n.endswith('.webp')}
+        s = s.replace("const exImg=x=>'images/ex/'+x+(x==='ouverture'?'.svg':'.webp');", "const EXI=%s;const exImg=x=>EXI[x]||'';" % json.dumps(exi))
+        s = s.replace("const sjImg=k=>'images/sj/'+k+'.webp';", "const SJI=%s;const sjImg=k=>SJI[k]||'';" % json.dumps(sji))
+        assert 'const EXI=' in s and 'const SJI=' in s
     name = 'Mafo.html' if lang == 'fr' else 'Mafo-%s.html' % lang.upper()
     open(os.path.join(OUT, name), 'w', encoding='utf-8').write(s)
     print(name, round(len(s) / 1e6, 1), 'Mo')

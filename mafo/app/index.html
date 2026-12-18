@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script>window.MAFO_LANG='fr';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so','ar'];
+<script>var PREVIEW_NO_REDIRECT=/index-nv/.test(location.pathname)?0:1;window.MAFO_LANG='fr';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so','ar'];
 (function(){if(window.MAFO_OFFLINE||/mafoplus=test2jours/i.test(location.search))return;var cur=window.MAFO_LANG,L=window.MAFO_LANGS,saved=null;try{saved=localStorage.getItem('mafo-lang')}catch(e){}
 var want=saved;if(!want&&cur==='fr'){var nl=(navigator.languages||[navigator.language||'fr']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0){want=c;break}}}
-if(want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
+if(PREVIEW_NO_REDIRECT&&want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mafo · Ménopause</title>
@@ -322,6 +322,62 @@ body{background:#6B1F31}
 .bdtoast button{margin-left:auto;align-self:flex-start;border:0;background:none;font-size:22px;color:var(--soft);min-width:44px;min-height:44px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.bdtoast{transition:opacity .2s;transform:translate(-50%,0)}}
 .mussig{display:block;width:min(130px,40%);height:auto;margin:2px auto 12px}
+
+/* ---- Nouvelle version ---- */
+.tabs{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:0 8px;border:0;border-radius:999px;background:rgba(53,14,28,.96);box-shadow:0 16px 34px -14px rgba(53,14,28,.65);max-width:600px;margin:0 auto}
+.tabs .in{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 0}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 8px;border-radius:999px;color:rgba(255,255,255,.82);font-size:14px;font-weight:800}
+.tab svg{width:22px;height:22px;flex:none}
+.tab[aria-current]{background:#D9A453;color:#3A0F1C}
+@media(max-width:360px){.tab{font-size:12.5px;gap:5px}}
+.app{padding-bottom:110px}
+.bgwax{display:none}
+body{background:var(--bg)}
+a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.hero2{background:var(--bg)!important;color:var(--ink)!important;padding:18px 20px 4px!important}
+.hero2::before,.hero2::after{display:none!important}
+.hero2 .logo2{display:block;width:46px;height:46px;object-fit:cover;object-position:top;border-radius:14px;margin:0 0 18px}
+.hero2 .hi{margin:0;font-weight:700;color:#9A3A4E}
+.hero2 h1{font-size:30px;line-height:1.15;margin:6px 0 8px;color:var(--g)}
+.hero2 .hs{margin:0;color:var(--soft)}
+.sjg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
+.sj{position:relative;display:block;aspect-ratio:1/0.92;border-radius:20px;overflow:hidden;background:#551827;text-decoration:none}
+.sj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sj::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,14,28,0) 35%,rgba(53,14,28,.88))}
+.sj span{position:absolute;left:12px;right:10px;bottom:11px;z-index:1;color:#fff;font:600 16px/1.2 Lora,Georgia,serif}
+.resume2{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--chip);color:var(--g);text-decoration:none;margin:4px 0 14px}
+.resume2 span{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9A3A4E}.resume2 b{flex:1;font-family:Lora,Georgia,serif;font-size:17px}
+.mc2{display:flex;width:100%;gap:14px;align-items:center;padding:16px;border:0;border-radius:22px;background:linear-gradient(135deg,#551827,#8E3348);color:#fff;text-align:left;cursor:pointer;font:inherit;margin:4px 0 14px}
+.mc2i{flex:none;width:52px;height:52px;border-radius:50%;background:#D9A453;color:#3A0F1C;display:grid;place-items:center}
+.mc2t{flex:1}.mc2t small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F3D79A}.mc2t b{display:block;font:600 18px/1.25 Lora,Georgia,serif;margin-top:2px}
+.mc2l{display:grid;gap:8px;margin:-4px 0 14px}
+.mc2l a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--g);text-decoration:none}
+.mc2l span{flex:1}.mc2l b{display:block;font-size:15px}.mc2l small{display:block;color:var(--soft);font-size:13px}
+.tag2{margin:22px 10px 6px;text-align:center;font:italic 500 15px/1.5 Lora,Georgia,serif;color:var(--soft)}
+.sjh{position:relative;height:280px;overflow:hidden}
+.sjh img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.sjh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(53,14,28,.2),rgba(0,0,0,0) 40%,var(--bg))}
+.sjh h1{position:absolute;left:20px;right:20px;bottom:4px;z-index:1;margin:0;font-size:32px;color:var(--g)}
+.sjb{position:absolute;top:16px;left:16px;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);color:#551827;display:grid;place-items:center}
+.sjw{padding-top:4px}
+.sjt{font-size:21px;margin:22px 0 10px}
+.why{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+.why span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--chip);color:#9A3A4E;font-weight:800;display:grid;place-items:center}.why p{margin:0}
+.gest2{display:flex;gap:12px;align-items:center;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;cursor:pointer}
+.gest2 input{flex:none;width:24px;height:24px;accent-color:#551827}
+.gest2:has(input:checked) span{color:var(--soft);text-decoration:line-through}
+.sec2{display:flex;width:100%;gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.sec2 img{flex:none;width:96px;height:96px;border-radius:14px;object-fit:cover}
+.sec2 small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9A3A4E}.sec2 b{display:block;font:600 18px/1.25 Lora,Georgia,serif;color:var(--g);margin:2px 0 6px}.sec2 em{font-style:normal;font-weight:800;color:#B8843A}
+.qd{margin:20px 0 14px;padding:16px;border-radius:18px;background:var(--tb);color:var(--ink)}.qd b{color:var(--t)}.qd p{margin:4px 0 0}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat3 div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
+.stat3 b{display:block;font:700 30px/1 Lora,Georgia,serif;color:var(--g)}.stat3 span{display:block;font-size:13px;color:var(--soft);margin-top:6px;line-height:1.3}
+.lk2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.lk2 button{min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--g);font:700 15px inherit;font-family:inherit;cursor:pointer}
+.secov{display:block;width:calc(100% + 32px);margin:-16px -16px 14px;height:200px;object-fit:cover;border-radius:18px 18px 0 0}
+.exd summary{display:flex;align-items:center;gap:12px}.exth{flex:none;width:60px;height:60px;border-radius:12px;object-fit:cover}.exd summary>span:first-of-type{flex:1}
+.gsimg{display:block;width:100%;max-width:360px;aspect-ratio:1;object-fit:cover;border-radius:24px;margin:6px auto 10px}
 </style>
 </head>
 <body>
@@ -330,13 +386,10 @@ body{background:#6B1F31}
 <nav class="subnav" id="subnav" aria-label="Rubriques" hidden></nav>
 
 <section class="view" id="v-accueil">
- <header class="hero wx">
+ <header class="hero wx hero2">
   <button class="lgbtn" id="lgbtn" aria-haspopup="true" aria-expanded="false" aria-label="Langue · Language"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="lgcur">FR</span></button>
   <div class="lgm" id="lgm" hidden><button data-lang="fr" lang="fr">Français</button><button data-lang="en" lang="en">English</button><button data-lang="pt" lang="pt">Português</button><button data-lang="es" lang="es">Español</button><button data-lang="sw" lang="sw">Kiswahili</button><button data-lang="ha" lang="ha">Hausa</button><button data-lang="mg" lang="mg">Malagasy</button><button data-lang="am" lang="am">አማርኛ</button><button data-lang="so" lang="so">Soomaali</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button></div>
-  <img class="logo" src="images/mafo-logo.webp" alt="Mafo" width="489" height="700">
-  <div class="hsheet"><h1>Comprendre ce qui se passe en vous</h1>
-  <p>Votre transition</p></div>
-  <div class="sp"></div>
+  <img class="logo2" src="images/mafo-logo.webp" alt="Mafo" width="489" height="700"><p class="hi" id="hi">Bonjour</p><h1>Qu’est-ce qui vous gêne en ce moment&nbsp;?</h1><p class="hs">Touchez un sujet : vous avez tout de suite des réponses.</p>
  </header>
  <div class="wrap" id="home"></div>
 </section>
@@ -369,6 +422,9 @@ body{background:#6B1F31}
 <section class="view" id="v-communaute"><div class="wrap" id="communaute"></div></section>
 
 <section class="view" id="v-conseils"><div class="wrap" id="conseils"></div></section>
+
+<section class="view" id="v-suivi"><div class="wrap" id="suivi"></div></section>
+<section class="view" id="v-sujet"><div id="sujet"></div></section>
 
 <p class="note wrap" style="margin-top:0">Ces contenus informent et accompagnent. Ils ne remplacent pas l'avis d'un médecin ou d'une sage-femme, en particulier si vous suivez un traitement ou avez un antécédent de cancer hormonodépendant.</p>
 </div>
@@ -407,14 +463,11 @@ const ICON={
  bouger:'<circle cx="14.5" cy="4.5" r="2.2" fill="currentColor"/><path d="M7 21l3.5-6 3 2 1 4M10.5 15l1.5-5.5 4 3 3.5.5M12 9.5l-4.5 1.5-1.5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
-const TABS=[['accueil','Accueil'],['journal','Mon suivi'],['savoirs','Apprendre'],['vitalite','Vitalité'],['communaute','Communauté'],['hommes','Pour lui']];
-const GROUPS={savoirs:[['fiches','Fiches'],['ecouter','Écouter'],['conseils','Conseils']],vitalite:[['cuisine','Cuisine'],['bouger','Bouger']]};
-/* onglet Cycle : en français seulement pour l'instant */
-/* Mafo Renaissance retiré (déc. 2026) : plus d'onglet « Mon suivi » ; « Mon cycle » reste en français */
-if((window.MAFO_LANG||'fr')==='fr'){TABS[1]=['cycle','Mon cycle']}else{TABS.splice(1,1)}
+const TABS=[['accueil','Pour moi'],['explorer','Explorer'],['msuivi','Mon suivi']];
+const GROUPS={explorer:[['fiches','Fiches'],['ecouter','Écouter'],['cuisine','Cuisine'],['bouger','Bouger']],msuivi:[['suivi','Mon suivi'],['cycle','Mon cycle'],['hommes','Pour lui']]};
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
-const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
-ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
+const groupOf=v=>['sujet','miniconsult','accompagnement'].includes(v)?'accueil':Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
+ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.accueil='<path d="M12 20s-7-4.2-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.8 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/>';ICON.explorer='<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';ICON.msuivi=ICON.suivi='<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
 $('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -1313,8 +1366,8 @@ function bouger(){
  let streak=0;for(let k=td?0:1;k<365;k++){if(st.mv[dayKey(-k)])streak++;else break}
  $('bouger').innerHTML='<h2 style="font-size:28px;margin:4px 0 4px">Bouger</h2><p class="muted" style="margin:0 0 12px">30 minutes par jour, à la maison, sans matériel : une chaise, deux bouteilles d’eau et un tapis suffisent. Une séance différente chaque jour de la semaine.</p>'+
  '<nav class="chips" aria-label="Jour">'+JOURS.map((j,k)=>'<button class="chip" data-sk="'+k+'" aria-pressed="'+(k===i)+'">'+j+(k===di?' · auj.':'')+'</button>').join('')+'</nav>'+
- '<div class="card prof"><div class="k">'+(i===di?'Séance du jour':'Séance du '+['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'][i])+' · '+Math.round(secs(S)/60)+' min</div><h2>'+esc(S.t)+'</h2><p>'+esc(S.d)+'</p><button class="btn o" data-gs="'+i+'">'+(i===di&&td?'Refaire la séance':'Commencer la séance')+'</button></div>'+
- '<div class="card"><h2>Le déroulé</h2><p class="muted" style="margin:0 0 6px">Touchez un exercice pour voir comment le faire.</p>'+S.s.map(([x,t])=>'<details class="exd"><summary><span><b>'+esc(EX[x].t)+'</b><small>'+esc(EX[x].z)+'</small></span><span class="muted">'+dur(t)+'</span></summary><ol class="steps">'+EX[x].d.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol><p class="adapt"><b>Adapter</b> · '+esc(EX[x].a)+'</p></details>').join('')+'</div>'+
+ '<div class="card prof"><img class="secov" src="'+exImg(SECOV[i])+'" alt=""><div class="k">'+(i===di?'Séance du jour':'Séance du '+['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'][i])+' · '+Math.round(secs(S)/60)+' min</div><h2>'+esc(S.t)+'</h2><p>'+esc(S.d)+'</p><button class="btn o" data-gs="'+i+'">'+(i===di&&td?'Refaire la séance':'Commencer la séance')+'</button></div>'+
+ '<div class="card"><h2>Le déroulé</h2><p class="muted" style="margin:0 0 6px">Touchez un exercice pour voir comment le faire.</p>'+S.s.map(([x,t])=>'<details class="exd"><summary><img class="exth" src="'+exImg(x)+'" alt="" loading="lazy"><span><b>'+esc(EX[x].t)+'</b><small>'+esc(EX[x].z)+'</small></span><span class="muted">'+dur(t)+'</span></summary><ol class="steps">'+EX[x].d.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol><p class="adapt"><b>Adapter</b> · '+esc(EX[x].a)+'</p></details>').join('')+'</div>'+
  '<div class="card"><h2>Mon suivi</h2><p class="muted" style="margin:0 0 8px">'+done+(done>1?' séances':' séance')+' sur les 28 derniers jours'+(streak>1?' · '+streak+' jours d’affilée':'')+'.</p><div class="mvg">'+days.map(d=>'<i title="'+esc(fmtDay(d))+'" class="'+(st.mv[d]?'on':'')+(d===today()?' td':'')+'"></i>').join('')+'</div>'+
  (td?'<p style="margin:10px 0 0;font-weight:700;color:var(--g)">Séance faite aujourd’hui. Bravo.</p>':'<button class="btn alt" id="mvd" style="margin-top:12px">J’ai bougé 30 minutes aujourd’hui</button>')+'</div>'+
  '<div class="card mist"><h2>Pourquoi bouger, en 4 points</h2>'+BOUGER_ESS.map((e,k)=>'<details class="ess"'+(k<1?' open':'')+'><summary><b>'+(k+1)+'</b>'+esc(e.t)+'</summary><p>'+esc(e.d)+'</p><small>Source : '+esc(e.s)+'</small></details>').join('')+'</div>'+
@@ -1338,7 +1391,7 @@ function gsDraw(){
  const [x,sec]=S.s[gs.k],E=EX[x],nx=S.s[gs.k+1];
  const el=S.s.slice(0,gs.k).reduce((a,y)=>a+y[1],0);
  $('gsa').innerHTML='<div class="gsh"><span>Étape '+(gs.k+1)+' sur '+n+' · '+esc(E.z)+'</span><span>'+Math.round(el/60)+' / '+Math.round(secs(S)/60)+' min</span></div><div class="gsp"><i style="width:'+(100*el/secs(S))+'%"></i></div>'+
- '<h2 class="gstt">'+esc(E.t)+'</h2><div class="gstm" id="gst" aria-live="off">'+mmss(gs.left)+'</div><div class="gsbar"><i id="gsb" style="width:'+(100-100*gs.left/sec)+'%"></i></div>'+
+ '<img class="gsimg" src="'+exImg(x)+'" alt=""><h2 class="gstt">'+esc(E.t)+'</h2><div class="gstm" id="gst" aria-live="off">'+mmss(gs.left)+'</div><div class="gsbar"><i id="gsb" style="width:'+(100-100*gs.left/sec)+'%"></i></div>'+
  '<div class="gsc"><button id="gsprev" aria-label="Exercice précédent" '+(gs.k?'':'disabled')+'>‹</button><button class="big" id="gspp" aria-label="'+(gs.run?'Pause':'Démarrer')+'">'+(gs.run?IPAUSE:IPLAY)+'</button><button id="gsnext" aria-label="Exercice suivant">›</button></div>'+
  '<ol class="steps">'+E.d.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol><p class="adapt"><b>Adapter</b> · '+esc(E.a)+'</p>'+
  (nx?'<p class="muted" style="font-size:14px;margin-top:14px">Ensuite : <b>'+esc(EX[nx[0]].t)+'</b> · '+dur(nx[1])+'</p>':'<p class="muted" style="font-size:14px;margin-top:14px">Dernier exercice.</p>');
@@ -1515,18 +1568,81 @@ function rdv(id){
 setTimeout(agLoad,800);
 
 /* ---------- Accueil ---------- */
+
+/* ---------- Nouvelle version (déc. 2026) : accueil par sujet, sans questionnaire ---------- */
+let SJK='';
+const SJ=[
+ {k:'bouffees',t:'Bouffées de chaleur',S:['S00','S01','S15'],R:'R44',se:6,f:['L26'],
+  q:'Si des palpitations s’accompagnent d’un malaise, d’une douleur dans la poitrine ou d’un essoufflement, appelez le 15. Si les bouffées vous empêchent de vivre normalement, parlez-en à votre médecin : des traitements existent.'},
+ {k:'sommeil',t:'Sommeil',S:['S02'],R:'R03',se:6,f:['L27','L33'],
+  q:'Si vous dormez mal depuis plus d’un mois, si la fatigue gêne vos journées, ou si l’on vous dit que vous ronflez avec des pauses de respiration, parlez-en à votre médecin.'},
+ {k:'humeur',t:'Humeur et anxiété',S:['S04','S06'],R:'R08',se:3,f:['L29','L33'],
+  q:'Si la tristesse ou l’anxiété dure plus de deux semaines, parlez-en à votre médecin. Si vous avez des idées noires, appelez le 3114 (gratuit, 24 h/24).'},
+ {k:'fatigue',t:'Fatigue',S:['S03','S05'],R:'R17',se:1,f:['L23'],
+  q:'Si la fatigue dure plus d’un mois, demandez une prise de sang pour vérifier votre fer et votre thyroïde, surtout si vos règles sont abondantes.'},
+ {k:'poids',t:'Poids et ventre',S:['S07','S16'],R:'R13',se:4,f:['L23'],
+  q:'Faites contrôler votre tension, votre glycémie et votre cholestérol au moins une fois par an. Si une jambe gonfle d’un seul côté avec une douleur, consultez rapidement.'},
+ {k:'intimite',t:'Intimité et libido',S:['S13','S14'],R:'',se:3,f:['L79'],
+  q:'Si les rapports sont douloureux, si vous avez des brûlures urinaires à répétition ou le moindre saignement après la ménopause, consultez votre médecin ou une sage-femme.'},
+ {k:'douleurs',t:'Douleurs et articulations',S:['S09','S10'],R:'R51',se:5,f:['L40'],
+  q:'Si une articulation est rouge, chaude et gonflée, ou si vous avez mal après une chute, consultez. Après 50 ans, demandez à votre médecin si une ostéodensitométrie est utile.'},
+ {k:'regles',t:'Règles irrégulières',S:[],R:'R32',se:6,f:['L01','L04','L94'],cy:1,
+  why:['Les ovaires ovulent moins souvent : les cycles s’allongent ou se raccourcissent.','La progestérone baisse en premier, ce qui peut rendre les règles plus abondantes.','Le stress, la thyroïde ou un fibrome peuvent aussi jouer.'],
+  dos:['Noter mes règles dans « Mon cycle »','Manger des aliments riches en fer : lentilles, haricots, feuilles vertes, poisson','Demander un dosage du fer si je suis très fatiguée'],
+  q:'Consultez si vos règles durent plus de 7 jours, si vous changez de protection toutes les heures, si vous saignez entre les règles ou après un rapport, ou si vous saignez de nouveau après 12 mois sans règles.'}];
+const SJB=Object.fromEntries(SJ.map(s=>[s.k,s]));
+const SECOV=['squat','marcherapide','developpe','danse','rowing','chatvache','respiration'];
+const exImg=x=>'images/ex/'+x+(x==='ouverture'?'.svg':'.webp');
+const sjImg=k=>'images/sj/'+k+'.webp';
+const IBACK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function mcCard2(){if(!MC_ON)return'';return'<button class="mc2" data-go="miniconsult"><span class="mc2i"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6h11a2 2 0 0 1 2 2v1l3-2v10l-3-2v1a2 2 0 0 1-2 2H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="mc2t"><small>En visio · 30 minutes · '+MC_PRIX+'</small><b>Parler à une naturopathe</b></span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+mcLinks()}
+const IEXT='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function mcLinks(){return'<div class="mc2l"><a href="https://mussima.fr/accompagnements.html#groupes" target="_blank" rel="noopener"><span><b>Sessions de groupe</b><small>Tarif sur devis</small></span>'+IEXT+'</a><a href="https://mussima.fr/accompagnements.html#ateliers" target="_blank" rel="noopener"><span><b>E-learning pour les entreprises</b><small>Tarif sur devis</small></span>'+IEXT+'</a></div>'}
 function home(){
- const q=st.quiz,k=today(),e=st.j[k];
- const n=Math.floor(Date.now()/864e5);const fd=L[n%L.length];
- const p=q?(t=>t<=34?0:t<=49?1:2)(q.a.reduce((s,x)=>s+x,0)):null;
- const D=DOM[n%4],g=D.g[n%D.g.length];
- const nj=e?Object.keys(e.s).length:0;
- $('home').innerHTML=homeCy()+
- '<div class="card acc-mini nop"><div><div class="qth">Être accompagnée</div><p style="font-weight:600;margin:2px 0 8px">Vous préférez être guidée personnellement ? Notre naturopathe vous accompagne en visio, où que vous soyez, seule ou en groupe.</p><div class="row"><button class="btn alt" data-go="accompagnement">Découvrir</button><a class="btn wa" href="https://wa.me/33763562515" target="_blank" rel="noopener">WhatsApp</a></div></div></div>'+mcCard(1)+
+ const k=today(),n=Math.floor(Date.now()/864e5),D=DOM[n%4],g=D.g[n%D.g.length],hh=new Date().getHours();
+ $('hi').textContent=(hh<5||hh>=18)?'Bonsoir':'Bonjour';
+ const last=st.sjl&&SJB[st.sjl];
+ $('home').innerHTML=(last?'<a class="resume2" href="#sujet-'+last.k+'"><span>Reprendre</span><b>'+esc(last.t)+'</b><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>':'')+
+ '<div class="sjg">'+SJ.map(s=>'<a class="sj" href="#sujet-'+s.k+'"><img src="'+sjImg(s.k)+'" alt="" loading="lazy"><span>'+esc(s.t)+'</span></a>').join('')+'</div>'+
  '<div class="card flip'+(st.gx&&st.gx[k]?' on':'')+'" id="gflip"><div class="flip-in">'+'<div class="face front"><svg class="flipico" viewBox="0 0 32 32" aria-hidden="true">'+D.i+'</svg><div class="qth">Geste du jour · '+esc(D.t)+'</div><p class="muted" style="margin:4px 0 12px">Une petite attention pour vous, aujourd’hui.</p><button class="btn" data-flip aria-controls="gflip">Retourner la carte</button></div>'+'<div class="face back"><div class="qth">Geste du jour · '+esc(D.t)+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 12px">'+esc(g)+'</p><div class="row"><button class="btn alt" data-go="conseils" data-dk="'+D.k+'">Tous les conseils '+esc(D.t.toLowerCase())+'</button><button class="btn o" data-flip aria-controls="gflip">Retourner</button></div></div>'+'</div></div>'+
- (S0=>'<div class="card"><div class="qth">Bouger · '+(st.mv&&st.mv[k]?'fait aujourd’hui ✓':'30 minutes')+'</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">'+esc(S0.t)+'</p><button class="btn alt" data-go="bouger">'+(st.mv&&st.mv[k]?'Voir mon suivi':'Ma séance du jour')+'</button></div>')(SE[dIdx()])+(n0=>n0&&(window.MAFO_LANG||'fr')==='fr'?'<div class="qth" style="margin:4px 0 6px">Prochain rendez-vous</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+'<div class="card"><div class="qth">Pour lui</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Aidez votre compagnon à comprendre ce que vous vivez.</p><button class="btn alt" data-go="hommes">Voir la page « Pour lui »</button></div>'+'<div class="card mist"><div class="qth">Nouveau · Série audio</div><p style="font-size:18px;font-weight:600;margin:4px 0 8px">Ménopause & renaissance, le livre en 10 épisodes de 4 à 5 minutes</p><button class="btn alt" data-go="ecouter">Écouter la série</button></div>'+
- '<div class="qth" style="margin:4px 0 6px">Recette du jour</div><div class="rgrid" style="margin-bottom:14px">'+rcard(RC[n%RC.length])+'</div>'+'<div class="qth" style="margin:4px 0 6px">Fiche du jour</div>'+card(fd)+
- bdCard()+'<div class="card mist" style="margin-top:14px">'+(window.MAFO_OFFLINE?'':'<img class="mussig" src="images/mussima-symbole.webp" alt="Mussima" width="323" height="360">')+'<div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives de Mussima : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
+ mcCard2()+
+ (n0=>n0?'<div class="qth" style="margin:18px 0 6px">Prochain rendez-vous</div><div class="rgrid" style="margin-bottom:14px">'+agCard(n0)+'</div>':'')(agNext()[0])+
+ '<p class="tag2">Mafo ne vous pose pas de questions.<br>Elle vous donne des réponses.</p>';
+}
+function sujetPage(){
+ const s=SJB[SJK];if(!s){location.replace('#accueil');return}
+ st.sjl=s.k;st.sjv=st.sjv||{};st.sjv[s.k]=(st.sjv[s.k]||0)+1;
+ const F=s.S.map(id=>byId[id]).filter(Boolean);
+ const why=s.why||[...new Set(F.flatMap(f=>f.causes||[]))].slice(0,3);
+ const dos=s.dos||[...new Set(F.flatMap(f=>(f.sol||[]).filter(x=>!/consult|médecin|professionnel|gynéco|bilan/i.test(x))))].slice(0,4);
+ const k=today();st.sjg=st.sjg||{};const dd=(st.sjg[k]&&st.sjg[k][s.k])||[];save();
+ const Rc=s.R&&RC.find(r=>r.id===s.R),Se=SE[s.se];
+ const more=[...s.S,...s.f].map(id=>byId[id]).filter(Boolean);
+ $('sujet').innerHTML='<div class="sjh"><img src="'+sjImg(s.k)+'" alt=""><a class="sjb" href="#accueil" aria-label="Retour">'+IBACK+'</a><h1>'+esc(s.t)+'</h1></div><div class="wrap sjw">'+
+ '<p class="muted" style="margin:0 0 4px">Votre programme, à suivre à votre rythme.</p>'+
+ '<h2 class="sjt">Pourquoi ça m’arrive</h2>'+why.map((x,i)=>'<div class="why"><span>'+(i+1)+'</span><p>'+esc(x)+'</p></div>').join('')+
+ '<h2 class="sjt">Ce que je peux faire</h2>'+dos.map((x,i)=>'<label class="gest2"><input type="checkbox" data-sjg="'+i+'"'+(dd.includes(i)?' checked':'')+'><span>'+esc(x)+'</span></label>').join('')+
+ (s.cy?'<button class="btn alt" data-go="cycle" style="margin-top:4px">Ouvrir Mon cycle</button>':'')+
+ (Rc?'<h2 class="sjt">Dans mon assiette</h2><div class="rgrid">'+rcard(Rc)+'</div>':'')+
+ (Se?'<h2 class="sjt">Pour mon corps</h2><button class="sec2" data-gs="'+s.se+'"><img src="'+exImg(SECOV[s.se])+'" alt=""><span><small>Séance · '+Math.round(secs(Se)/60)+' min</small><b>'+esc(Se.t)+'</b><em>Commencer la séance</em></span></button>':'')+
+ '<h2 class="sjt">Pour aller plus loin</h2>'+more.map(card).join('')+
+ '<div class="qd"><b>Quand consulter</b><p>'+esc(s.q)+'</p></div>'+mcCard2()+'</div>';
+}
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-sjg]');if(!c||!SJK)return;const k=today();st.sjg=st.sjg||{};st.sjg[k]=st.sjg[k]||{};let a=st.sjg[k][SJK]||[];const i=+c.dataset.sjg;a=c.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);st.sjg[k][SJK]=a;save()});
+function suiviPage(){
+ const d7=[...Array(7)].map((_,i)=>dayKey(-i));
+ const mv=d7.filter(d=>st.mv&&st.mv[d]).length;
+ const ge=d7.reduce((a,d)=>a+Object.values((st.sjg&&st.sjg[d])||{}).reduce((x,y)=>x+y.length,0)+((st.gx&&st.gx[d])?1:0),0);
+ const lus=Object.keys(st.done||{}).filter(x=>byId[x]).length;
+ const vis=Object.keys(st.sjv||{}).filter(x=>SJB[x]);
+ const fav=(st.fav||[]).map(id=>byId[id]).filter(Boolean);
+ $('suivi').innerHTML='<p class="muted" style="margin:0 0 14px">Ce que vous avez fait pour vous. Pas de score, pas de bilan.</p>'+
+ '<div class="stat3"><div><b>'+mv+'</b><span>séance'+(mv>1?'s':'')+' cette semaine</span></div><div><b>'+ge+'</b><span>geste'+(ge>1?'s':'')+' cette semaine</span></div><div><b>'+lus+'</b><span>fiche'+(lus>1?'s':'')+' lue'+(lus>1?'s':'')+'</span></div></div>'+
+ (vis.length?'<div class="qth" style="margin:18px 0 8px">Mes sujets</div><nav class="chips">'+vis.map(x=>'<a class="chip" href="#sujet-'+x+'">'+esc(SJB[x].t)+'</a>').join('')+'</nav>':'')+
+ '<div style="margin-top:16px">'+bdCard()+'</div>'+
+ '<div class="qth" style="margin:18px 0 8px">Mes favoris</div>'+(fav.length?fav.map(card).join(''):'<p class="muted">Touchez l’étoile ☆ d’une fiche pour la retrouver ici.</p>')+
+ '<div class="lk2"><button data-go="cycle">Mon cycle</button><button data-go="hommes">Pour lui</button><button data-go="communaute">Agenda et lives</button><button data-go="conseils">Tous les conseils</button></div>'+
+ '<div class="card mist" style="margin-top:16px"><div class="qth">Mafo est une application Mussima</div><p style="margin:4px 0 10px">Consultations, ateliers, livres et lives : tout est sur le site.</p><a class="btn alt" href="https://mussima.fr/" target="_blank" rel="noopener">Visiter mussima.fr</a></div>';
 }
 
 /* ---------- Écouter ---------- */
@@ -1722,9 +1838,9 @@ function noContact(){if(CONTACT)return;
   el.remove()})}
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
 /* ---------- Navigation ---------- */
-const V=['accueil','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat((window.MAFO_LANG||'fr')==='fr'?['cycle']:[]);
+const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat((window.MAFO_LANG||'fr')==='fr'?['cycle']:[]);
 function show(){
- const h=location.hash.slice(1);
+ let h=location.hash.slice(1);if(h.startsWith('sujet-')){SJK=h.slice(6);h='sujet'}
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
  if(h==='bilan'||h==='journal'){location.replace('#accueil');return}
  if(!MC_ON&&h==='miniconsult'){location.replace('#accueil');return}
@@ -1739,7 +1855,7 @@ function show(){
  const gv=groupOf(v),sn=$('subnav');
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===gv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
  if(GROUPS[gv]){st.sub=st.sub||{};st.sub[gv]=v;save();sn.hidden=false;sn.style.gridTemplateColumns='repeat('+GROUPS[gv].length+',minmax(0,1fr))';sn.innerHTML=GROUPS[gv].map(x=>'<button class="k-'+x[0]+'" data-go="'+x[0]+'" aria-pressed="'+(x[0]===v)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[x[0]]+'</svg>'+esc(x[1])+'</button>').join('')}else{sn.hidden=true;sn.innerHTML=''}
- ({accueil:home,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult})[v]();miniUp();window.scrollTo(0,0)}
+ ({accueil:home,suivi:suiviPage,sujet:sujetPage,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult})[v]();miniUp();window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{
  if(cyClick(ev))return;
  const ep=ev.target.closest('[data-ep]');if(ep){playEp(+ep.dataset.ep);return}
@@ -1764,7 +1880,7 @@ document.addEventListener('click',ev=>{
  const tb=ev.target.closest('[data-tb]');if(tb){tv='b'+tb.dataset.tb;if(location.hash==='#journal')journal();else location.hash='journal';return}
  const c=ev.target.closest('[data-cat]');if(c){cat=c.dataset.cat;lib();return}
  const d=ev.target.closest('[data-d]');if(d){dk=d.dataset.d;conseils();return}
- const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0&&T.q)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
+ const g=ev.target.closest('[data-go]');if(g){let to=g.dataset.go;if(GROUPS[to])to=to==='msuivi'?'suivi':(st.sub&&st.sub[to])||GROUPS[to][0][0];if(to==='journal'&&T.s0&&T.q)tv='main';if(g.dataset.dk)dk=g.dataset.dk;if(to==='bilan'&&!GROUPS[g.dataset.go]){qi=0;qa=[]}if(location.hash==='#'+to)show();else location.hash=to}});
 document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if($('gsv').classList.contains('on'))$('gsx').click();else if($('rd').classList.contains('on'))$('rdx').click()});
 /* ---------- Geste du jour (carte à retourner) et badges ---------- */
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-flip]');if(!b)return;const c=b.closest('.flip');if(!c)return;
