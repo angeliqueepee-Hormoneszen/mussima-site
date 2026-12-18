@@ -170,6 +170,7 @@ for p in PAGES:
     e = e.replace('href="../mafo/app/index.html"', 'href="../mafo/app/index-en.html"')
     e = e.replace('href="https://mussima.fr/mafo/app/#', 'href="https://mussima.fr/mafo/app/index-en.html#')
     e = e.replace('href="../telechargements/Mafo.html"', 'href="../telechargements/Mafo-EN.html"')
+    e = re.sub(r'assets/img/mf(\d)\.webp', r'assets/img/mf\1-en.webp', e)
     open(os.path.join('en', p), 'w', encoding='utf-8').write(e)
 
 if missing:
