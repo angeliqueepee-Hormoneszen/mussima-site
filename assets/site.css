@@ -398,5 +398,11 @@ main>section:first-child .photo,main>section:first-child .portrait,main>section:
 @keyframes hz-pop{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes hz-zoom{from{transform:scale(1.15);filter:brightness(.75) saturate(.85)}to{transform:none;filter:none}}
 @keyframes hz-wave{from{background-position:0% 40%}to{background-position:100% 60%}}
-/* en-tête : menu collé au logo, langues à droite */
-@media (min-width:1240px){.top .wrap{justify-content:flex-start;max-width:none;padding-left:28px;padding-right:28px}.menu{margin-left:4px}.lang{margin-left:auto}}
+/* en-tête (ordinateur) : logo au-dessus du menu, l'ensemble centré, le logo aligné sur « Accueil » */
+@media (min-width:1240px){
+ .top .wrap{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;row-gap:2px;align-items:center;padding-top:10px;padding-bottom:8px}
+ .top .brand{grid-column:2;grid-row:1;justify-self:start;margin-left:8px}
+ .top .menu{grid-column:2;grid-row:2;margin:0}
+ .top .lang{grid-column:3;grid-row:1 / span 2;justify-self:end;margin:0}
+}
+body{overflow-x:clip}
