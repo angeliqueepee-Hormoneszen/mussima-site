@@ -1,9 +1,5 @@
 /* Mussima : apparition au défilement (fondu simple si l'utilisatrice a réduit les animations). */
 (function () {
-  // logo animé : on le fige si l'utilisatrice a réduit les animations
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video.logo-anim').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.currentTime = 0; });
-  }
   if (!('IntersectionObserver' in window)) return;
   var sel = 'main .sec-head, main section h2, main .lead, main .card, main .photo, main .portrait, main .band, main .next, main .book, main .checks, main .steps, main .event, main .btns, main figure, main .prose > p, main .prose > ul, main details';
   var vh = innerHeight;
