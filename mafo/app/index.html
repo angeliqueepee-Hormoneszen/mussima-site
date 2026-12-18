@@ -405,6 +405,77 @@ body{background:var(--bg)}
 .chip[aria-pressed=true]{background:#551827;border-color:#551827;color:#fff}
 .lgbtn{border-color:var(--line)}
 .qth{color:#551827}
+
+/* ---- Mon cycle, nouvelle version ---- */
+#v-cycle .wrap{padding-top:8px}
+.c2hero{text-align:center;padding:8px 4px 4px}
+.c2ring{display:block;width:180px;height:180px;margin:4px auto 6px}
+.c2rn{font:700 44px Lora,Georgia,serif;fill:#551827}.c2rl{font:700 12px 'Nunito Sans',sans-serif;fill:#8A7780;letter-spacing:.02em}
+.c2k{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9A3A4E}
+.c2hx h2{font-size:26px;margin:4px 0 6px;color:var(--g)}.c2hx p{margin:0 auto;max-width:30em;color:var(--soft)}
+.c2go{display:block;width:100%;min-height:54px;margin:16px 0 6px;border:0;border-radius:999px;background:#7A1F35;color:#fff;font:800 16px 'Nunito Sans',sans-serif;cursor:pointer}
+.c2go.alt{background:var(--chip);color:#7A1F35}
+.c2t{font-size:21px;margin:26px 0 10px}
+.c2card{display:block;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.c2mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.c2mh b{font:600 18px Lora,Georgia,serif;color:var(--g);text-transform:capitalize}
+.c2mh button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g);font-size:22px;cursor:pointer}
+.c2mh button[disabled]{opacity:.3;cursor:default}
+.c2g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.c2g small{font-size:12px;font-weight:800;color:#A8999E;padding:4px 0}
+.c2d{position:relative;aspect-ratio:1;border:0;border-radius:50%;background:none;color:var(--ink);font:600 15px 'Nunito Sans',sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.c2d span{display:grid;place-items:center;width:84%;height:84%;border-radius:50%}
+.c2d[disabled]{color:#C9BFC2;cursor:default}
+.c2d.f0 span{box-shadow:inset 0 0 0 2px #F2B8C4}
+.c2d.f1 span{background:#F8D3DB}.c2d.f2 span{background:#E58A9E;color:#fff}.c2d.f3 span{background:#B3263E;color:#fff}
+.c2d.pr span{box-shadow:inset 0 0 0 2px #E58A9E;border:0;background:repeating-linear-gradient(45deg,#fff 0 3px,#FBE7EB 3px 6px)}
+.c2d.td span{font-weight:800;color:#7A1F35;box-shadow:inset 0 0 0 2px #7A1F35}
+.c2d.td.f2 span,.c2d.td.f3 span{color:#fff}
+.c2d[aria-pressed=true]::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid #551827}
+.c2d i{position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#7A1F35}
+.c2lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 2px;font-size:13px;color:var(--soft)}
+.c2lg span{display:flex;align-items:center;gap:6px}.c2lg i{width:12px;height:12px;border-radius:50%}
+.c2lg .f1{background:#F8D3DB}.c2lg .f2{background:#E58A9E}.c2lg .f3{background:#B3263E}.c2lg .pr{box-shadow:inset 0 0 0 2px #E58A9E}
+.c2link{display:block;margin:10px auto 0;border:0;background:none;color:#7A1F35;font:800 14px 'Nunito Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.c2day{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.c2day h3{font-size:18px;margin:0 0 10px;text-transform:capitalize}
+.c2lab{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9A3A4E;margin:12px 0 8px}
+.c2flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.c2flow button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:#B3263E;font:700 13px 'Nunito Sans',sans-serif;cursor:pointer}
+.c2flow button span:last-child{color:var(--ink)}
+.c2flow button[aria-pressed=true]{background:#FBE7EB;border-color:#B3263E}
+.c2drops{display:flex;gap:2px;height:18px;align-items:center}.c2drops svg{width:11px;height:15px}
+.c2drops i{width:7px;height:7px;border-radius:50%;background:#F2B8C4}
+.c2sg{display:flex;flex-wrap:wrap;gap:8px}
+.c2sg button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px 'Nunito Sans',sans-serif;cursor:pointer}
+.c2sg button[aria-pressed=true]{background:#551827;border-color:#551827;color:#fff}
+.c2bars{margin-top:16px}
+.c2b{display:grid;grid-template-columns:58px 1fr 40px;gap:10px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:8px}
+.c2b i{position:relative;height:12px;border-radius:99px;background:#F3ECEA;overflow:hidden}
+.c2b i b{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#7A1F35;z-index:1}
+.c2b i u{position:absolute;top:0;bottom:0;background:#EBDDD9}
+.c2b span:last-child{text-align:right;font-weight:800;color:var(--g)}
+.c2note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.c2info{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--chip);font-size:14px}
+.c2empty{margin:0;color:var(--soft)}
+.c2sw{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.c2sw input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#7A1F35}
+.c2more{margin-top:14px}
+.c2more summary{cursor:pointer;font-weight:800;color:#7A1F35;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.c2more summary::after{content:"+";font-size:22px;line-height:1}.c2more[open] summary::after{content:"–"}
+.c2more summary::-webkit-details-marker{display:none}
+details.c2card.c2more{margin-top:0}
+.c2form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.c2form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--soft)}
+.c2form input{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;color:var(--ink);background:var(--card)}
+.c2ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+.c2ph button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:#7A1F35;font:700 12px/1.25 'Nunito Sans',sans-serif;text-align:center;cursor:pointer}
+.c2ph svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c2ph button[aria-pressed=true]{background:#7A1F35;border-color:#7A1F35;color:#fff}
+.c2tip{padding:12px 14px;border-radius:14px;background:var(--chip);margin-top:8px}.c2tip b{color:var(--g)}.c2tip p{margin:2px 0 0}
+.c2al{margin:16px 0;padding:16px;border-radius:20px;background:#FBF3EF;border:1px solid #F1DDD5}
+.c2al b{color:#9A3412}.c2al ul{margin:8px 0;padding-left:20px}.c2al p{margin:6px 0 0;font-size:14px}
+.c2card h3{font-size:16px;margin:14px 0 4px}
 </style>
 </head>
 <body>
@@ -978,23 +1049,54 @@ function cyCal(){const[y,m]=cyM.split('-').map(Number),f=new Date(y,m-1,1),n=new
   h+='<button class="cyd'+(fl!==''?' f'+fl:'')+(k===t?' td':'')+'" data-cyd="'+k+'" aria-pressed="'+(k===cyS)+'" aria-label="'+esc(lab)+'"'+(k>t?' disabled':'')+'>'+d+(e&&e.x&&e.x.length?'<i></i>':'')+'</button>'}
  return'<div class="day"><button data-cym="-1" aria-label="Mois précédent">‹</button><b>'+esc(f.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))+'</b><button data-cym="1" aria-label="Mois suivant"'+(cyM>=t.slice(0,7)?' disabled style="opacity:.35"':'')+'>›</button></div><div class="cyg">'+['L','M','M','J','V','S','D'].map(x=>'<small aria-hidden="true">'+x+'</small>').join('')+h+'</div>'}
 function cycle(){const D=cyData(),A=cyAlerts(D),ph=cyPhase(D),e=CY.d[cyS]||{},k=cyP||ph||'r',F=PH4[k],R=D.R,mx=Math.max(35,...R.map(c=>c.n));
- const big=!D.L?'<h2>Notez vos premières règles</h2><p style="margin:0">Touchez un jour du calendrier, puis choisissez le flux. Pour aller plus vite, ajoutez aussi vos règles passées.</p>':
-  '<h2 style="font-size:30px">'+(D.on?'Règles · jour '+D.day:D.day>=365?'12 mois sans règles':'Jour '+D.day+' du cycle')+'</h2><p style="margin:0">'+(D.on?'Prenez soin de vous aujourd’hui.':D.day>=365?(CY.h?'Votre contraception peut masquer l’arrêt naturel des règles. Faites le point avec un médecin ou une sage-femme.':'Sans contraception hormonale, c’est le repère de la ménopause. Parlez-en à un professionnel de santé. À partir de maintenant, tout saignement doit vous amener à consulter.'):
-   D.day>=60?'Plus de 60 jours depuis vos dernières règles. C’est fréquent quand la transition avance. Si une grossesse est possible, faites un test.':
-   ph?esc(PH4[ph].t)+' (estimation). '+(D.day>D.av?'Vos règles étaient attendues vers le ':'Prochaines règles vers le ')+esc(kd(addK(D.L.s,D.av)).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+'.':CY.h?'Avec une contraception hormonale, Mafo n’estime pas les phases.':D.C.length<2?'Notez encore quelques cycles : Mafo pourra alors estimer vos phases si elles sont régulières.':'Vos cycles varient : Mafo ne peut pas estimer vos phases. Fiez-vous à ce que vous ressentez.')+'</p>';
- $('cycle').innerHTML='<h2 style="font-size:28px;margin:4px 0 12px">Mon cycle</h2><div class="card prof"><div class="k">Aujourd’hui</div>'+big+'</div>'+
- (A.length?'<div class="card cyal" role="status"><h2 style="font-size:19px">À montrer à un professionnel de santé</h2><ul class="cl">'+A.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p style="margin:8px 0 0">Ces signes ont souvent une cause bénigne, mais ils méritent un avis : médecin, gynécologue ou sage-femme.'+(A.some(x=>x.includes('toutes les heures'))?' <b>Si cela dure depuis plusieurs heures, ou si vous avez un malaise, appelez le 15 ou le 112, ou les urgences de votre pays.</b>':'')+'</p></div>':'')+
- '<div class="card">'+cyCal()+'<div class="cyl"><span><i class="f0"></i>Traces</span><span><i class="f1"></i>Léger</span><span><i class="f2"></i>Moyen</span><span><i class="f3"></i>Abondant</span></div>'+
- (cyS!==today()||cyM!==today().slice(0,7)?'<button class="btn alt" data-cyt="1" style="margin-top:12px">Revenir à aujourd’hui</button>':'')+'<h3 style="margin:16px 0 8px">'+esc(fmtDay(cyS))+'</h3><div class="qth">Flux</div><div class="row" style="gap:8px;margin:6px 0 12px">'+CYF.map(x=>'<button class="chip" data-cyf="'+x[0]+'" aria-pressed="'+(e.f===x[0])+'">'+x[1]+'</button>').join('')+'</div><div class="qth">Signes</div><div class="row" style="gap:8px;margin-top:6px">'+CYX.map(x=>'<button class="chip" data-cyx="'+x[0]+'" aria-pressed="'+!!(e.x&&e.x.includes(x[0]))+'">'+x[1]+'</button>').join('')+'</div></div>'+
- '<details class="card cyp"'+(D.P.length<2?' open':'')+'><summary>Ajouter des règles passées</summary><p class="muted" style="margin:8px 0 0">Deux ou trois suffisent pour commencer. Une date approximative convient.</p><label class="fl">Premier jour<input type="date" id="cy-s" max="'+today()+'"></label><label class="fl">Nombre de jours<input type="number" id="cy-n" min="1" max="15" value="5" inputmode="numeric"></label><button class="btn alt" id="cy-a" style="margin-top:12px">Ajouter</button><p class="saved" id="cy-m" role="status">'+esc(cyMsg)+'</p></details>'+
- '<div class="card"><h2>Ce que montrent vos cycles</h2>'+(R.length?'<p class="muted" style="margin:0 0 10px">'+(R.length>1?R.every(c=>c.n===R[0].n)?R[0].n+' jours à chaque cycle.':'Entre '+Math.min(...R.map(c=>c.n))+' et '+Math.max(...R.map(c=>c.n))+' jours, '+D.av+' en moyenne.':'Un premier cycle complet.')+'</p>'+R.map(c=>'<div class="cyb"><span>'+esc(kd(c.s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))+'</span><i><b style="width:'+Math.round(c.n/mx*100)+'%"></b></i><span>'+c.n+' j</span></div>').join('')+
-  (!CY.h&&D.vary>=2?'<p style="margin:12px 0 0">La durée de vos cycles change de 7 jours ou plus, à plusieurs reprises. C’est l’un des repères que les médecins utilisent pour décrire le début de la transition vers la ménopause. Ce n’est pas un diagnostic : d’autres causes existent.</p>':''):'<p class="muted" style="margin:0">Dès que deux règles sont notées, la durée de vos cycles s’affiche ici.</p>')+
-  '<label class="gest" style="margin-top:12px"><input type="checkbox" id="cy-h"'+(CY.h?' checked':'')+'><span>Je prends une contraception hormonale (pilule, implant, stérilet hormonal…)</span></label></div>'+
- '<div class="card"><h2>Conseils selon la phase</h2><p class="muted" style="margin:0 0 10px">'+(ph?'Votre phase du moment est déjà choisie.':'Choisissez la phase qui ressemble à ce que vous vivez.')+'</p><div class="row" style="gap:8px;margin-bottom:12px">'+Object.keys(PH4).map(x=>'<button class="chip" data-cyh="'+x+'" aria-pressed="'+(x===k)+'">'+esc(PH4[x].t)+'</button>').join('')+'</div><div class="qth">'+esc(F.j)+'</div><p style="margin:4px 0 12px">'+esc(F.d)+'</p>'+F.a.map(a=>'<h3 style="margin:10px 0 2px">'+esc(a[0])+'</h3><p style="margin:0">'+esc(a[1])+'</p>').join('')+'<p class="muted" style="font-size:14px;margin:14px 0 0">Ce sont des conseils de confort. La recherche n’a pas montré qu’il faille manger ou bouger autrement à chaque phase : votre énergie reste le meilleur guide.</p></div>'+
- '<div class="card"><h2>Comprendre ce qui change</h2><h3 style="margin:8px 0 4px">Un cycle régulier</h3>'+cySvg(0)+'<h3 style="margin:14px 0 4px">À la périménopause</h3>'+cySvg(1)+'<div class="cyl"><span><i style="background:var(--t)"></i>Œstrogènes</span><span><i style="background:var(--o)"></i>Progestérone</span><span><i style="background:#B3263E"></i>Règles</span></div><p class="muted" style="font-size:13px;margin:4px 0 12px">Schéma simplifié sur deux mois. Chaque femme a le sien.</p><ul class="cl"><li>L’ovulation devient irrégulière. Sans ovulation, l’ovaire produit très peu de progestérone.</li><li>Les cycles raccourcissent souvent d’abord, puis s’espacent.</li><li>Les règles peuvent devenir plus abondantes, ou au contraire plus légères.</li><li>Certaines femmes ne voient presque aucun changement avant leurs dernières règles.</li></ul><p style="margin:12px 0 0"><b>Une grossesse reste possible.</b> Ne vous servez pas de ce calendrier comme contraception. Sans contraception hormonale, on conseille en général de la garder jusqu’à 12 mois sans règles après 50 ans, et 24 mois avant 50 ans.</p></div>'+
+ const pl=D.P.slice(-6).map(p=>p.n),pav=pl.length?Math.round(pl.reduce((a,b)=>a+b,0)/pl.length):5;
+ const nx=D.L&&D.av&&D.reg?addK(D.L.s,D.av):null,pred=new Set();if(nx&&!D.on)for(let i=0;i<Math.max(3,pav);i++)pred.add(addK(nx,i));
+ const fdt=x=>kd(x).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+ /* anneau du jour */
+ const C=2*Math.PI*62,tot=D.av||28,fr=D.L?Math.min(1,D.day/tot):0,pf=Math.min(1,pav/tot);
+ const ang=fr*360-90,mxp=80+62*Math.cos(ang*Math.PI/180),myp=80+62*Math.sin(ang*Math.PI/180);
+ const ring='<svg class="c2ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="62" fill="none" stroke="#F3ECEA" stroke-width="14"/>'+
+  (D.L?'<circle cx="80" cy="80" r="62" fill="none" stroke="'+(D.on?'#B3263E':'#7A1F35')+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+Math.max(1,C*fr).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 80 80)"/>'+
+  '<circle cx="80" cy="80" r="62" fill="none" stroke="#E58A9E" stroke-width="14" stroke-dasharray="'+(C*Math.min(pf,fr)).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 80 80)"/>'+
+  '<circle cx="'+mxp.toFixed(1)+'" cy="'+myp.toFixed(1)+'" r="10" fill="#fff" stroke="'+(D.on?'#B3263E':'#7A1F35')+'" stroke-width="4"/>':'')+
+  '<text x="80" y="'+(D.L?74:86)+'" text-anchor="middle" class="c2rn">'+(D.L?(D.day>=365?'12+':D.day):'–')+'</text>'+(D.L?'<text x="80" y="100" text-anchor="middle" class="c2rl">'+(D.day>=365?'mois':D.on?'jour de règles':'jour du cycle')+'</text>':'')+'</svg>';
+ const title=!D.L?'Notez vos premières règles':D.on?'Règles en cours':D.day>=365?'12 mois sans règles':ph?PH4[ph].t:'Cycle en cours';
+ const sub=!D.L?'Touchez « Mes règles ont commencé » le premier jour, ou ajoutez vos règles passées plus bas.':
+  D.on?'Prenez soin de vous aujourd’hui. Notez le flux chaque jour, c’est rapide.':
+  D.day>=365?(CY.h?'Votre contraception peut masquer l’arrêt naturel des règles. Faites le point avec un médecin ou une sage-femme.':'Sans contraception hormonale, c’est le repère de la ménopause. Tout nouveau saignement doit vous amener à consulter.'):
+  D.day>=60?'Plus de 60 jours depuis vos dernières règles : c’est fréquent quand la transition avance. Si une grossesse est possible, faites un test.':
+  nx?(D.day>D.av?'Vos règles étaient attendues vers le '+fdt(nx)+'. Un retard est fréquent à cette période.':'Prochaines règles estimées vers le '+fdt(nx)+'.'):
+  CY.h?'Avec une contraception hormonale, Mafo n’estime pas les phases.':D.C.length<2?'Notez encore quelques cycles : Mafo pourra estimer la date des prochaines règles.':'Vos cycles varient : Mafo ne fait pas de prévision. Fiez-vous à ce que vous ressentez.';
+ /* calendrier */
+ const [y,m]=cyM.split('-').map(Number),f1=new Date(y,m-1,1),nd=new Date(y,m,0).getDate(),o=(f1.getDay()+6)%7,td=today();
+ let cal='';for(let i=0;i<o;i++)cal+='<span></span>';
+ for(let d=1;d<=nd;d++){const q=cyM+'-'+String(d).padStart(2,'0'),en=CY.d[q],fl=en&&en.f!=null?en.f:'',sg=en&&en.x&&en.x.length,lab=fmtDay(q)+(fl!==''?', '+CYF[+fl][1].toLowerCase():'')+(sg?', signes notés':'')+(pred.has(q)?', règles prévues':'');
+  cal+='<button class="c2d'+(fl!==''?' f'+fl:'')+(q===td?' td':'')+(pred.has(q)&&fl===''?' pr':'')+'" data-cyd="'+q+'" aria-pressed="'+(q===cyS)+'" aria-label="'+esc(lab)+'"'+(q>td?' disabled':'')+'><span>'+d+'</span>'+(sg?'<i></i>':'')+'</button>'}
+ const drop=n=>'<span class="c2drops">'+Array.from({length:Math.max(1,n)},()=>'<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1c3 4 5 6.6 5 9a5 5 0 0 1-10 0c0-2.4 2-5 5-9z" fill="currentColor"/></svg>').join('')+'</span>';
+ const PI={r:'<path d="M12 3c3.6 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.4-6.4 6-11z"/>',f:'<path d="M12 20v-8M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.4-5-6-5 0 3 2.4 5 6 5z"/>',o:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',l:'<path d="M16 4a8 8 0 1 0 4 14A9.5 9.5 0 0 1 16 4z"/>'};
+ $('cycle').innerHTML=
+ '<section class="c2hero">'+ring+'<div class="c2hx"><span class="c2k">Aujourd’hui · '+esc(fmtDay(td))+'</span><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+
+ (D.on?'<button class="c2go alt" data-cyt="1">Noter le flux d’aujourd’hui</button>':'<button class="c2go" data-cyq="1">Mes règles ont commencé aujourd’hui</button>')+'</section>'+
+ (A.length?'<div class="c2al" role="status"><b>À montrer à un professionnel de santé</b><ul>'+A.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>Ces signes ont souvent une cause bénigne, mais ils méritent un avis : médecin, gynécologue ou sage-femme.'+(A.some(x=>x.includes('toutes les heures'))?' <b>Si cela dure depuis plusieurs heures, ou si vous avez un malaise, appelez le 15 ou le 112.</b>':'')+'</p></div>':'')+
+ '<h2 class="c2t">Mon calendrier</h2><section class="c2card">'+
+ '<div class="c2mh"><button data-cym="-1" aria-label="Mois précédent">‹</button><b>'+esc(f1.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))+'</b><button data-cym="1" aria-label="Mois suivant"'+(cyM>=td.slice(0,7)?' disabled':'')+'>›</button></div>'+
+ '<div class="c2g">'+['L','M','M','J','V','S','D'].map(x=>'<small aria-hidden="true">'+x+'</small>').join('')+cal+'</div>'+
+ '<div class="c2lg"><span><i class="f1"></i>Léger</span><span><i class="f2"></i>Moyen</span><span><i class="f3"></i>Abondant</span>'+(pred.size?'<span><i class="pr"></i>Prévu</span>':'')+'</div>'+
+ (cyS!==td||cyM!==td.slice(0,7)?'<button class="c2link" data-cyt="1">Revenir à aujourd’hui</button>':'')+
+ '<div class="c2day"><h3>'+esc(fmtDay(cyS))+'</h3><div class="c2lab">Flux</div><div class="c2flow">'+CYF.map(x=>'<button data-cyf="'+x[0]+'" aria-pressed="'+(e.f===x[0])+'">'+(x[0]==='0'?'<span class="c2drops"><i></i></span>':drop(+x[0]))+'<span>'+x[1]+'</span></button>').join('')+'</div>'+
+ '<div class="c2lab">Signes</div><div class="c2sg">'+CYX.map(x=>'<button data-cyx="'+x[0]+'" aria-pressed="'+!!(e.x&&e.x.includes(x[0]))+'">'+x[1]+'</button>').join('')+'</div></div></section>'+
+ '<h2 class="c2t">Mes cycles</h2><section class="c2card">'+(R.length?'<div class="stat3"><div><b>'+(D.av||'–')+'</b><span>jours de cycle en moyenne</span></div><div><b>'+pav+'</b><span>jours de règles en moyenne</span></div><div><b>'+R.length+'</b><span>cycle'+(R.length>1?'s':'')+' noté'+(R.length>1?'s':'')+'</span></div></div>'+
+  '<div class="c2bars">'+R.map(c=>'<div class="c2b"><span>'+esc(kd(c.s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))+'</span><i><b style="width:'+Math.round(c.n/mx*100)+'%"></b><u style="left:'+Math.round(21/mx*100)+'%;width:'+Math.round(14/mx*100)+'%"></u></i><span>'+c.n+' j</span></div>').join('')+'</div><p class="c2note">La zone claire montre des cycles de 21 à 35 jours.</p>'+
+  (!CY.h&&D.vary>=2?'<p class="c2info">La durée de vos cycles change de 7 jours ou plus, à plusieurs reprises. C’est l’un des repères que les médecins utilisent pour décrire le début de la transition vers la ménopause. Ce n’est pas un diagnostic : d’autres causes existent.</p>':''):
+  '<p class="c2empty">Dès que deux règles sont notées, la durée de vos cycles s’affiche ici.</p>')+
+ '<label class="c2sw"><input type="checkbox" id="cy-h"'+(CY.h?' checked':'')+'><span>Je prends une contraception hormonale (pilule, implant, stérilet hormonal…)</span></label>'+
+ '<details class="cyp c2more"'+(D.P.length<2?' open':'')+'><summary>Ajouter des règles passées</summary><p class="c2note">Deux ou trois suffisent pour commencer. Une date approximative convient.</p><div class="c2form"><label>Premier jour<input type="date" id="cy-s" max="'+td+'"></label><label>Nombre de jours<input type="number" id="cy-n" min="1" max="15" value="5" inputmode="numeric"></label></div><button class="c2go alt" id="cy-a">Ajouter</button><p class="saved" id="cy-m" role="status">'+esc(cyMsg)+'</p></details></section>'+
+ '<h2 class="c2t">Conseils selon la phase</h2><section class="c2card"><p class="c2note" style="margin-top:0">'+(ph?'Votre phase du moment est déjà choisie.':'Choisissez la phase qui ressemble à ce que vous vivez.')+'</p><div class="c2ph">'+Object.keys(PH4).map(x=>'<button data-cyh="'+x+'" aria-pressed="'+(x===k)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+PI[x]+'</svg><span>'+esc(PH4[x].t)+'</span></button>').join('')+'</div>'+
+ '<div class="c2lab">'+esc(F.j)+'</div><p>'+esc(F.d)+'</p>'+F.a.map(a=>'<div class="c2tip"><b>'+esc(a[0])+'</b><p>'+esc(a[1])+'</p></div>').join('')+'<p class="c2note">Ce sont des conseils de confort. La recherche n’a pas montré qu’il faille manger ou bouger autrement à chaque phase : votre énergie reste le meilleur guide.</p></section>'+
+ '<details class="c2card c2more"><summary>Comprendre ce qui change</summary><h3>Un cycle régulier</h3>'+cySvg(0)+'<h3>À la périménopause</h3>'+cySvg(1)+'<div class="c2lg"><span><i style="background:var(--t)"></i>Œstrogènes</span><span><i style="background:var(--o)"></i>Progestérone</span><span><i style="background:#B3263E"></i>Règles</span></div><ul class="cl"><li>L’ovulation devient irrégulière. Sans ovulation, l’ovaire produit très peu de progestérone.</li><li>Les cycles raccourcissent souvent d’abord, puis s’espacent.</li><li>Les règles peuvent devenir plus abondantes, ou au contraire plus légères.</li><li>Certaines femmes ne voient presque aucun changement avant leurs dernières règles.</li></ul><p><b>Une grossesse reste possible.</b> Ne vous servez pas de ce calendrier comme contraception. Sans contraception hormonale, on conseille en général de la garder jusqu’à 12 mois sans règles après 50 ans, et 24 mois avant 50 ans.</p></details>'+
  ['L01','L04'].filter(i=>byId[i]).map(i=>card(byId[i])).join('')+
- '<div class="card cyal"><h2>Quand consulter</h2><ul class="cl"><li>Vos règles durent plus de 7 jours, ou reviennent à moins de 3 semaines d’intervalle.</li><li>Elles sont très abondantes, avec de gros caillots.</li><li>Vous saignez entre les règles ou après un rapport.</li><li>Vous saignez après 12 mois ou plus sans règles.</li><li>Vos règles s’arrêtent ou s’espacent nettement avant 45 ans.</li><li>Vous êtes très fatiguée, pâle ou essoufflée : un manque de fer est possible.</li></ul><p style="margin:10px 0 0"><b>En urgence, appelez le 15 ou le 112, ou les urgences de votre pays</b>, si vous changez de protection toutes les heures pendant plusieurs heures, si vous faites un malaise, ou si vous saignez avec de fortes douleurs alors qu’une grossesse est possible.</p></div>'+
- '<details class="card src"><summary>Sources de cette page</summary><ul><li><a href="https://www.sante.fr/menopause-perimenopause/symptomes-menopause" target="_blank" rel="noopener">Santé.fr : les symptômes de la ménopause et quand consulter</a></li><li><a href="https://www.sante.fr/menopause-perimenopause/idees-recues-sur-menopause" target="_blank" rel="noopener">Santé.fr : idées reçues, dont la contraception</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3232023" target="_blank" rel="noopener">Les saignements pendant la périménopause (revue, en anglais)</a></li><li><a href="https://www.larevuedupraticien.fr/article/regles-hemorragiques" target="_blank" rel="noopener">La Revue du praticien : règles hémorragiques</a></li></ul></details>'+
+ '<div class="c2al"><b>Quand consulter</b><ul><li>Vos règles durent plus de 7 jours, ou reviennent à moins de 3 semaines d’intervalle.</li><li>Elles sont très abondantes, avec de gros caillots.</li><li>Vous saignez entre les règles ou après un rapport.</li><li>Vous saignez après 12 mois ou plus sans règles.</li><li>Vos règles s’arrêtent ou s’espacent nettement avant 45 ans.</li><li>Vous êtes très fatiguée, pâle ou essoufflée : un manque de fer est possible.</li></ul><p><b>En urgence, appelez le 15 ou le 112</b>, si vous changez de protection toutes les heures pendant plusieurs heures, si vous faites un malaise, ou si vous saignez avec de fortes douleurs alors qu’une grossesse est possible.</p></div>'+
+'<details class="card src"><summary>Sources de cette page</summary><ul><li><a href="https://www.sante.fr/menopause-perimenopause/symptomes-menopause" target="_blank" rel="noopener">Santé.fr : les symptômes de la ménopause et quand consulter</a></li><li><a href="https://www.sante.fr/menopause-perimenopause/idees-recues-sur-menopause" target="_blank" rel="noopener">Santé.fr : idées reçues, dont la contraception</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3232023" target="_blank" rel="noopener">Les saignements pendant la périménopause (revue, en anglais)</a></li><li><a href="https://www.larevuedupraticien.fr/article/regles-hemorragiques" target="_blank" rel="noopener">La Revue du praticien : règles hémorragiques</a></li></ul></details>'+
  '<p class="note">Vos dates et vos signes restent sur votre téléphone. Cette page informe, elle ne remplace pas un avis médical.</p>'+(Object.keys(CY.d).length?'<div class="row" style="margin-bottom:14px"><button class="btn alt" id="cy-x">'+(cyDel?'Confirmer : tout effacer':'Effacer mon suivi du cycle')+'</button>'+(cyDel?'<button class="btn" id="cy-n0">Garder</button>':'')+'</div>':'');
  const re=()=>{save();home();cyKeep()};
  $('cy-h').onchange=ev=>{CY.h=ev.target.checked?1:0;re()};
@@ -1009,6 +1111,7 @@ function cyKeep(){const p0=document.querySelector('.cyp'),op=p0&&p0.open,y=scrol
 function cyClick(ev){const g=n=>{const b=ev.target.closest('[data-'+n+']');return b?b.dataset[n]:null};let v;
  if((v=g('cyd'))!=null){cyS=v;cyKeep();return true}
  if((v=g('cym'))!=null){const[y,m]=cyM.split('-').map(Number),d=new Date(y,m-1+ +v,1);cyM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');cyKeep();return true}
+ if(g('cyq')!=null){const q=today();CY.d[q]=Object.assign({x:[]},CY.d[q]);if(!CYB(q))CY.d[q].f='2';cyS=q;cyM=q.slice(0,7);save();home();cyKeep();return true}
  if(g('cyt')!=null){cyS=today();cyM=cyS.slice(0,7);cyKeep();return true}
  if((v=g('cyh'))!=null){cyP=v;cyKeep();return true}
  const f=g('cyf'),x=g('cyx');if(f==null&&x==null)return false;
