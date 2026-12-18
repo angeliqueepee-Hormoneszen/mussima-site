@@ -341,3 +341,34 @@ footer{padding:36px 0 22px}.legal{margin-top:22px;padding-top:16px}
 .hero::after{height:32px}
 .hero>.wrap{position:relative;z-index:1}
 .hero .portrait{margin-bottom:26px}
+
+/* ---------- Animations discrètes ---------- */
+@media (prefers-reduced-motion: no-preference){
+ /* accueil : la photo s'éclaircit et avance très lentement, le titre apparaît en douceur */
+ .hero-big img{animation:hz-zoom 18s ease-out both}
+ .hero-txt h1{animation:hz-up 1s .25s cubic-bezier(.2,.7,.2,1) both}
+ .hero-txt .btns{animation:hz-up 1s .55s cubic-bezier(.2,.7,.2,1) both}
+ .p-hero h1,.p-hero .eyebrow,.p-hero .lead{animation:hz-up .9s cubic-bezier(.2,.7,.2,1) both}
+ .p-hero .lead{animation-delay:.18s}
+ /* apparition au défilement */
+ .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+ .rv.in{opacity:1;transform:none}
+ /* survol */
+ .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .8s cubic-bezier(.2,.7,.2,1)}
+ .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(126,18,48,.32)}
+ .card.rv:not(.in){transform:translateY(22px)}
+ .card-ico{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+ .card:hover .card-ico{transform:scale(1.05)}
+ .card .more{transition:letter-spacing .3s}
+ .card:hover .more{letter-spacing:.02em}
+ .photo>img:first-child{transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .9s}
+ .photo:hover>img:first-child{transform:translateY(-4px);box-shadow:0 22px 44px -18px rgba(126,18,48,.35)}
+ .btn{transition:transform .25s,background .25s,box-shadow .25s}
+ .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(126,18,48,.45)}
+ .next{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .8s}
+ .next:hover{transform:translateY(-3px)}
+ .next .next-go{transition:transform .3s}
+ .next:hover .next-go{transform:translateX(4px)}
+}
+@keyframes hz-zoom{from{transform:scale(1.06);filter:brightness(.9)}to{transform:none;filter:none}}
+@keyframes hz-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
