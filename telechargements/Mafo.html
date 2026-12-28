@@ -477,6 +477,19 @@ details.c2card.c2more{margin-top:0}
 .c2al{margin:16px 0;padding:16px;border-radius:20px;background:#FBF3EF;border:1px solid #F1DDD5}
 .c2al b{color:#9A3412}.c2al ul{margin:8px 0;padding-left:20px}.c2al p{margin:6px 0 0;font-size:14px}
 .c2card h3{font-size:16px;margin:14px 0 4px}
+.tabs .in.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.tabs .in.t4 .tab{flex-direction:column;gap:2px;font-size:11.5px;min-height:54px;padding:0 2px;border-radius:22px}.tabs .in.t4 .tab svg{width:20px;height:20px}}
+.csteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cstep{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--chip);border:0;border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.cstep .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gd);color:#fff;display:grid;place-items:center;font-weight:800}
+.cstep b{display:block;font-size:15.5px}.cstep small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.mapls{display:grid;gap:8px}
+.mapl{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--g);text-decoration:none}
+.mapl span{flex:1}.mapl b{display:block;font-size:15px}.mapl small{display:block;color:var(--soft);font-size:13px}.mapl svg{width:22px;height:22px;flex:none}
+.cbar{margin:10px 0}.cbl{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.cbl small{font-weight:600}.cbl .up{color:#2C6549}.cbl .dn{color:var(--t)}
+.cbt{position:relative;height:10px;border-radius:99px;background:var(--chip);margin-top:4px;overflow:visible}.cbt i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--gd)}.cbt em{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink);opacity:.6}
+#v-care ul{padding-left:1.2em}
+#v-care input[type=range]{accent-color:var(--gd)}
 </style>
 </head>
 <body>
@@ -524,6 +537,7 @@ details.c2card.c2more{margin-top:0}
 
 <section class="view" id="v-suivi"><div class="wrap" id="suivi"></div></section>
 <section class="view" id="v-sujet"><div id="sujet"></div></section>
+<section class="view" id="v-care"><div class="wrap" id="care"></div></section>
 
 <p class="note wrap" style="margin-top:0">Ces contenus informent et accompagnent. Ils ne remplacent pas l'avis d'un médecin ou d'une sage-femme, en particulier si vous suivez un traitement ou avez un antécédent de cancer hormonodépendant.</p>
 </div>
@@ -566,12 +580,13 @@ const ICON={
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','Pour moi'],['explorer','Explorer'],['msuivi','Mon suivi']];
+ICON.care='<path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';if(['fr','en'].includes(window.MAFO_LANG||'fr'))TABS.push(['care','Mafo Care']);
 const GROUPS={explorer:[['fiches','Fiches'],['ecouter','Écouter'],['cuisine','Cuisine'],['bouger','Bouger']],msuivi:[['suivi','Mon suivi'],['cycle','Mon cycle'],['hommes','Pour lui']]};
 const CYL=true;if(!CYL)GROUPS.msuivi=GROUPS.msuivi.filter(x=>x[0]!=='cycle');
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 const groupOf=v=>['sujet','miniconsult','accompagnement'].includes(v)?'accueil':Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.accueil='<path d="M12 20s-7-4.2-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.8 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/>';ICON.explorer='<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';ICON.msuivi=ICON.suivi='<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
-$('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
+$('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');if(TABS.length===4)$('tabs').classList.add('t4');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
@@ -1972,8 +1987,179 @@ function noContact(){if(CONTACT)return;
   const n=el.closest('p.note');if(n){n.remove();return}
   el.remove()})}
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
+/* ---------- Mafo Care (Mafo Renaissance) : parcours payant, français ---------- */
+const CARE_ON=['fr','en'].includes(window.MAFO_LANG||'fr');
+const CARE_M='9,99 €',CARE_Y='89,99 €',CARE_PM='https://paypal.me/MUSSIMAHZ/9.99EUR',CARE_PY='https://paypal.me/MUSSIMAHZ/89.99EUR';
+const CARE_CODES=['RENAISSANCE2027'];
+const CA=st.care=Object.assign({acc:false,s:'intro',a:{},al:{},addr:'',pays:'France',start:null,ck:{},b0:null},st.care||{});
+const cav=k=>CA.a[k];
+const CDOM=MCP[3].f.map(f=>[f[1],f[2],f[3]]);
+const CQ=[
+ {t:'Vous',f:[['num','age','Votre âge'],['radio','cyc','Vos cycles en ce moment',MCP[2].f[2][3]],['txt','debut','Depuis quand ressentez-vous des changements ?']]},
+ {t:'Vos symptômes',i:'Pour chaque thème qui vous concerne, cochez ce que vous ressentez et notez la gêne de 0 à 10.',f:MCP[3].f},
+ {t:'Vos antécédents',i:'Seulement ce qui a été diagnostiqué par un professionnel de santé.',f:MCP[4].f},
+ {t:'Vos traitements',i:MCP[5].i,f:MCP[5].f},
+ {t:'Votre mode de vie',f:MCP[6].f.filter(f=>['reg','al','ap2','som','somr','st','tab','alc','caf'].includes(f[1]))},
+ {t:'Vos priorités',i:'Choisissez jusqu’à 3 thèmes sur lesquels vous voulez avancer en premier.',f:[['chk','prio','Mes priorités',CDOM.map(d=>[d[0],d[1]])]]}];
+const CQS={cy:['Mes cycles changent : est-ce le début de la périménopause ?','Faut-il vérifier mon taux de fer (ferritine) si mes règles sont abondantes ?','Une échographie pelvienne est-elle utile dans mon cas ?'],
+ ch:['Quelles options existent pour soulager mes bouffées de chaleur, avec ou sans hormones ?','Un traitement hormonal de la ménopause est-il possible pour moi, compte tenu de mes antécédents ?'],
+ so:['Mon sommeil peut-il être lié à la périménopause, à l’apnée du sommeil ou à autre chose ?','Un bilan du sommeil est-il utile ?'],
+ hu:['Mes changements d’humeur sont-ils liés aux hormones, au stress, ou faut-il un soutien psychologique ?','Pouvez-vous m’orienter vers un ou une psychologue ?'],
+ in:['Quels soins locaux existent pour la sécheresse et l’inconfort intime ?','Une rééducation du périnée peut-elle m’aider ?'],
+ se:['À quel rythme dois-je faire ma mammographie ?','Ce changement dans mon sein doit-il être exploré ?'],
+ po:['Faut-il vérifier ma glycémie, mon cholestérol et ma thyroïde ?','Quel accompagnement nutritionnel me conseillez-vous ?'],
+ co:['Ma tension et mon cœur doivent-ils être vérifiés ?','Mes palpitations nécessitent-elles un examen (électrocardiogramme) ?'],
+ os:['Une ostéodensitométrie est-elle indiquée pour moi ?','Mes douleurs articulaires peuvent-elles être liées à la ménopause ?'],
+ pe:['Mes changements de peau ou de cheveux méritent-ils un bilan (thyroïde, fer) ?'],
+ di:['Mes troubles digestifs nécessitent-ils un examen ?'],
+ au:['Ma fatigue inhabituelle doit-elle faire l’objet d’une prise de sang ?']};
+const CPRO={cy:['Gynécologue','Sage-femme'],ch:['Gynécologue','Médecin généraliste'],so:['Médecin du sommeil','Sophrologue'],hu:['Psychologue','Sophrologue'],in:['Sage-femme','Kinésithérapeute périnéal','Sexologue'],se:['Gynécologue','Centre de radiologie mammographie'],po:['Diététicien nutritionniste','Naturopathe','Coach sportif'],co:['Cardiologue','Activité physique adaptée'],os:['Kinésithérapeute','Ostéopathe','Rhumatologue'],pe:['Dermatologue'],di:['Gastro-entérologue','Diététicien nutritionniste'],au:['Médecin généraliste']};
+const CANNU=[['Santé',['Médecin généraliste','Gynécologue','Sage-femme','Endocrinologue','Cardiologue','Dermatologue','Rhumatologue','Psychiatre','Laboratoire d’analyses médicales','Centre de radiologie mammographie','Pharmacie','Centre de santé']],
+ ['Accompagnement',['Psychologue','Diététicien nutritionniste','Kinésithérapeute','Kinésithérapeute périnéal','Ostéopathe','Sexologue','Sophrologue','Médecin du sommeil']],
+ ['Bien-être et mouvement',['Naturopathe','Acupuncteur','Réflexologue','Massage bien-être','Yoga','Pilates','Qi Gong','Tai-chi','Salle de sport','Activité physique adaptée','Coach sportif','Piscine','Méditation']]];
+const careMap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+(CA.addr?' près de '+CA.addr+(CA.pays?', '+CA.pays:''):''));
+const careLink=(q,s)=>'<a class="mapl" href="'+careMap(q)+'" target="_blank" rel="noopener"><span><b>'+esc(q)+'</b>'+(s?'<small>'+esc(s)+'</small>':'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg></a>';
+function careField(f){const[t,k,l,o]=f,v=cav(k);
+ if(t==='note')return'<p class="muted" style="margin:12px 0 0">'+esc(l)+'</p>';
+ if(t==='txt'||t==='num')return'<label class="fl">'+esc(l)+'<input data-ck="'+k+'"'+(t==='num'?' inputmode="numeric"':'')+' value="'+esc(v||'')+'"></label>';
+ if(t==='area')return'<label class="fl">'+esc(l)+'<textarea data-ck="'+k+'">'+esc(v||'')+'</textarea></label>';
+ if(t==='sc')return'<label class="fl">'+esc(l)+' <span class="muted" data-co="'+k+'">'+(v==null?'':v+' / 10')+'</span><input type="range" min="0" max="10" step="1" data-ck="'+k+'" value="'+(v==null?0:v)+'" style="padding:0;min-height:36px"></label>';
+ if(t==='radio')return'<fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:700">'+esc(l)+'</legend>'+o.map(x=>'<label class="gest"><input type="radio" name="ck-'+k+'" data-ck="'+k+'" value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</fieldset>';
+ if(t==='chk')return'<fieldset style="border:0;padding:0;margin:12px 0 0">'+(l?'<legend style="font-weight:700">'+esc(l)+'</legend>':'')+o.map(x=>'<label class="gest"><input type="checkbox" data-ck="'+k+'" value="'+x[0]+'"'+((v||[]).includes(x[0])?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</fieldset>';
+ if(t==='grp'){const n=(v||[]).length;return'<details class="card"'+(n?' open':'')+' style="margin:10px 0"><summary style="font-weight:700;cursor:pointer">'+esc(l)+(n?' · '+n:'')+'</summary>'+careField(['chk',k,'',o])+careField(['sc',k+'_g','Gêne de 0 à 10'])+'</details>'}
+ return''}
+/* scores par thème : gêne déclarée (0 à 10) */
+const careScores=src=>CDOM.map(d=>[d[0],d[1],+(src[d[0]+'_g']||0),(src[d[0]]||[]).length]);
+const careTop=()=>{const p=cav('prio')||[],s=careScores(CA.a).filter(x=>x[2]>0||x[3]).sort((a,b)=>b[2]-a[2]||b[3]-a[3]).map(x=>x[0]);return[...p,...s.filter(x=>!p.includes(x))].slice(0,5)};
+const careDays=()=>CA.start?Math.floor((new Date(today())-new Date(CA.start))/864e5):0;
+const careDone=()=>CQ.every((P,i)=>CA.a['_p'+i]);
+const STEPS=[['comprendre','Je comprends','Questionnaire approfondi : symptômes, habitudes de vie, antécédents déclarés et priorités.'],
+ ['visualiser','Je visualise','Votre rapport personnel : symptômes, tendances et questions à explorer avec un professionnel de santé.'],
+ ['orientee','Je suis orientée','Les médecins généralistes, gynécologues et sages-femmes autour de chez vous, selon votre pays.'],
+ ['accompagnee','Je suis accompagnée','Un parcours personnalisé : nutrition, activité physique, sommeil et soutien psychologique si besoin, avec les adresses autour de chez vous.'],
+ ['progres','Je mesure mes progrès','Suivi sur 90 jours : évolution de vos symptômes, bilan tous les 30 jours et adaptation du parcours.']];
+function careHead(){return'<div class="card acc-hero nop"><div><div class="qth">Mafo Care</div><h2>Mafo Renaissance</h2><p class="muted" style="margin:0">Votre parcours de santé féminine, de la compréhension à l’accompagnement.</p></div></div>'}
+function careSteps(){return'<div class="card"><ol class="csteps">'+STEPS.map((x,i)=>'<li><button class="cstep" data-ca="'+(CA.acc?x[0]:'offre')+'"><span class="n">'+(i+1)+'</span><span><b>Étape '+(i+1)+' — '+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button></li>').join('')+'</ol></div>'}
+function careOffer(){return'<div class="card" id="care-offre"><div class="qth">Abonnement</div><h2>'+CARE_M+' par mois ou '+CARE_Y+' par an</h2><ul class="checks" style="margin:6px 0 12px"><li>Les 5 étapes du parcours</li><li>Votre rapport personnel, à montrer à votre médecin</li><li>Les praticiens autour de chez vous</li><li>Un suivi de 90 jours avec un bilan tous les 30 jours</li></ul>'+
+ '<div class="row"><a class="btn" href="'+CARE_PM+'" target="_blank" rel="noopener">'+CARE_M+' par mois</a><a class="btn" href="'+CARE_PY+'" target="_blank" rel="noopener">'+CARE_Y+' par an</a></div>'+
+ '<p class="muted" style="font-size:14px;margin:10px 0 0">Paiement par PayPal ou par carte bancaire. Indiquez « Mafo Care » et votre e-mail dans le message du paiement : votre code d’accès vous est envoyé par e-mail. Sans engagement : <a href="https://mussima.fr/resilier.html" target="_blank" rel="noopener" style="color:var(--g)">résilier</a> à tout moment.</p>'+
+ '<label class="fl" style="margin-top:14px">J’ai reçu mon code d’accès<input id="care-code" autocomplete="off" autocapitalize="characters"></label><button class="btn alt" style="margin-top:8px" data-ca="code">Activer mon accès</button><div class="saved" id="care-msg" role="status"></div></div>'}
+function care(){if(!CARE_ON){location.replace('#accueil');return}
+ const el=$('care'),s=CA.acc?CA.s:'intro';let h=careHead();
+ if(s==='intro'||!CA.acc){h+=careSteps();if(!CA.acc)h+=careOffer();else h+='<button class="btn" data-ca="'+(careDone()?'visualiser':'comprendre')+'">'+(careDone()?'Voir mon rapport':'Commencer le parcours')+'</button>'}
+ else if(s==='comprendre'||s.startsWith('q')){h+=careQ(s==='comprendre'?(CA.al._ok?0:-1):+s.slice(1))}
+ else if(s==='visualiser')h+=careReport();
+ else if(s==='orientee')h+=careOrient();
+ else if(s==='accompagnee')h+=careAccomp();
+ else if(s==='annuaire')h+=careAnnu();
+ else if(s==='progres')h+=careProg();
+ if(CA.acc&&s!=='intro')h+='<div class="row" style="margin:14px 0">'+STEPS.map((x,i)=>'<button class="btn '+(x[0]===s||(s.startsWith('q')&&i===0)?'':'alt')+'" data-ca="'+x[0]+'" style="padding:0 14px">'+(i+1)+'</button>').join('')+'</div>';
+ h+='<p class="note">Mafo Care informe et oriente. Il ne pose aucun diagnostic et ne remplace pas l’avis d’un médecin ou d’une sage-femme. Vos réponses restent sur votre téléphone.</p>';
+ el.innerHTML=h}
+function careQ(i){
+ if(i<0){const U=MC_URG.some(x=>CA.al[x[0]]),M=MC_MED.some(x=>CA.al[x[0]]);
+  let h='<div class="card"><div class="qth">Étape 1 · Je comprends</div><h2>Avant tout : les signes d’alerte</h2><p class="muted" style="margin:0 0 8px">Cochez ce que vous vivez en ce moment.</p><h3 style="margin:10px 0 0">Urgence</h3>'+MC_URG.map(x=>'<label class="gest"><input type="checkbox" data-cal="'+x[0]+'"'+(CA.al[x[0]]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+
+  '<h3 style="margin:14px 0 0">À montrer rapidement à un médecin</h3>'+MC_MED.map(x=>'<label class="gest"><input type="checkbox" data-cal="'+x[0]+'"'+(CA.al[x[0]]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</div>';
+  if(CA.al.u6)h+=mcSafety();
+  if(U)return h+'<div class="card" style="border:2px solid var(--t)"><h2>Appelez les secours maintenant</h2><p style="margin:0 0 10px">Ces signes demandent une aide médicale immédiate. Appelez le <b>15</b> (SAMU) ou le <b>112</b>.</p><a class="btn" href="tel:15">Appeler le 15</a></div>';
+  return h+(M?'<div class="card" style="border:2px solid var(--t)"><h2>Consultez d’abord un médecin</h2><p style="margin:0">Prenez rendez-vous avec votre médecin, votre gynécologue ou une sage-femme pour ce signe, sans attendre. L’étape 3 vous aide à en trouver un près de chez vous.</p></div>':'')+'<button class="btn" data-ca="q0">'+(M?'J’ai compris, continuer':'Aucun de ces signes, continuer')+'</button>'}
+ const P=CQ[i];
+ let h='<div class="card"><div class="qth">Étape 1 · Je comprends · '+(i+1)+' sur '+CQ.length+'</div><h2>'+esc(P.t)+'</h2>'+(P.i?'<p class="muted" style="margin:0 0 6px">'+esc(P.i)+'</p>':'')+P.f.map(careField).join('')+
+ '<div class="row" style="margin-top:16px"><button class="btn alt" data-ca="'+(i?'q'+(i-1):'alerte')+'">Précédent</button><button class="btn" data-ca="'+(i<CQ.length-1?'q'+(i+1):'fin')+'">'+(i<CQ.length-1?'Suivant':'Voir mon rapport')+'</button></div><p class="muted" style="font-size:13px;margin:10px 0 0">Vos réponses sont enregistrées sur ce téléphone au fur et à mesure.</p></div>';
+ if((cav('hu')||[]).includes('o10'))h+=mcSafety();
+ return h}
+function careBars(sc,ref){return sc.filter(x=>x[2]>0||x[3]||(ref&&ref[x[0]])).sort((a,b)=>b[2]-a[2]).map(x=>{const r=ref&&ref[x[0]]!=null?ref[x[0]]:null;
+ return'<div class="cbar"><div class="cbl"><span>'+esc(x[1])+'</span><b>'+x[2]+' / 10'+(r!=null&&r!==x[2]?' <small class="'+(x[2]<r?'up':'dn')+'">'+(x[2]<r?'▼ ':'▲ ')+'depuis '+r+'</small>':'')+'</b></div><div class="cbt"><i style="width:'+x[2]*10+'%"></i>'+(r!=null?'<em style="left:'+r*10+'%"></em>':'')+'</div></div>'}).join('')||'<p class="muted">Aucun symptôme noté pour l’instant.</p>'}
+function careReport(){if(!careDone())return'<div class="card"><h2>Votre rapport</h2><p>Terminez d’abord l’étape 1 pour obtenir votre rapport.</p><button class="btn" data-ca="comprendre">Reprendre le questionnaire</button></div>';
+ const sc=careScores(CA.a),top=careTop(),al=[...MC_URG,...MC_MED].filter(x=>CA.al[x[0]]),b=CA.b0;
+ const lab=(o,v)=>(o.find(x=>x[0]===v)||[,v])[1];
+ const det=CDOM.filter(d=>(cav(d[0])||[]).length).map(d=>'<li><b>'+esc(d[1])+' :</b> '+esc((cav(d[0])||[]).map(v=>lab(d[2],v)).join(', '))+'</li>').join('');
+ const ant=MCP[4].f.filter(f=>f[0]==='chk').map(f=>(cav(f[1])||[]).map(v=>lab(f[3],v))).flat();
+ let h='<div class="card"><div class="qth">Étape 2 · Je visualise</div><h2>Mon rapport personnel</h2><p class="muted" style="margin:0 0 12px">Rempli le '+fmtDay(CA.a._d||today())+'. À montrer à votre médecin, votre gynécologue ou votre sage-femme.</p>'+
+ (al.length?'<div class="card" style="border:2px solid var(--t);margin:0 0 12px"><b>Signes à montrer à un médecin</b><ul style="margin:6px 0 0">'+al.map(x=>'<li>'+esc(x[1])+'</li>').join('')+'</ul></div>':'')+
+ '<h3>Gêne par thème</h3>'+careBars(sc,b&&b.s)+(b?'<p class="muted" style="font-size:13px">Le trait indique votre point de départ du '+fmtDay(b.d)+'.</p>':'')+
+ (det?'<h3>Ce que vous ressentez</h3><ul>'+det+'</ul>':'')+
+ (ant.length?'<h3>Antécédents déclarés</h3><p>'+esc(ant.join(', '))+'</p>':'')+
+ '<h3>Questions à poser à un professionnel de santé</h3><ul>'+top.map(k=>(CQS[k]||[]).map(q=>'<li>'+esc(q)+'</li>').join('')).join('')+'<li>Quels examens de dépistage dois-je faire à mon âge (frottis, mammographie, prise de sang) ?</li></ul>'+
+ '<div class="row" style="margin-top:12px"><button class="btn" data-ca="pdf">Télécharger mon rapport (PDF)</button><button class="btn alt" data-ca="q0">Modifier mes réponses</button></div><div class="saved" id="care-msg" role="status"></div></div>'+
+ '<button class="btn" data-ca="orientee">Étape 3 : trouver un professionnel près de chez moi</button>';
+ return h}
+function careAddr(){return'<div class="card"><h3 style="margin:0 0 6px">Mon adresse</h3><p class="muted" style="margin:0 0 8px;font-size:14px">Elle reste sur votre téléphone. Elle n’est transmise à Google Maps que lorsque vous touchez un lien.</p><label class="fl">Adresse ou ville<input id="care-addr" value="'+esc(CA.addr)+'" autocomplete="street-address" placeholder="Ex. : 12 rue de la Paix, Paris"></label><label class="fl">Pays<input id="care-pays" value="'+esc(CA.pays)+'" autocomplete="country-name"></label><button class="btn alt" style="margin-top:8px" data-ca="addr">Enregistrer</button></div>'}
+function careOrient(){const fr=/^fran/i.test(CA.pays||''),be=/^belg/i.test(CA.pays||'');
+ return'<div class="card"><div class="qth">Étape 3 · Je suis orientée</div><h2>Trouver un professionnel de santé</h2><p class="muted" style="margin:0">Les liens ouvrent Google Maps avec les praticiens autour de '+(CA.addr?'<b>'+esc(CA.addr)+'</b>':'chez vous')+'. Vérifiez leurs horaires et leurs conditions avant de vous déplacer.</p></div>'+careAddr()+
+ '<div class="card"><h3 style="margin:0 0 8px">Pour faire le point sur ma santé</h3><div class="mapls">'+careLink('Médecin généraliste','Le point de départ : bilan, prise de sang, orientation')+careLink('Gynécologue','Cycle, saignements, traitement hormonal, dépistage')+careLink('Sage-femme','Suivi gynécologique, contraception, périnée')+careLink('Centre de santé','Plusieurs professionnels au même endroit')+careLink('Laboratoire d’analyses médicales','Pour les examens prescrits')+'</div>'+
+ (fr?'<p style="margin:12px 0 0"><a href="https://annuairesante.ameli.fr/" target="_blank" rel="noopener" style="color:var(--g);font-weight:700">Annuaire santé de l’Assurance Maladie</a> : tarifs, secteur et carte Vitale.</p>':'')+
+ (be?'<p style="margin:12px 0 0">En Belgique, votre mutualité peut aussi vous orienter vers un médecin conventionné.</p>':'')+'</div>'+
+ '<button class="btn" data-ca="accompagnee">Étape 4 : mon parcours d’accompagnement</button>'}
+function careAccomp(){const top=careTop(),seen={};
+ let h='<div class="card"><div class="qth">Étape 4 · Je suis accompagnée</div><h2>Mon parcours personnalisé</h2><p class="muted" style="margin:0">Selon vos priorités et vos symptômes les plus gênants. Les liens ouvrent Google Maps autour de chez vous.</p></div>'+(CA.addr?'':careAddr());
+ const base=[['Mon alimentation',['Diététicien nutritionniste','Naturopathe']],['Mon activité physique',['Activité physique adaptée','Yoga','Qi Gong','Pilates']],['Mon sommeil',['Sophrologue','Médecin du sommeil']]];
+ if(top.includes('hu')||(cav('hu_g')||0)>=6)base.push(['Mon soutien psychologique',['Psychologue']]);
+ top.forEach(k=>{const d=CDOM.find(x=>x[0]===k);if(d&&CPRO[k])base.push(['Pour : '+d[1].toLowerCase(),CPRO[k]])});
+ base.forEach(b=>{const l=b[1].filter(x=>!seen[x]);l.forEach(x=>seen[x]=1);if(l.length)h+='<div class="card"><h3 style="margin:0 0 8px">'+esc(b[0])+'</h3><div class="mapls">'+l.map(x=>careLink(x)).join('')+'</div></div>'});
+ h+='<div class="card"><h3 style="margin:0 0 6px">Tous les praticiens autour de chez moi</h3><p class="muted" style="margin:0 0 10px">Santé, accompagnement, bien-être et mouvement.</p><button class="btn alt" data-ca="annuaire">Ouvrir l’annuaire</button></div>';
+ if(MC_ON)h+=mcCard(true);
+ return h+'<button class="btn" data-ca="progres">Étape 5 : suivre mes progrès</button>'}
+function careAnnu(){return'<div class="card"><div class="qth">Annuaire</div><h2>Les praticiens autour de chez moi</h2><p class="muted" style="margin:0">Chaque lien ouvre Google Maps avec les adresses référencées autour de '+(CA.addr?'<b>'+esc(CA.addr)+'</b>':'chez vous')+'.</p></div>'+careAddr()+
+ CANNU.map(g=>'<div class="card"><h3 style="margin:0 0 8px">'+esc(g[0])+'</h3><div class="mapls">'+g[1].map(x=>careLink(x)).join('')+'</div></div>').join('')+'<button class="btn alt" data-ca="accompagnee">Retour à mon parcours</button>'}
+function careProg(){if(!careDone())return'<div class="card"><h2>Suivi sur 90 jours</h2><p>Terminez d’abord l’étape 1 : vos réponses servent de point de départ.</p><button class="btn" data-ca="comprendre">Reprendre le questionnaire</button></div>';
+ if(!CA.start)return'<div class="card"><div class="qth">Étape 5 · Je mesure mes progrès</div><h2>Démarrer mon suivi de 90 jours</h2><p>Chaque semaine, vous notez en une minute vos 5 thèmes principaux. Tous les 30 jours, Mafo compare avec votre point de départ et adapte votre parcours.</p><button class="btn" data-ca="start">Démarrer aujourd’hui</button></div>';
+ const n=careDays(),top=careTop(),ks=Object.keys(CA.ck).sort(),last=ks.length?CA.ck[ks[ks.length-1]]:null,tk=CA.ck[today()]||{},due=!ks.length||(new Date(today())-new Date(ks[ks.length-1]))/864e5>=7;
+ const lab=k=>(CDOM.find(x=>x[0]===k)||[,k])[1];
+ let h='<div class="card"><div class="qth">Étape 5 · Je mesure mes progrès</div><h2>Jour '+Math.min(n+1,90)+' sur 90</h2><div class="cbt" style="margin:8px 0 4px"><i style="width:'+Math.min(100,(n+1)/90*100)+'%"></i></div><p class="muted" style="margin:0;font-size:14px">Bilans aux jours 30, 60 et 90.</p></div>';
+ h+='<div class="card"><h3 style="margin:0 0 6px">'+(due?'Mon point de la semaine':'Mon point du jour (facultatif)')+'</h3><p class="muted" style="margin:0 0 6px;font-size:14px">Notez la gêne de 0 (aucune) à 10 (énorme).</p>'+top.map(k=>'<label class="fl">'+esc(lab(k))+' <span class="muted" data-cpo="'+k+'">'+(tk[k]!=null?tk[k]+' / 10':'')+'</span><input type="range" min="0" max="10" step="1" data-cp="'+k+'" value="'+(tk[k]!=null?tk[k]:(last&&last[k]!=null?last[k]:(cav(k+'_g')||0)))+'" style="padding:0;min-height:36px"></label>').join('')+'<button class="btn" style="margin-top:10px" data-ca="ck">Enregistrer</button><div class="saved" id="care-msg" role="status"></div></div>';
+ const b0=CA.b0&&CA.b0.s||{},cur=Object.assign({},...ks.map(k=>CA.ck[k]));
+ if(ks.length){h+='<div class="card"><h3 style="margin:0 0 8px">Mon évolution</h3>'+careBars(top.map(k=>[k,lab(k),cur[k]!=null?cur[k]:+(cav(k+'_g')||0),0]),b0)+'<p class="muted" style="font-size:13px">Le trait indique votre point de départ.</p></div>'}
+ [30,60,90].forEach(j=>{if(n<j-1)return;const d=top.map(k=>(b0[k]||0)-(cur[k]!=null?cur[k]:(b0[k]||0))),avg=d.length?d.reduce((a,b)=>a+b,0)/d.length:0,worse=top.filter((k,i)=>d[i]<-1);
+  h+='<div class="card"><div class="qth">Bilan du jour '+j+'</div>'+(avg>=1?'<h3 style="margin:4px 0">Vos symptômes reculent</h3><p style="margin:0">Votre gêne a baissé de '+avg.toFixed(1).replace('.',',')+' point en moyenne. Continuez votre parcours'+(j<90?' et gardez le rythme du point hebdomadaire.':' : pensez au suivi de saison pour garder le cap.')+'</p>':
+  '<h3 style="margin:4px 0">On adapte votre parcours</h3><p style="margin:0">Votre gêne n’a pas assez baissé. Montrez votre rapport à un médecin ou à une sage-femme, et faites-vous accompagner sur vos priorités.</p><div class="row" style="margin-top:10px"><button class="btn alt" data-ca="orientee">Trouver un médecin</button><button class="btn alt" data-ca="accompagnee">Mon accompagnement</button></div>')+
+  (worse.length?'<p style="margin:8px 0 0;color:var(--t)"><b>En hausse :</b> '+esc(worse.map(lab).join(', '))+'. Parlez-en à un professionnel de santé.</p>':'')+'</div>'});
+ if(n>=89)h+='<div class="card"><h3 style="margin:0 0 6px">Votre parcours de 90 jours est terminé</h3><p class="muted" style="margin:0 0 10px">Vous pouvez refaire le questionnaire pour un nouveau point de départ.</p><button class="btn alt" data-ca="renew">Recommencer un parcours</button></div>';
+ return h}
+function careSnap(){const s={};careScores(CA.a).forEach(x=>s[x[0]]=x[2]);return{d:today(),s}}
+function carePdf(){const m=$('care-msg');if(m)m.textContent='Préparation du PDF…';
+ mcLib().then(()=>{const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),W=180;let y=18;const nl=h=>{if(y+h>285){d.addPage();y=18}};
+  const T=(t,sz,b,c)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz);if(c)d.setTextColor(...c);d.splitTextToSize(mcA(t),W).forEach(l=>{nl(sz*.45);d.text(l,15,y);y+=sz*.45});d.setTextColor(0)};
+  T('Mafo Renaissance - mon rapport personnel',16,1);T('Rempli le '+new Date().toLocaleDateString('fr-FR')+(cav('age')?' · '+cav('age')+' ans':''),10);y+=2;
+  T('Document personnel d’information. Il ne constitue pas un diagnostic.',8,0,[110,110,110]);y+=3;
+  const al=[...MC_URG,...MC_MED].filter(x=>CA.al[x[0]]);if(al.length){T('Signes à montrer à un médecin',12,1,[107,31,49]);al.forEach(x=>T('- '+x[1],10));y+=2}
+  T('Gêne par thème (0 à 10)',12,1,[107,31,49]);careScores(CA.a).filter(x=>x[2]>0||x[3]).sort((a,b)=>b[2]-a[2]).forEach(x=>{const lab=(o,v)=>(o.find(z=>z[0]===v)||[,v])[1],dm=CDOM.find(z=>z[0]===x[0]);T(x[1]+' : '+x[2]+' / 10'+((cav(x[0])||[]).length?' - '+(cav(x[0])||[]).map(v=>lab(dm[2],v)).join(', '):''),10)});y+=2;
+  const ant=MCP[4].f.filter(f=>f[0]==='chk').map(f=>(cav(f[1])||[]).map(v=>(f[3].find(z=>z[0]===v)||[,v])[1])).flat();if(ant.length){T('Antécédents déclarés',12,1,[107,31,49]);T(ant.join(', '),10);y+=2}
+  const tr=['med','thm','cpl'].map(k=>cav(k)).filter(Boolean);if(tr.length){T('Traitements déclarés',12,1,[107,31,49]);tr.forEach(t=>T(t,10));y+=2}
+  T('Questions à poser à un professionnel de santé',12,1,[107,31,49]);careTop().forEach(k=>(CQS[k]||[]).forEach(q=>T('- '+q,10)));
+  const blob=d.output('blob'),fn='Mafo-mon-rapport.pdf',a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(m)m.textContent='Votre rapport est téléchargé.'})
+ .catch(()=>{if(m)m.textContent='Le PDF n’a pas pu être créé. Vérifiez votre connexion et réessayez.'})}
+function careAct(a){
+ if(a==='code'){const v=($('care-code').value||'').trim().toUpperCase().replace(/\s+/g,'');if(CARE_CODES.includes(v)){CA.acc=true;CA.s='intro';save();care();scrollTo(0,0)}else{const m=$('care-msg');if(m)m.textContent='Ce code n’est pas reconnu. Vérifiez-le ou écrivez à contact@mussima.fr.'}return}
+ if(a==='offre'){const o=$('care-offre');if(o)o.scrollIntoView({behavior:'smooth'});return}
+ if(a==='pdf'){carePdf();return}
+ if(a==='addr'){CA.addr=($('care-addr').value||'').trim();CA.pays=($('care-pays').value||'').trim();save();const y=scrollY;care();scrollTo(0,y);return}
+ if(a==='alerte'){CA.al._ok=0;CA.s='comprendre'}
+ else if(a==='comprendre'){CA.s=CA.al._ok?'q0':'comprendre'}
+ else if(/^q\d+$/.test(a)){CA.al._ok=1;const c=CA.s.startsWith('q')?+CA.s.slice(1):-1;if(c>=0&&+a.slice(1)>c)CA.a['_p'+c]=1;CA.s=a}
+ else if(a==='fin'){CA.a['_p'+(CQ.length-1)]=1;CQ.forEach((P,i)=>CA.a['_p'+i]=1);CA.a._d=today();if(!CA.b0||!CA.start)CA.b0=careSnap();CA.s='visualiser'}
+ else if(a==='start'){CA.start=today();CA.b0=careSnap();CA.s='progres'}
+ else if(a==='ck'){const o={};document.querySelectorAll('[data-cp]').forEach(r=>o[r.dataset.cp]=+r.value);CA.ck[today()]=o;save();care();const m=$('care-msg');if(m)m.textContent='C’est noté.';return}
+ else if(a==='renew'){CA.start=null;CA.ck={};CA.b0=null;CA.s='q0'}
+ else CA.s=a;
+ save();care();scrollTo(0,0)}
+function careInput(ev){const t=ev.target;
+ if(t.dataset.cal){CA.al[t.dataset.cal]=t.checked;save();const y=scrollY;care();scrollTo(0,y);return}
+ if(t.dataset.cp){const o=document.querySelector('[data-cpo="'+t.dataset.cp+'"]');if(o)o.textContent=t.value+' / 10';return}
+ const k=t.dataset.ck;if(!k)return;
+ if(t.type==='checkbox'){const a=CA.a[k]=CA.a[k]||[],i=a.indexOf(t.value);
+  if(k==='prio'&&t.checked&&a.length>=3){t.checked=false;return}
+  if(t.checked&&i<0)a.push(t.value);if(!t.checked&&i>-1)a.splice(i,1);
+  if(k==='hu'&&t.value==='o10'){save();const y=scrollY;care();scrollTo(0,y);return}}
+ else if(t.type==='radio')CA.a[k]=t.value;
+ else if(t.type==='range'){CA.a[k]=+t.value;const o=document.querySelector('[data-co="'+k+'"]');if(o)o.textContent=t.value+' / 10'}
+ else CA.a[k]=t.value;
+ save()}
+(()=>{const el=$('care');el.addEventListener('input',e=>{if(['checkbox','radio'].includes(e.target.type))return;careInput(e)});el.addEventListener('change',e=>{if(['checkbox','radio'].includes(e.target.type))careInput(e)})})();
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ca]');if(!b)return;ev.preventDefault();careAct(b.dataset.ca)},true);
+
 /* ---------- Navigation ---------- */
-const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat(['cycle']);
+const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult','care'].concat(['cycle']);
 function show(){
  let h=location.hash.slice(1);if(h.startsWith('sujet-')){SJK=h.slice(6);h='sujet'}
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
@@ -1990,7 +2176,7 @@ function show(){
  const gv=groupOf(v),sn=$('subnav');
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===gv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
  if(GROUPS[gv]){st.sub=st.sub||{};st.sub[gv]=v;save();sn.hidden=false;sn.style.gridTemplateColumns='repeat('+GROUPS[gv].length+',minmax(0,1fr))';sn.innerHTML=GROUPS[gv].map(x=>'<button class="k-'+x[0]+'" data-go="'+x[0]+'" aria-pressed="'+(x[0]===v)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[x[0]]+'</svg>'+esc(x[1])+'</button>').join('')}else{sn.hidden=true;sn.innerHTML=''}
- ({accueil:home,suivi:suiviPage,sujet:sujetPage,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult})[v]();miniUp();window.scrollTo(0,0)}
+ ({accueil:home,suivi:suiviPage,sujet:sujetPage,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult,care})[v]();miniUp();window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{
  if(cyClick(ev))return;
  const ep=ev.target.closest('[data-ep]');if(ep){playEp(+ep.dataset.ep);return}

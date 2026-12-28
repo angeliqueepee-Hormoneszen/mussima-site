@@ -476,6 +476,19 @@ details.c2card.c2more{margin-top:0}
 .c2al{margin:16px 0;padding:16px;border-radius:20px;background:#FBF3EF;border:1px solid #F1DDD5}
 .c2al b{color:#9A3412}.c2al ul{margin:8px 0;padding-left:20px}.c2al p{margin:6px 0 0;font-size:14px}
 .c2card h3{font-size:16px;margin:14px 0 4px}
+.tabs .in.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:560px){.tabs .in.t4 .tab{flex-direction:column;gap:2px;font-size:11.5px;min-height:54px;padding:0 2px;border-radius:22px}.tabs .in.t4 .tab svg{width:20px;height:20px}}
+.csteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cstep{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--chip);border:0;border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.cstep .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gd);color:#fff;display:grid;place-items:center;font-weight:800}
+.cstep b{display:block;font-size:15.5px}.cstep small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.mapls{display:grid;gap:8px}
+.mapl{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--g);text-decoration:none}
+.mapl span{flex:1}.mapl b{display:block;font-size:15px}.mapl small{display:block;color:var(--soft);font-size:13px}.mapl svg{width:22px;height:22px;flex:none}
+.cbar{margin:10px 0}.cbl{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.cbl small{font-weight:600}.cbl .up{color:#2C6549}.cbl .dn{color:var(--t)}
+.cbt{position:relative;height:10px;border-radius:99px;background:var(--chip);margin-top:4px;overflow:visible}.cbt i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--gd)}.cbt em{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink);opacity:.6}
+#v-care ul{padding-left:1.2em}
+#v-care input[type=range]{accent-color:var(--gd)}
 </style>
 </head>
 <body>
@@ -523,6 +536,7 @@ details.c2card.c2more{margin-top:0}
 
 <section class="view" id="v-suivi"><div class="wrap" id="suivi"></div></section>
 <section class="view" id="v-sujet"><div id="sujet"></div></section>
+<section class="view" id="v-care"><div class="wrap" id="care"></div></section>
 
 <p class="note wrap" style="margin-top:0">This content informs and supports you. It is not a substitute for the advice of a doctor or midwife, especially if you are taking a treatment or have a history of hormone-dependent cancer.</p>
 </div>
@@ -562,12 +576,13 @@ const ICON={
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','For me'],['explorer','Explore'],['msuivi','My log']];
+ICON.care='<path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';if(['fr','en'].includes(window.MAFO_LANG||'fr'))TABS.push(['care','Mafo Care']);
 const GROUPS={explorer:[['fiches','Cards'],['ecouter','Listen'],['cuisine','Cooking'],['bouger','Move']],msuivi:[['suivi','My log'],['cycle','My cycle'],['hommes','For him']]};
 const CYL=true;if(!CYL)GROUPS.msuivi=GROUPS.msuivi.filter(x=>x[0]!=='cycle');
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 const groupOf=v=>['sujet','miniconsult','accompagnement'].includes(v)?'accueil':Object.keys(GROUPS).find(g=>GROUPS[g].some(x=>x[0]===v))||v;
 ICON.communaute='<circle cx="12" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.5" cy="9.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 19c0-2.9 2.2-5 5-5s5 2.1 5 5M2 18c0-2 1.5-3.6 3.5-3.6M22 18c0-2-1.5-3.6-3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ICON.suivi=ICON.journal;ICON.accueil='<path d="M12 20s-7-4.2-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.8 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/>';ICON.explorer='<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';ICON.msuivi=ICON.suivi='<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';ICON.savoirs=ICON.fiches;ICON.vitalite=ICON.cuisine;
-$('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');
+$('tabs').innerHTML=TABS.map(t=>'<button class="tab" data-go="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg>'+t[1]+'</button>').join('');if(TABS.length===4)$('tabs').classList.add('t4');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};
@@ -771,11 +786,11 @@ const PCONS=['Relisez vos courbes depuis le début : votre corps a changé, pren
 const PMED=' Comme vous prenez un traitement, demandez d’abord l’avis de votre médecin ou de votre pharmacien.';
 const PTE={alim:['chaleur','digestion'],psy:['emotions','tete'],phys:['sommeil','corps'],int:['intime','cycle']};
 /* ---------- Questionnaire d'entrée ---------- */
-const QCYC=[['reg','Règles régulières'],['irr','Règles irrégulières ou espacées'],['m1','Plus de règles depuis moins de 12 mois'],['m12','Plus de règles depuis 12 mois ou plus'],['nsp','Je ne sais pas (contraception, hystérectomie…)']];
-const QHORM=[['hyst','Ablation de l’utérus (hystérectomie)'],['ova','Ablation des ovaires'],['contra','Contraception hormonale ou stérilet hormonal'],['ths','Traitement hormonal de la ménopause']];
-const QANT=[['cancer','Cancer du sein, de l’utérus ou de l’ovaire (vous-même)'],['fam','Cancer du sein ou de l’ovaire chez votre mère ou votre sœur'],['throm','Phlébite, embolie ou AVC'],['foie','Maladie du foie'],['thyr','Problème de thyroïde'],['diab','Diabète'],['hta','Hypertension'],['endo','Endométriose ou fibromes'],['aura','Migraines avec aura'],['epi','Épilepsie']];
+const QCYC=[['reg','Règles régulières'],['irr','Règles irrégulières ou espacées'],['m1','No periods for less than 12 months'],['m12','No periods for 12 months or more'],['nsp','Je ne sais pas (contraception, hystérectomie…)']];
+const QHORM=[['hyst','Removal of the uterus (hysterectomy)'],['ova','Ablation des ovaires'],['contra','Contraception hormonale ou stérilet hormonal'],['ths','Traitement hormonal de la ménopause']];
+const QANT=[['cancer','Cancer du sein, de l’utérus ou de l’ovaire (vous-même)'],['fam','Cancer du sein ou de l’ovaire chez votre mère ou votre sœur'],['throm','Phlébite, embolie ou AVC'],['foie','Liver disease'],['thyr','Problème de thyroïde'],['diab','Diabetes'],['hta','High blood pressure'],['endo','Endométriose ou fibromes'],['aura','Migraines avec aura'],['epi','Epilepsy']];
 const QMED=[['anticoag','Anticoagulant ou antiagrégant (médicament qui fluidifie le sang)'],['antidep','Antidépresseur ou anxiolytique'],['mthyr','Traitement de la thyroïde'],['mhta','Traitement de la tension'],['mdiab','Traitement du diabète'],['autre','Autre traitement régulier']];
-const QLIFE=[['cafe','Café',[['0','Pas de café'],['1','1 à 2 tasses par jour'],['2','3 tasses ou plus par jour']]],['alc','Alcohol',[['0','Jamais'],['1','De temps en temps'],['2','Plusieurs fois par semaine']]],['tab','Tabac',[['0','Non'],['1','Oui']]],['act','Physical activity',[['0','Rarement'],['1','1 à 2 fois par semaine'],['2','3 fois ou plus par semaine']]],['som','Sleep',[['0','Moins de 6 heures'],['1','6 à 7 heures'],['2','Plus de 7 heures']]],['str','Niveau de stress',[['0','Faible'],['1','Medium'],['2','Élevé']]]];
+const QLIFE=[['cafe','Coffee',[['0','Pas de café'],['1','1 à 2 tasses par jour'],['2','3 tasses ou plus par jour']]],['alc','Alcohol',[['0','Never'],['1','De temps en temps'],['2','Plusieurs fois par semaine']]],['tab','Tobacco',[['0','No'],['1','Yes']]],['act','Physical activity',[['0','Rarement'],['1','1 à 2 fois par semaine'],['2','3 fois ou plus par semaine']]],['som','Sleep',[['0','Moins de 6 heures'],['1','6 à 7 heures'],['2','Plus de 7 heures']]],['str','Niveau de stress',[['0','Low'],['1','Medium'],['2','Élevé']]]];
 const QPREF=[['pl','Accepteriez-vous des conseils de plantes en infusion ?'],['he','Accepteriez-vous des conseils d’huiles essentielles ?']];
 const qf=()=>{const q=T.q||{},a=q.ant||[],m=q.med||[];return{phyto:a.includes('cancer'),he:a.includes('cancer')||a.includes('epi')||q.he==='0',plante:q.pl==='0',anticoag:m.includes('anticoag'),soja:a.includes('thyr')||m.includes('mthyr'),meds:m.length>0}};
 function tipTxt(x){if(typeof x==='string')return x;const f=qf(),tg=x[1].split(',');if(tg.some(t=>f[t]))return x[2];return x[0]+((tg.includes('plante')||tg.includes('he'))&&f.meds?PMED:'')}
@@ -811,13 +826,13 @@ function tQuest(){
  const chk=(id,o)=>o.map(x=>'<label class="gest"><input type="checkbox" data-qc="'+id+'" value="'+x[0]+'"'+((q[id]||[]).includes(x[0])?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('');
  const inp=(id,l,t,ph)=>'<label class="fl">'+esc(l)+'<input id="q-'+id+'" type="'+t+'"'+(t==='number'?' inputmode="numeric"':'')+(ph?' placeholder="'+esc(ph)+'"':'')+' value="'+esc(q[id]||'')+'"></label>';
  $('journal').innerHTML=renHead()+'<div class="card prof"><div class="k">Étape 1 sur 3</div><h2>Votre questionnaire</h2><p style="margin:0">5 minutes pour que votre bilan et votre plan tiennent compte de votre corps, de votre histoire et de votre vie. Vos réponses restent sur votre téléphone.</p></div>'+
- '<div class="card"><h2>Vous</h2>'+inp('pr','Prénom','text')+inp('an','Année de naissance','number','1975')+inp('ta','Taille (cm)','number','165')+inp('po','Poids (kg)','number','68')+'</div>'+
+ '<div class="card"><h2>Vous</h2>'+inp('pr','First name','text')+inp('an','Année de naissance','number','1975')+inp('ta','Taille (cm)','number','165')+inp('po','Poids (kg)','number','68')+'</div>'+
  '<div class="card"><h2>Votre cycle</h2><label class="fl">Où en sont vos règles ?'+sel('cyc',QCYC)+'</label><h3 class="axh">Cochez ce qui vous concerne</h3>'+chk('horm',QHORM)+'</div>'+
  '<div class="card"><h2>Vos antécédents</h2><p class="muted" style="margin:0 0 6px">Ces réponses servent à écarter les conseils qui ne vous conviennent pas.</p>'+chk('ant',QANT)+'</div>'+
  '<div class="card"><h2>Vos traitements</h2>'+chk('med',QMED)+inp('all','Allergies','text','Aucune')+'</div>'+
  '<div class="card"><h2>Votre mode de vie</h2>'+QLIFE.map(x=>'<label class="fl">'+esc(x[1])+sel(x[0],x[2])+'</label>').join('')+'<label class="gest"><input type="checkbox" id="q-nuit"'+(q.nuit?' checked':'')+'><span>Je travaille de nuit ou en horaires décalés</span></label></div>'+
  '<div class="card"><h2>Vos priorités</h2><p class="muted" style="margin:0 0 6px">Choisissez jusqu’à 3 domaines à améliorer en premier.</p>'+chk('prio',AX.map(a=>[a.k,a.t]))+'<label class="fl">Ce que vous avez déjà essayé<textarea id="q-ess">'+esc(q.ess||'')+'</textarea></label></div>'+
- '<div class="card"><h2>Vos préférences</h2>'+QPREF.map(x=>'<label class="fl">'+esc(x[1])+sel(x[0],[['1','Oui'],['0','Non']])+'</label>').join('')+'</div>'+
+ '<div class="card"><h2>Vos préférences</h2>'+QPREF.map(x=>'<label class="fl">'+esc(x[1])+sel(x[0],[['1','Yes'],['0','No']])+'</label>').join('')+'</div>'+
  '<div class="card"><label class="gest"><input type="checkbox" id="q-ok"'+(q.ok?' checked':'')+'><span>J’ai compris que Mafo Renaissance ne remplace pas un avis médical, et que mes réponses restent sur mon téléphone.</span></label><div class="row" style="margin-top:12px">'+(T.q?'<button class="btn alt" id="qbk">‹ Retour</button>':'')+'<button class="btn" id="qsv">Enregistrer et continuer</button></div><p class="saved" id="qm"></p></div>'+testCard();
  const rd=()=>{['pr','an','ta','po','all','cyc','cafe','alc','tab','act','som','str','pl','he'].forEach(k=>{const e=$('q-'+k);if(e)qd[k]=e.value.trim()});qd.ess=$('q-ess').value;qd.nuit=$('q-nuit').checked;qd.ok=$('q-ok').checked;['horm','ant','med','prio'].forEach(k=>qd[k]=[...document.querySelectorAll('[data-qc="'+k+'"]:checked')].map(x=>x.value))};
  document.querySelectorAll('[data-qc="prio"]').forEach(c=>c.onchange=()=>{const on=[...document.querySelectorAll('[data-qc="prio"]:checked')];if(on.length>3)c.checked=false});
@@ -1834,40 +1849,40 @@ au.addEventListener('ended',()=>{st.done=st.done||{};st.done[cur]=1;st.au[cur]=0
 /* ---------- Mini consultation (30 €, en français) ---------- */
 const MC_ON=(window.MAFO_LANG||'fr')==='fr';
 const MC_PRIX='30 €',MC_PAY='https://paypal.me/MUSSIMAHZ/30EUR',MC_RESA='',MC_MAIL='contact@mussima.fr',MC_WA='33763562515';
-const MC_URG=[['u1','Douleur ou oppression dans la poitrine, essoufflement brutal, malaise ou perte de connaissance'],['u2','Faiblesse ou engourdissement soudain d’un côté, trouble brutal de la parole, de la vue ou de l’équilibre'],['u3','Jambe brutalement gonflée, douloureuse et chaude'],['u4','Hémorragie importante avec malaise, pâleur ou grande faiblesse'],['u5','Douleur intense et soudaine dans le ventre ou le bas-ventre, surtout avec fièvre ou vomissements'],['u6','Idées suicidaires ou peur de ne pas pouvoir rester en sécurité']];
-const MC_MED=[['m1','Un saignement après 12 mois sans règles, même minime'],['m2','Des règles très abondantes ou prolongées, des saignements entre les règles ou après les rapports'],['m3','Une boule dans le sein, un mamelon qui se rétracte, un écoulement de sang ou une peau du sein qui change'],['m4','Un ventre gonflé de façon persistante, vite rassasiée, ou une douleur du bas-ventre qui dure'],['m5','Du sang dans les urines ou les selles, une perte de poids involontaire, une fièvre prolongée'],['m6','Un mal de tête nouveau et inhabituel, une douleur osseuse persistante ou une fracture après un petit choc'],['m7','Une dépression, une anxiété ou une insomnie qui vous empêche de vivre normalement']];
+const MC_URG=[['u1','Pain or tightness in the chest, sudden breathlessness, feeling faint or loss of consciousness'],['u2','Sudden weakness or numbness on one side, sudden trouble speaking, seeing or keeping your balance'],['u3','A leg that suddenly becomes swollen, painful and warm'],['u4','Heavy bleeding with faintness, paleness or great weakness'],['u5','Intense, sudden pain in the abdomen or lower abdomen, especially with fever or vomiting'],['u6','Suicidal thoughts or fear of not being able to stay safe']];
+const MC_MED=[['m1','Bleeding after 12 months without periods, even slight'],['m2','Very heavy or prolonged periods, bleeding between periods or after sex'],['m3','A lump in the breast, a nipple turning inwards, bloody discharge or breast skin that changes'],['m4','A persistently swollen belly, feeling full quickly, or lasting pain in the lower abdomen'],['m5','Blood in urine or stools, unintentional weight loss, prolonged fever'],['m6','A new and unusual headache, persistent bone pain or a fracture after a minor knock'],['m7','Depression, anxiety or insomnia that stops you living normally']];
 const O=s=>s.split('|').map((x,i)=>['o'+i,x]);
 const MCP=[
-{t:'Vous',f:[['txt','nom','Prénom et nom *'],['num','age','Âge *'],['txt','mail','E-mail *'],['txt','tel','Téléphone ou WhatsApp'],['txt','ville','Ville et pays'],['txt','rdv','Date et heure de votre rendez-vous, si vous les connaissez']]},
-{t:'Votre demande',f:[['area','motif','Pourquoi souhaitez-vous cette consultation ? Avec vos mots *'],['area','attente','Qu’attendez-vous de cet échange ?'],['area','prio','Vos 3 priorités'],['note','','Notez de 0 (pas du tout) à 10 (énormément).'],['sc','sq','Votre qualité de vie en ce moment'],['sc','sg','La gêne liée à vos symptômes'],['sc','se','Votre énergie au quotidien'],['sc','ss','La qualité de votre sommeil'],['sc','sm','Votre moral'],['sc','sc','Votre confiance pour agir']]},
-{t:'Votre cycle',f:[['num','reg1','Âge de vos premières règles'],['txt','ddr','Date de vos dernières règles (même approximative)'],['radio','cyc','Vos cycles en ce moment',O('Réguliers|Plus courts|Plus longs|Irréguliers|Plus de règles depuis moins de 12 mois|Plus de règles depuis 12 mois ou plus|Je ne sais pas (contraception, chirurgie…)')],['txt','debut','À quel âge vos cycles ont-ils commencé à changer ?'],['area','gross','Grossesses, accouchements, fausses couches, allaitement'],['txt','contra','Contraception actuelle ou passée (type, durée, tolérance)'],['chk','chir','Opérations',O('Ablation de l’utérus (hystérectomie)|Ablation d’un ou des deux ovaires|Ablation de l’endomètre|Autre chirurgie gynécologique')],['chk','brouil','Situations particulières',O('Chimiothérapie, radiothérapie ou traitement anti-hormonal|Ménopause précoce ou insuffisance ovarienne diagnostiquée|SOPK, endométriose, adénomyose ou fibromes|Trouble de la thyroïde ou autre maladie hormonale')]]},
-{t:'Vos symptômes',i:'Cochez ce que vous ressentez. Pour chaque thème, notez la gêne de 0 à 10 et précisez si vous le souhaitez : depuis quand, à quelle fréquence, ce qui aggrave ou soulage.',f:[
-['grp','cy','Cycle et saignements',O('Cycles plus courts ou plus longs|Cycles irréguliers|Règles très abondantes|Règles plus longues|Saignements entre les règles|Saignements après les rapports|Douleurs de règles|Gros caillots|Douleurs ou pesanteur dans le bas-ventre|Sensation de descente d’organes')],
-['grp','ch','Bouffées de chaleur et température',O('Bouffées de chaleur|Sueurs nocturnes|Réveils en sueur|Frissons après une bouffée|Palpitations pendant les bouffées|Intolérance à la chaleur|Rougeurs du visage|Bouffées déclenchées par l’alcool, un repas, le stress ou l’effort')],
-['grp','so','Sleep',O('Difficulté à s’endormir|Réveils fréquents la nuit|Réveil trop tôt|Sommeil non réparateur|Réveils dus aux sueurs|Ronflements ou pauses respiratoires|Somnolence dans la journée|Jambes sans repos|Cauchemars, sommeil agité')],
-['grp','hu','Humeur, mémoire et concentration',O('Irritabilité|Anxiété|Attaques de panique|Humeur triste, perte d’envie|Émotions à fleur de peau, pleurs faciles|Perte de confiance en soi|Charge mentale, épuisement|Difficulté à se concentrer|Oublis, mots qui manquent, brouillard mental|Sensibilité au bruit|Idées noires')],
-['grp','in','Intimité et urinaire',O('Sécheresse vaginale|Brûlures, démangeaisons, irritation|Douleur pendant les rapports|Baisse du désir|Moins de lubrification|Infections urinaires répétées|Envies pressantes ou fréquentes d’uriner|Lever la nuit pour uriner|Fuites urinaires|Infections vaginales répétées')],
-['grp','se','Seins',O('Seins tendus ou douloureux|Changement récent de forme ou de volume|Nodule déjà exploré ou surveillé|Écoulement du mamelon|Biopsie ou chirurgie du sein')],
-['grp','po','Poids et métabolisme',O('Prise de poids|Ventre qui s’arrondit|Perte de muscle ou de force|Envies de sucre, grignotage|Fringales, coups de pompe|Appétit qui change')],
-['grp','co','Cœur et circulation',O('Palpitations en dehors des bouffées|Essoufflement à l’effort|Jambes gonflées|Varices, jambes lourdes|Migraine avec aura|Mains ou pieds froids')],
-['grp','os','Os, muscles et articulations',O('Douleurs articulaires|Raideur au réveil|Douleurs musculaires, crampes|Douleurs des tendons|Perte de taille, dos qui se voûte|Chutes ou perte d’équilibre')],
-['grp','pe','Peau, cheveux et ongles',O('Peau sèche, démangeaisons|Peau moins ferme|Acné|Chute de cheveux|Poils nouveaux sur le visage|Ongles cassants|Yeux ou bouche secs|Odeur corporelle qui change')],
-['grp','di','Digestion',O('Reflux, brûlures d’estomac|Ballonnements|Constipation|Diarrhée ou transit alterné|Douleurs au ventre|Nausées|Aliments mal tolérés')],
-['grp','au','Autres',O('Frilosité|Tremblements, nervosité|Soif ou urines abondantes|Maux de tête nouveaux ou différents|Vertiges|Fatigue inhabituelle|Odorat ou sens plus sensibles')]]},
-{t:'Vos antécédents',f:[['chk','ag','Votre santé gynécologique',O('SOPK|Endométriose|Adénomyose|Fibromes|Polypes ou épaississement de l’endomètre|Cancer du sein|Cancer de l’ovaire|Cancer de l’utérus, du col ou du vagin|Infertilité, parcours PMA|Hypertension ou prééclampsie pendant une grossesse|Diabète de grossesse|Dépression après un accouchement')],
-['chk','ac','Cœur, métabolisme, os',O('Hypertension|Diabète ou prédiabète|Cholestérol ou triglycérides élevés|Infarctus, AVC ou maladie des artères|Phlébite ou embolie pulmonaire|Surpoids important|Ostéoporose ou fracture de fragilité|Polyarthrite, lupus ou maladie auto-immune|Maladie cœliaque|Maladie des reins')],
-['chk','ap','Hormones, système nerveux, digestion',O('Hypothyroïdie ou hyperthyroïdie|Maladie de l’hypophyse ou des surrénales|Migraine|Épilepsie|Dépression, anxiété ou trouble bipolaire|Trouble du comportement alimentaire|Apnée du sommeil|Reflux, ulcère ou maladie de l’intestin|Maladie du foie|Calculs ou maladie de la vésicule|Autre cancer|Opération importante ou hospitalisation')],
-['area','apd','Précisions : diagnostic, date, traitement'],
-['chk','af','Dans votre famille (parents, frères et sœurs, grands-parents)',O('Cancer du sein, de l’ovaire, de l’utérus ou du côlon|Infarctus ou AVC avant 60 ans|Diabète de type 2|Hypertension ou cholestérol|Ostéoporose, fracture de la hanche|Maladie de la thyroïde ou auto-immune|Dépression sévère ou trouble bipolaire|Ménopause avant 45 ans')],
-['area','afd','Qui, et à quel âge ?']]},
-{t:'Vos traitements',i:'Indiquez le nom, la dose et depuis quand, si possible. Ces informations permettent de vérifier qu’un conseil de plante ou de complément ne pose pas de problème.',f:[['chk','tm','Vous prenez en ce moment',O('Un anticoagulant ou un médicament qui fluidifie le sang|Un antidépresseur, un anxiolytique ou un somnifère|Un traitement de la thyroïde|Un traitement du diabète ou de la tension|Un traitement hormonal de la ménopause|Un traitement contre un cancer|Un antiépileptique')],['area','med','Médicaments prescrits'],['area','thm','Traitement hormonal (ménopause, contraception, progestérone…)'],['area','cpl','Compléments alimentaires, vitamines, minéraux'],['area','pla','Plantes, tisanes, huiles essentielles'],['area','all','Allergies (médicaments, aliments, autres) et réactions']]},
-{t:'Votre mode de vie',f:[['radio','reg','Votre alimentation',O('Je mange de tout|Végétarienne|Végétalienne (vegan)|Pescétarienne|Autre')],['chk','al','Vos habitudes',O('Repas réguliers|Je saute des repas|Je grignote|Je mange la nuit|Peu de protéines|Peu de légumes et de fibres|Beaucoup de plats tout prêts|Boissons sucrées|Régimes répétés|Je ne bois pas assez d’eau')],['area','jour','Une journée type : repas, collations, boissons et horaires'],
-['chk','ap2','Votre activité physique',O('Marche chaque jour|Endurance (vélo, natation, course…)|Renforcement musculaire|Yoga, Pilates, étirements|Très peu d’activité|Assise une grande partie de la journée|Douleurs ou essoufflement qui m’empêchent de bouger')],['txt','apd2','Ce que vous faites, combien de fois par semaine'],
-['txt','som','Heure de coucher et de lever'],['txt','somr','Combien de réveils par nuit, et pourquoi ?'],
-['chk','st','Votre stress',O('Stress au travail|Charge familiale, aidante|Difficultés financières|Deuil, séparation ou conflit|Isolement, peu de soutien|Épuisement professionnel')],['area','std','Ce qui vous pèse, et ce qui vous aide'],
-['radio','tab','Tabac',O('Non|Oui')],['radio','alc','Alcohol',O('Jamais|Occasionnel|Régulier')],['txt','caf','Café, thé, boissons énergisantes : combien par jour et à quelle heure ?'],
-['chk','vie','Votre vie personnelle',O('Vie intime satisfaisante|Douleur pendant les rapports|Baisse du désir|Entourage qui me soutient|Difficultés dans le couple ou la famille|Symptômes qui pèsent sur mon travail|Symptômes qui pèsent sur ma vie sociale ou mon estime de moi|Accès aux soins difficile')],['area','plus','Quelque chose à ajouter ?']]},
-{t:'Vos examens',i:'Seulement si vous les avez. Vous pouvez aussi joindre vos comptes rendus à votre envoi.',f:[['txt','poids','Poids et taille'],['txt','taille','Tour de taille'],['txt','ta','Tension artérielle'],['area','bio','Vos dernières prises de sang (date et résultats : fer, glycémie, cholestérol, thyroïde, vitamine D…)'],['area','imag','Autres examens (mammographie, échographie, densitométrie, frottis…) : date et résultat']]}];
+{t:'About you',f:[['txt','nom','First and last name *'],['num','age','Age *'],['txt','mail','Email *'],['txt','tel','Phone or WhatsApp'],['txt','ville','City and country'],['txt','rdv','Date and time of your appointment, if you know them']]},
+{t:'Your request',f:[['area','motif','Why would you like this consultation? In your own words *'],['area','attente','What do you expect from this session?'],['area','prio','Your 3 priorities'],['note','','Rate from 0 (not at all) to 10 (enormously).'],['sc','sq','Your quality of life right now'],['sc','sg','How much your symptoms bother you'],['sc','se','Your everyday energy'],['sc','ss','The quality of your sleep'],['sc','sm','Your mood'],['sc','sc','Your confidence to take action']]},
+{t:'Your cycle',f:[['num','reg1','Age at your first period'],['txt','ddr','Date of your last period (even approximate)'],['radio','cyc','Your cycles right now',O('Regular|Shorter|Longer|Irregular|No periods for less than 12 months|No periods for 12 months or more|I don’t know (contraception, surgery…)')],['txt','debut','At what age did your cycles start to change?'],['area','gross','Pregnancies, births, miscarriages, breastfeeding'],['txt','contra','Current or past contraception (type, duration, tolerance)'],['chk','chir','Surgery',O('Removal of the uterus (hysterectomy)|Removal of one or both ovaries|Endometrial ablation|Other gynaecological surgery')],['chk','brouil','Special situations',O('Chemotherapy, radiotherapy or anti-hormone treatment|Diagnosed early menopause or ovarian insufficiency|PCOS, endometriosis, adenomyosis or fibroids|Thyroid disorder or other hormonal disease')]]},
+{t:'Your symptoms',i:'Tick what you feel. For each topic, rate how much it bothers you from 0 to 10 and add details if you wish: since when, how often, what makes it worse or better.',f:[
+['grp','cy','Cycle and bleeding',O('Shorter or longer cycles|Irregular cycles|Very heavy periods|Longer periods|Bleeding between periods|Bleeding after sex|Period pain|Large clots|Pain or heaviness in the lower abdomen|Feeling of prolapse')],
+['grp','ch','Hot flushes and temperature',O('Hot flushes|Night sweats|Waking up sweating|Chills after a flush|Palpitations during flushes|Heat intolerance|Facial redness|Flushes triggered by alcohol, a meal, stress or exercise')],
+['grp','so','Sleep',O('Trouble falling asleep|Frequent waking at night|Waking too early|Unrefreshing sleep|Waking because of sweats|Snoring or breathing pauses|Daytime sleepiness|Restless legs|Nightmares, restless sleep')],
+['grp','hu','Mood, memory and concentration',O('Irritability|Anxiety|Panic attacks|Low mood, loss of interest|Emotions close to the surface, crying easily|Loss of self-confidence|Mental load, exhaustion|Trouble concentrating|Forgetfulness, missing words, brain fog|Sensitivity to noise|Dark thoughts')],
+['grp','in','Intimacy and bladder',O('Vaginal dryness|Burning, itching, irritation|Pain during sex|Lower desire|Less lubrication|Repeated urinary infections|Urgent or frequent need to urinate|Getting up at night to urinate|Urinary leaks|Repeated vaginal infections')],
+['grp','se','Breasts',O('Tender or painful breasts|Recent change in shape or size|Lump already checked or monitored|Nipple discharge|Breast biopsy or surgery')],
+['grp','po','Weight and metabolism',O('Weight gain|Belly getting rounder|Loss of muscle or strength|Sugar cravings, snacking|Hunger pangs, energy slumps|Changing appetite')],
+['grp','co','Heart and circulation',O('Palpitations outside flushes|Breathlessness on exertion|Swollen legs|Varicose veins, heavy legs|Migraine with aura|Cold hands or feet')],
+['grp','os','Bones, muscles and joints',O('Joint pain|Stiffness on waking|Muscle pain, cramps|Tendon pain|Loss of height, rounding back|Falls or loss of balance')],
+['grp','pe','Skin, hair and nails',O('Dry, itchy skin|Less firm skin|Acne|Hair loss|New facial hair|Brittle nails|Dry eyes or mouth|Changing body odour')],
+['grp','di','Digestion',O('Reflux, heartburn|Bloating|Constipation|Diarrhoea or alternating bowel habits|Stomach pain|Nausea|Foods poorly tolerated')],
+['grp','au','Other',O('Feeling cold|Shaking, nervousness|Thirst or passing a lot of urine|New or different headaches|Dizziness|Unusual tiredness|Sharper smell or senses')]]},
+{t:'Your medical history',f:[['chk','ag','Your gynaecological health',O('PCOS|Endometriosis|Adenomyosis|Fibroids|Polyps or thickened endometrium|Breast cancer|Ovarian cancer|Cancer of the uterus, cervix or vagina|Infertility, IVF|High blood pressure or pre-eclampsia during pregnancy|Gestational diabetes|Postnatal depression')],
+['chk','ac','Heart, metabolism, bones',O('High blood pressure|Diabetes or prediabetes|High cholesterol or triglycerides|Heart attack, stroke or artery disease|Phlebitis or pulmonary embolism|Significant overweight|Osteoporosis or fragility fracture|Rheumatoid arthritis, lupus or autoimmune disease|Coeliac disease|Kidney disease')],
+['chk','ap','Hormones, nervous system, digestion',O('Hypothyroidism or hyperthyroidism|Pituitary or adrenal disease|Migraine|Epilepsy|Depression, anxiety or bipolar disorder|Eating disorder|Sleep apnoea|Reflux, ulcer or bowel disease|Liver disease|Gallstones or gallbladder disease|Other cancer|Major surgery or hospital stay')],
+['area','apd','Details: diagnosis, date, treatment'],
+['chk','af','In your family (parents, brothers and sisters, grandparents)',O('Breast, ovarian, uterine or colon cancer|Heart attack or stroke before 60|Type 2 diabetes|High blood pressure or cholesterol|Osteoporosis, hip fracture|Thyroid or autoimmune disease|Severe depression or bipolar disorder|Menopause before 45')],
+['area','afd','Who, and at what age?']]},
+{t:'Your treatments',i:'Give the name, the dose and since when, if possible. This information helps check that advice on a plant or supplement is safe for you.',f:[['chk','tm','You are currently taking',O('An anticoagulant or blood-thinning medicine|An antidepressant, anti-anxiety medicine or sleeping pill|A thyroid treatment|A treatment for diabetes or blood pressure|Menopausal hormone therapy|A cancer treatment|An anti-epileptic medicine')],['area','med','Prescribed medicines'],['area','thm','Hormone treatment (menopause, contraception, progesterone…)'],['area','cpl','Food supplements, vitamins, minerals'],['area','pla','Plants, herbal teas, essential oils'],['area','all','Allergies (medicines, foods, other) and reactions']]},
+{t:'Your lifestyle',f:[['radio','reg','Your diet',O('I eat everything|Vegetarian|Vegan|Pescatarian|Other')],['chk','al','Your habits',O('Regular meals|I skip meals|I snack|I eat at night|Little protein|Few vegetables and little fibre|Lots of ready meals|Sugary drinks|Repeated diets|I don’t drink enough water')],['area','jour','A typical day: meals, snacks, drinks and times'],
+['chk','ap2','Your physical activity',O('Walking every day|Endurance (cycling, swimming, running…)|Strength training|Yoga, Pilates, stretching|Very little activity|Sitting most of the day|Pain or breathlessness that stops me moving')],['txt','apd2','What you do, and how many times a week'],
+['txt','som','Bedtime and wake-up time'],['txt','somr','How many times do you wake up at night, and why?'],
+['chk','st','Your stress',O('Stress at work|Family responsibilities, caring for someone|Financial difficulties|Bereavement, separation or conflict|Isolation, little support|Burnout')],['area','std','What weighs on you, and what helps'],
+['radio','tab','Tobacco',O('No|Yes')],['radio','alc','Alcohol',O('Never|Occasionally|Regularly')],['txt','caf','Coffee, tea, energy drinks: how many a day and at what time?'],
+['chk','vie','Your personal life',O('Satisfying intimate life|Pain during sex|Lower desire|Supportive people around me|Difficulties in my relationship or family|Symptoms affecting my work|Symptoms affecting my social life or self-esteem|Difficult access to care')],['area','plus','Anything to add?']]},
+{t:'Your tests',i:'Only if you have them. You can also attach your reports when you send it.',f:[['txt','poids','Weight and height'],['txt','taille','Waist size'],['txt','ta','Blood pressure'],['area','bio','Your latest blood tests (date and results: iron, blood sugar, cholesterol, thyroid, vitamin D…)'],['area','imag','Other tests (mammogram, ultrasound, bone density scan, smear test…): date and result']]}];
 const MC=st.mc=Object.assign({s:'alerte',a:{},al:{}},st.mc||{});
 const mcv=k=>MC.a[k];
 function mcField(f){const[t,k,l,o]=f,v=mcv(k);
@@ -1877,18 +1892,18 @@ function mcField(f){const[t,k,l,o]=f,v=mcv(k);
  if(t==='sc')return'<label class="fl">'+esc(l)+' <span class="muted" data-mo="'+k+'">'+(v==null?'':v+' / 10')+'</span><input type="range" min="0" max="10" step="1" data-mk="'+k+'" value="'+(v==null?5:v)+'" style="padding:0;min-height:36px"></label>';
  if(t==='radio')return'<fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:700">'+esc(l)+'</legend>'+o.map(x=>'<label class="gest"><input type="radio" name="mk-'+k+'" data-mk="'+k+'" value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</fieldset>';
  if(t==='chk')return'<fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:700">'+esc(l)+'</legend>'+o.map(x=>'<label class="gest"><input type="checkbox" data-mk="'+k+'" value="'+x[0]+'"'+((v||[]).includes(x[0])?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</fieldset>';
- if(t==='grp'){const n=(v||[]).length;return'<details class="card"'+(n?' open':'')+' style="margin:10px 0"><summary style="font-weight:700;cursor:pointer">'+esc(l)+(n?' · '+n:'')+'</summary>'+mcField(['chk',k,'',o])+mcField(['sc',k+'_g','Gêne de 0 à 10'])+mcField(['area',k+'_d','Précisions'])+'</details>'}
+ if(t==='grp'){const n=(v||[]).length;return'<details class="card"'+(n?' open':'')+' style="margin:10px 0"><summary style="font-weight:700;cursor:pointer">'+esc(l)+(n?' · '+n:'')+'</summary>'+mcField(['chk',k,'',o])+mcField(['sc',k+'_g','How much it bothers you, from 0 to 10'])+mcField(['area',k+'_d','Details'])+'</details>'}
  return''}
-function mcSafety(){return'<div class="card" style="border:2px solid var(--t)"><h2>Ne restez pas seule</h2><p style="margin:0 0 10px">Si vous avez des idées suicidaires, appelez le <b>3114</b> (gratuit, 24 h/24, en France). En danger immédiat, appelez le <b>15</b> ou le <b>112</b>.</p><div class="row"><a class="btn" href="tel:3114">Appeler le 3114</a><a class="btn alt" href="tel:15">Appeler le 15</a></div></div>'}
+function mcSafety(){return'<div class="card" style="border:2px solid var(--t)"><h2>Don’t stay alone</h2><p style="margin:0 0 10px">If you have suicidal thoughts, contact a crisis line or your local emergency number now. In immediate danger, call <b>112</b> (Europe), <b>999</b> (UK) or <b>911</b> (North America).</p><div class="row"><a class="btn" href="tel:112">Call 112</a><a class="btn alt" href="tel:999">Call 999</a></div></div>'}
 function mcHead(){return'<div class="card acc-hero nop"><div><div class="qth">Mini consultation · '+MC_PRIX+'</div><h2>30 minutes avec notre naturopathe</h2><p class="muted" style="margin:0">Un premier point en visio ou par téléphone sur votre périménopause ou votre ménopause, préparé à partir de votre questionnaire, suivi d’une fiche de conseils écrite.</p></div></div>'}
 function miniconsult(){if(!MC_ON){location.replace('#accueil');return}
  const s=MC.s,el=$('miniconsult');let h=mcHead();
  if(s==='alerte'){const U=MC_URG.some(x=>MC.al[x[0]]),M=MC_MED.some(x=>MC.al[x[0]]);
   h+='<div class="card"><div class="qth">Étape 1 · gratuite</div><h2>Avant tout : les signes d’alerte</h2><p class="muted" style="margin:0 0 8px">Cochez ce que vous vivez en ce moment.</p><h3 style="margin:10px 0 0">Urgence</h3>'+MC_URG.map(x=>'<label class="gest"><input type="checkbox" data-mal="'+x[0]+'"'+(MC.al[x[0]]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+
-  '<h3 style="margin:14px 0 0">À montrer rapidement à un médecin</h3>'+MC_MED.map(x=>'<label class="gest"><input type="checkbox" data-mal="'+x[0]+'"'+(MC.al[x[0]]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</div>';
+  '<h3 style="margin:14px 0 0">To show a doctor quickly</h3>'+MC_MED.map(x=>'<label class="gest"><input type="checkbox" data-mal="'+x[0]+'"'+(MC.al[x[0]]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</div>';
   if(MC.al.u6)h+=mcSafety();
   if(U)h+='<div class="card" style="border:2px solid var(--t)"><h2>Appelez les secours maintenant</h2><p style="margin:0 0 10px">Ces signes demandent une aide médicale immédiate. Appelez le <b>15</b> (SAMU) ou le <b>112</b>. La mini consultation n’est pas adaptée à cette situation.</p><a class="btn" href="tel:15">Appeler le 15</a></div>';
-  else h+=(M?'<div class="card" style="border:2px solid var(--t)"><h2>Consultez d’abord un médecin</h2><p style="margin:0">Prenez rendez-vous avec votre médecin, votre gynécologue ou une sage-femme pour ce signe, sans attendre. La mini consultation peut venir en complément, mais elle ne remplace pas ce rendez-vous.</p></div>':'')+'<button class="btn" data-mc="pay">'+(M?'J’ai compris, continuer':'Aucun de ces signes, continuer')+'</button>'}
+  else h+=(M?'<div class="card" style="border:2px solid var(--t)"><h2>Consultez d’abord un médecin</h2><p style="margin:0">Prenez rendez-vous avec votre médecin, votre gynécologue ou une sage-femme pour ce signe, sans attendre. La mini consultation peut venir en complément, mais elle ne remplace pas ce rendez-vous.</p></div>':'')+'<button class="btn" data-mc="pay">'+(M?'I understand, continue':'None of these signs, continue')+'</button>'}
  else if(s==='pay'){
   h+='<div class="card"><div class="qth">Étape 2</div><h2>Réserver et payer</h2><ol class="steps"><li>Vous payez '+MC_PRIX+' en ligne.</li><li>'+(MC_RESA?'Vous choisissez votre jour et votre heure.':'Notre naturopathe vous contacte sous 48 heures pour fixer le jour et l’heure.')+'</li><li>Vous remplissez le questionnaire dans Mafo, au plus tard 48 heures avant le rendez-vous, et vous l’envoyez.</li><li>L’échange de 30 minutes a lieu en visio ou par téléphone, puis vous recevez votre fiche de conseils.</li></ol>'+
   '<p style="margin:12px 0 0"><b>Bon à savoir :</b> les '+MC_PRIX+' sont déduits si vous poursuivez avec une consultation complète.</p><p class="muted" style="font-size:14px;margin:8px 0 0">Annulation gratuite jusqu’à 48 heures avant le rendez-vous (remboursement ou report). Moins de 48 heures avant, la séance est due. Si le questionnaire n’arrive pas à temps, le rendez-vous est reporté. <a href="https://mussima.fr/cgv.html" target="_blank" rel="noopener" style="color:var(--g)">Conditions de vente</a></p>'+
@@ -1913,7 +1928,7 @@ function miniconsult(){if(!MC_ON){location.replace('#accueil');return}
  const c=$('mc-c');if(c)c.onchange=()=>{MC.c=c.checked;save();miniconsult()};
  const p=$('mc-p');if(p)p.onclick=ev=>{if(!MC.r){ev.preventDefault();alertMsg('Cochez d’abord la case sur le délai de rétractation.')}}}
 function alertMsg(t){const b=document.createElement('div');b.className='card';b.style.border='2px solid var(--t)';b.textContent=t;const p=$('mc-p');p&&p.parentNode.after(b);setTimeout(()=>b.remove(),4000)}
-function mcMiss(){const m=[];if(!(mcv('nom')||'').trim())m.push('votre nom');if(!(mcv('age')||'').trim())m.push('votre âge');if(!/\S+@\S+\.\S+/.test(mcv('mail')||''))m.push('votre e-mail');if(!(mcv('motif')||'').trim())m.push('le motif de consultation');if(!MC.c)m.push('votre accord pour l’envoi');return m}
+function mcMiss(){const m=[];if(!(mcv('nom')||'').trim())m.push('votre nom');if(!(mcv('age')||'').trim())m.push('votre âge');if(!/\S+@\S+\.\S+/.test(mcv('mail')||''))m.push('your email');if(!(mcv('motif')||'').trim())m.push('le motif de consultation');if(!MC.c)m.push('votre accord pour l’envoi');return m}
 function mcOk(){return!mcMiss().length}
 function mcInput(ev){const t=ev.target;
  if(t.dataset.mal){MC.al[t.dataset.mal]=t.checked;save();const y=scrollY;miniconsult();scrollTo(0,y);return}
@@ -1929,7 +1944,7 @@ function mcAct(a){
  MC.s=a==='pay'||a==='alerte'||a==='envoi'?a:a;save();miniconsult();scrollTo(0,0)}
 function mcLines(){const out=[],lab=(o,v)=>(o.find(x=>x[0]===v)||[,v])[1];
  const sec=(t)=>out.push(['h',t]),ln=(l,v)=>{if(v==null||v===''||(Array.isArray(v)&&!v.length))return;out.push(['l',l,v])};
- sec('Signes d’alerte');const al=[...MC_URG,...MC_MED].filter(x=>MC.al[x[0]]).map(x=>x[1]);ln('Signes cochés',al.length?al.join(' ; '):'Aucun');
+ sec('Signes d’alerte');const al=[...MC_URG,...MC_MED].filter(x=>MC.al[x[0]]).map(x=>x[1]);ln('Signes cochés',al.length?al.join(' ; '):'None');
  MCP.forEach(P=>{sec(P.t);P.f.forEach(f=>{const[t,k,l,o]=f,v=mcv(k);
   if(t==='note')return;
   if(t==='sc')ln(l,v==null?'':v+' / 10');
@@ -1940,7 +1955,7 @@ function mcLines(){const out=[],lab=(o,v)=>(o.find(x=>x[0]===v)||[,v])[1];
  return out.filter((x,i)=>x[0]!=='h'||(out[i+1]&&out[i+1][0]==='l'))}
 function mcLib(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='jspdf.min.js';s.onload=ok;s.onerror=()=>ko(new Error('pdf'));document.head.appendChild(s)})}
 const mcA=t=>String(t).replace(/[’‘]/g,"'").replace(/[“”«»]/g,'"').replace(/[\u202f\u00a0]/g,' ').replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/…/g,'...').replace(/[–—]/g,'-').replace(/[^\x00-\xff]/g,'');
-function mcPdf(mode){const m=$('mc-msg');if(m)m.textContent='Préparation du PDF…';
+function mcPdf(mode){const m=$('mc-msg');if(m)m.textContent='Preparing the PDF…';
  mcLib().then(()=>{const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),W=180;let y=18;
   const nl=h=>{if(y+h>285){d.addPage();y=18}};
   d.setFont('helvetica','bold');d.setFontSize(16);d.text(mcA('Mini consultation Mafo - questionnaire'),15,y);y+=7;
@@ -1955,8 +1970,8 @@ function mcPdf(mode){const m=$('mc-msg');if(m)m.textContent='Préparation du PDF
   if(mode==='share'&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Mini consultation',text:'Mon questionnaire pour la mini consultation, à envoyer à '+MC_MAIL}).then(()=>{MC.sent=Date.now();save();if(m)m.textContent='C’est envoyé. Notre naturopathe vous confirme la bonne réception.'}).catch(()=>{if(m)m.textContent=''});return}
   dl();if(m)m.textContent='Le PDF est téléchargé.';
   if(mode==='share'){location.href='mailto:'+MC_MAIL+'?subject='+encodeURIComponent('Mini consultation - '+(mcv('nom')||''))+'&body='+encodeURIComponent('Bonjour,\n\nVoici mon questionnaire pour la mini consultation (le PDF « '+fn+' » que je viens de télécharger, en pièce jointe).\n\n'+(mcv('nom')||''));if(m)m.textContent='Le PDF est téléchargé. Joignez-le au message qui vient de s’ouvrir.'}
- }).catch(()=>{if(m)m.textContent='Le PDF n’a pas pu être créé. Vérifiez votre connexion et réessayez.'})}
-function mcCard(home){if(!MC_ON)return'';return'<div class="card'+(home?'':' prof')+'"><div class="qth">Nouveau · mini consultation · '+MC_PRIX+'</div><h2 style="margin:4px 0 6px">30 minutes avec notre naturopathe</h2><p class="muted" style="margin:0 0 10px">Un premier point en visio ou par téléphone, préparé avec un questionnaire détaillé, et une fiche de conseils écrite. Indépendant du parcours Mafo.</p><button class="btn" data-go="miniconsult">'+(MC.s==='alerte'?'Découvrir':'Reprendre')+'</button></div>'}
+ }).catch(()=>{if(m)m.textContent='The PDF could not be created. Check your connection and try again.'})}
+function mcCard(home){if(!MC_ON)return'';return'<div class="card'+(home?'':' prof')+'"><div class="qth">Nouveau · mini consultation · '+MC_PRIX+'</div><h2 style="margin:4px 0 6px">30 minutes avec notre naturopathe</h2><p class="muted" style="margin:0 0 10px">Un premier point en visio ou par téléphone, préparé avec un questionnaire détaillé, et une fiche de conseils écrite. Indépendant du parcours Mafo.</p><button class="btn" data-go="miniconsult">'+(MC.s==='alerte'?'Découvrir':'Resume')+'</button></div>'}
 
 (()=>{const el=$('miniconsult');el.addEventListener('input',e=>{if(['checkbox','radio'].includes(e.target.type))return;mcInput(e)});el.addEventListener('change',e=>{if(['checkbox','radio'].includes(e.target.type))mcInput(e)})})();
 /* ---------- Contact : seulement fr et en ---------- */
@@ -1968,8 +1983,179 @@ function noContact(){if(CONTACT)return;
   const n=el.closest('p.note');if(n){n.remove();return}
   el.remove()})}
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
+/* ---------- Mafo Care (Mafo Renaissance) : parcours payant, français ---------- */
+const CARE_ON=['fr','en'].includes(window.MAFO_LANG||'fr');
+const CARE_M='9,99 €',CARE_Y='89,99 €',CARE_PM='https://paypal.me/MUSSIMAHZ/9.99EUR',CARE_PY='https://paypal.me/MUSSIMAHZ/89.99EUR';
+const CARE_CODES=['RENAISSANCE2027'];
+const CA=st.care=Object.assign({acc:false,s:'intro',a:{},al:{},addr:'',pays:'France',start:null,ck:{},b0:null},st.care||{});
+const cav=k=>CA.a[k];
+const CDOM=MCP[3].f.map(f=>[f[1],f[2],f[3]]);
+const CQ=[
+ {t:'About you',f:[['num','age','Your age'],['radio','cyc','Your cycles right now',MCP[2].f[2][3]],['txt','debut','Since when have you noticed changes?']]},
+ {t:'Your symptoms',i:'For each topic that concerns you, tick what you feel and rate how much it bothers you from 0 to 10.',f:MCP[3].f},
+ {t:'Your medical history',i:'Only what has been diagnosed by a health professional.',f:MCP[4].f},
+ {t:'Your treatments',i:MCP[5].i,f:MCP[5].f},
+ {t:'Your lifestyle',f:MCP[6].f.filter(f=>['reg','al','ap2','som','somr','st','tab','alc','caf'].includes(f[1]))},
+ {t:'Your priorities',i:'Choose up to 3 topics you want to work on first.',f:[['chk','prio','My priorities',CDOM.map(d=>[d[0],d[1]])]]}];
+const CQS={cy:['My cycles are changing: is this the start of perimenopause?','Should my iron level (ferritin) be checked if my periods are heavy?','Would a pelvic ultrasound be useful in my case?'],
+ ch:['What options are there to relieve my hot flushes, with or without hormones?','Is menopausal hormone therapy possible for me, given my medical history?'],
+ so:['Could my sleep problems be linked to perimenopause, sleep apnoea or something else?','Would a sleep assessment be useful?'],
+ hu:['Are my mood changes linked to hormones, to stress, or do I need psychological support?','Can you refer me to a psychologist?'],
+ in:['What local treatments are there for dryness and intimate discomfort?','Could pelvic floor therapy help me?'],
+ se:['How often should I have a mammogram?','Should this change in my breast be checked?'],
+ po:['Should my blood sugar, cholesterol and thyroid be checked?','What nutritional support would you recommend?'],
+ co:['Should my blood pressure and heart be checked?','Do my palpitations need a test (electrocardiogram)?'],
+ os:['Is a bone density scan recommended for me?','Could my joint pain be linked to menopause?'],
+ pe:['Do my skin or hair changes need tests (thyroid, iron)?'],
+ di:['Do my digestive problems need a test?'],
+ au:['Should my unusual tiredness be checked with a blood test?']};
+const CPRO={cy:['Gynaecologist','Midwife'],ch:['Gynaecologist','General practitioner'],so:['Sleep doctor','Sophrologist'],hu:['Psychologist','Sophrologist'],in:['Midwife','Pelvic floor physiotherapist','Sex therapist'],se:['Gynaecologist','Mammography centre'],po:['Dietitian nutritionist','Naturopath','Personal trainer'],co:['Cardiologist','Adapted physical activity'],os:['Physiotherapist','Osteopath','Rheumatologist'],pe:['Dermatologist'],di:['Gastroenterologist','Dietitian nutritionist'],au:['General practitioner']};
+const CANNU=[['Health',['General practitioner','Gynaecologist','Midwife','Endocrinologist','Cardiologist','Dermatologist','Rheumatologist','Psychiatrist','Medical laboratory','Mammography centre','Pharmacy','Health centre']],
+ ['Support',['Psychologist','Dietitian nutritionist','Physiotherapist','Pelvic floor physiotherapist','Osteopath','Sex therapist','Sophrologist','Sleep doctor']],
+ ['Wellbeing and movement',['Naturopath','Acupuncturist','Reflexologist','Wellness massage','Yoga','Pilates','Qi Gong','Tai chi','Gym','Adapted physical activity','Personal trainer','Swimming pool','Meditation']]];
+const careMap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+(CA.addr?' near '+CA.addr+(CA.pays?', '+CA.pays:''):''));
+const careLink=(q,s)=>'<a class="mapl" href="'+careMap(q)+'" target="_blank" rel="noopener"><span><b>'+esc(q)+'</b>'+(s?'<small>'+esc(s)+'</small>':'')+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg></a>';
+function careField(f){const[t,k,l,o]=f,v=cav(k);
+ if(t==='note')return'<p class="muted" style="margin:12px 0 0">'+esc(l)+'</p>';
+ if(t==='txt'||t==='num')return'<label class="fl">'+esc(l)+'<input data-ck="'+k+'"'+(t==='num'?' inputmode="numeric"':'')+' value="'+esc(v||'')+'"></label>';
+ if(t==='area')return'<label class="fl">'+esc(l)+'<textarea data-ck="'+k+'">'+esc(v||'')+'</textarea></label>';
+ if(t==='sc')return'<label class="fl">'+esc(l)+' <span class="muted" data-co="'+k+'">'+(v==null?'':v+' / 10')+'</span><input type="range" min="0" max="10" step="1" data-ck="'+k+'" value="'+(v==null?0:v)+'" style="padding:0;min-height:36px"></label>';
+ if(t==='radio')return'<fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:700">'+esc(l)+'</legend>'+o.map(x=>'<label class="gest"><input type="radio" name="ck-'+k+'" data-ck="'+k+'" value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</fieldset>';
+ if(t==='chk')return'<fieldset style="border:0;padding:0;margin:12px 0 0">'+(l?'<legend style="font-weight:700">'+esc(l)+'</legend>':'')+o.map(x=>'<label class="gest"><input type="checkbox" data-ck="'+k+'" value="'+x[0]+'"'+((v||[]).includes(x[0])?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</fieldset>';
+ if(t==='grp'){const n=(v||[]).length;return'<details class="card"'+(n?' open':'')+' style="margin:10px 0"><summary style="font-weight:700;cursor:pointer">'+esc(l)+(n?' · '+n:'')+'</summary>'+careField(['chk',k,'',o])+careField(['sc',k+'_g','How much it bothers you, from 0 to 10'])+'</details>'}
+ return''}
+/* scores par thème : gêne déclarée (0 à 10) */
+const careScores=src=>CDOM.map(d=>[d[0],d[1],+(src[d[0]+'_g']||0),(src[d[0]]||[]).length]);
+const careTop=()=>{const p=cav('prio')||[],s=careScores(CA.a).filter(x=>x[2]>0||x[3]).sort((a,b)=>b[2]-a[2]||b[3]-a[3]).map(x=>x[0]);return[...p,...s.filter(x=>!p.includes(x))].slice(0,5)};
+const careDays=()=>CA.start?Math.floor((new Date(today())-new Date(CA.start))/864e5):0;
+const careDone=()=>CQ.every((P,i)=>CA.a['_p'+i]);
+const STEPS=[['comprendre','I understand','In-depth questionnaire: symptoms, lifestyle, declared medical history and priorities.'],
+ ['visualiser','I see clearly','Your personal report: symptoms, trends and questions to explore with a health professional.'],
+ ['orientee','I am guided','General practitioners, gynaecologists and midwives near you, depending on your country.'],
+ ['accompagnee','I am supported','A personalised path: nutrition, physical activity, sleep and psychological support if needed, with addresses near you.'],
+ ['progres','I measure my progress','90-day follow-up: how your symptoms change, a review every 30 days and an adapted path.']];
+function careHead(){return'<div class="card acc-hero nop"><div><div class="qth">Mafo Care</div><h2>Mafo Renaissance</h2><p class="muted" style="margin:0">Your women’s health journey, from understanding to support.</p></div></div>'}
+function careSteps(){return'<div class="card"><ol class="csteps">'+STEPS.map((x,i)=>'<li><button class="cstep" data-ca="'+(CA.acc?x[0]:'offre')+'"><span class="n">'+(i+1)+'</span><span><b>Step '+(i+1)+' — '+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button></li>').join('')+'</ol></div>'}
+function careOffer(){return'<div class="card" id="care-offre"><div class="qth">Subscription</div><h2>'+CARE_M+' a month or '+CARE_Y+' a year</h2><ul class="checks" style="margin:6px 0 12px"><li>The 5 steps of the journey</li><li>Your personal report, to show your doctor</li><li>Practitioners near you</li><li>A 90-day follow-up with a review every 30 days</li></ul>'+
+ '<div class="row"><a class="btn" href="'+CARE_PM+'" target="_blank" rel="noopener">'+CARE_M+' a month</a><a class="btn" href="'+CARE_PY+'" target="_blank" rel="noopener">'+CARE_Y+' par an</a></div>'+
+ '<p class="muted" style="font-size:14px;margin:10px 0 0">Payment by PayPal or bank card. Write “Mafo Care” and your email in the payment message: your access code is sent to you by email. No commitment: <a href="https://mussima.fr/resilier.html" target="_blank" rel="noopener" style="color:var(--g)">cancel</a> at any time.</p>'+
+ '<label class="fl" style="margin-top:14px">I have received my access code<input id="care-code" autocomplete="off" autocapitalize="characters"></label><button class="btn alt" style="margin-top:8px" data-ca="code">Activate my access</button><div class="saved" id="care-msg" role="status"></div></div>'}
+function care(){if(!CARE_ON){location.replace('#accueil');return}
+ const el=$('care'),s=CA.acc?CA.s:'intro';let h=careHead();
+ if(s==='intro'||!CA.acc){h+=careSteps();if(!CA.acc)h+=careOffer();else h+='<button class="btn" data-ca="'+(careDone()?'visualiser':'comprendre')+'">'+(careDone()?'See my report':'Start the journey')+'</button>'}
+ else if(s==='comprendre'||s.startsWith('q')){h+=careQ(s==='comprendre'?(CA.al._ok?0:-1):+s.slice(1))}
+ else if(s==='visualiser')h+=careReport();
+ else if(s==='orientee')h+=careOrient();
+ else if(s==='accompagnee')h+=careAccomp();
+ else if(s==='annuaire')h+=careAnnu();
+ else if(s==='progres')h+=careProg();
+ if(CA.acc&&s!=='intro')h+='<div class="row" style="margin:14px 0">'+STEPS.map((x,i)=>'<button class="btn '+(x[0]===s||(s.startsWith('q')&&i===0)?'':'alt')+'" data-ca="'+x[0]+'" style="padding:0 14px">'+(i+1)+'</button>').join('')+'</div>';
+ h+='<p class="note">Mafo Care informs and guides. It does not make any diagnosis and does not replace the advice of a doctor or midwife. Your answers stay on your phone.</p>';
+ el.innerHTML=h}
+function careQ(i){
+ if(i<0){const U=MC_URG.some(x=>CA.al[x[0]]),M=MC_MED.some(x=>CA.al[x[0]]);
+  let h='<div class="card"><div class="qth">Step 1 · I understand</div><h2>First of all: warning signs</h2><p class="muted" style="margin:0 0 8px">Tick what you are experiencing right now.</p><h3 style="margin:10px 0 0">Emergency</h3>'+MC_URG.map(x=>'<label class="gest"><input type="checkbox" data-cal="'+x[0]+'"'+(CA.al[x[0]]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+
+  '<h3 style="margin:14px 0 0">To show a doctor quickly</h3>'+MC_MED.map(x=>'<label class="gest"><input type="checkbox" data-cal="'+x[0]+'"'+(CA.al[x[0]]?' checked':'')+'><span>'+esc(x[1])+'</span></label>').join('')+'</div>';
+  if(CA.al.u6)h+=mcSafety();
+  if(U)return h+'<div class="card" style="border:2px solid var(--t)"><h2>Call emergency services now</h2><p style="margin:0 0 10px">These signs need immediate medical help. Call <b>112</b> (Europe), <b>999</b> (UK), <b>911</b> (North America) or your local emergency number.</p><a class="btn" href="tel:112">Call 112</a></div>';
+  return h+(M?'<div class="card" style="border:2px solid var(--t)"><h2>See a doctor first</h2><p style="margin:0">Book an appointment with your doctor, your gynaecologist or a midwife for this sign, without waiting. Step 3 helps you find one near you.</p></div>':'')+'<button class="btn" data-ca="q0">'+(M?'I understand, continue':'None of these signs, continue')+'</button>'}
+ const P=CQ[i];
+ let h='<div class="card"><div class="qth">Step 1 · I understand · '+(i+1)+' of '+CQ.length+'</div><h2>'+esc(P.t)+'</h2>'+(P.i?'<p class="muted" style="margin:0 0 6px">'+esc(P.i)+'</p>':'')+P.f.map(careField).join('')+
+ '<div class="row" style="margin-top:16px"><button class="btn alt" data-ca="'+(i?'q'+(i-1):'alerte')+'">Previous</button><button class="btn" data-ca="'+(i<CQ.length-1?'q'+(i+1):'fin')+'">'+(i<CQ.length-1?'Next':'See my report')+'</button></div><p class="muted" style="font-size:13px;margin:10px 0 0">Your answers are saved on this phone as you go.</p></div>';
+ if((cav('hu')||[]).includes('o10'))h+=mcSafety();
+ return h}
+function careBars(sc,ref){return sc.filter(x=>x[2]>0||x[3]||(ref&&ref[x[0]])).sort((a,b)=>b[2]-a[2]).map(x=>{const r=ref&&ref[x[0]]!=null?ref[x[0]]:null;
+ return'<div class="cbar"><div class="cbl"><span>'+esc(x[1])+'</span><b>'+x[2]+' / 10'+(r!=null&&r!==x[2]?' <small class="'+(x[2]<r?'up':'dn')+'">'+(x[2]<r?'▼ ':'▲ ')+'depuis '+r+'</small>':'')+'</b></div><div class="cbt"><i style="width:'+x[2]*10+'%"></i>'+(r!=null?'<em style="left:'+r*10+'%"></em>':'')+'</div></div>'}).join('')||'<p class="muted">No symptoms noted yet.</p>'}
+function careReport(){if(!careDone())return'<div class="card"><h2>Your report</h2><p>Complete step 1 first to get your report.</p><button class="btn" data-ca="comprendre">Back to the questionnaire</button></div>';
+ const sc=careScores(CA.a),top=careTop(),al=[...MC_URG,...MC_MED].filter(x=>CA.al[x[0]]),b=CA.b0;
+ const lab=(o,v)=>(o.find(x=>x[0]===v)||[,v])[1];
+ const det=CDOM.filter(d=>(cav(d[0])||[]).length).map(d=>'<li><b>'+esc(d[1])+' :</b> '+esc((cav(d[0])||[]).map(v=>lab(d[2],v)).join(', '))+'</li>').join('');
+ const ant=MCP[4].f.filter(f=>f[0]==='chk').map(f=>(cav(f[1])||[]).map(v=>lab(f[3],v))).flat();
+ let h='<div class="card"><div class="qth">Step 2 · I see clearly</div><h2>My personal report</h2><p class="muted" style="margin:0 0 12px">Completed on '+fmtDay(CA.a._d||today())+'. To show your doctor, your gynaecologist or your midwife.</p>'+
+ (al.length?'<div class="card" style="border:2px solid var(--t);margin:0 0 12px"><b>Signs to show a doctor</b><ul style="margin:6px 0 0">'+al.map(x=>'<li>'+esc(x[1])+'</li>').join('')+'</ul></div>':'')+
+ '<h3>How much each topic bothers me</h3>'+careBars(sc,b&&b.s)+(b?'<p class="muted" style="font-size:13px">The line shows your starting point on '+fmtDay(b.d)+'.</p>':'')+
+ (det?'<h3>What you feel</h3><ul>'+det+'</ul>':'')+
+ (ant.length?'<h3>Declared medical history</h3><p>'+esc(ant.join(', '))+'</p>':'')+
+ '<h3>Questions to ask a health professional</h3><ul>'+top.map(k=>(CQS[k]||[]).map(q=>'<li>'+esc(q)+'</li>').join('')).join('')+'<li>Which screening tests should I have at my age (smear test, mammogram, blood test)?</li></ul>'+
+ '<div class="row" style="margin-top:12px"><button class="btn" data-ca="pdf">Download my report (PDF)</button><button class="btn alt" data-ca="q0">Edit my answers</button></div><div class="saved" id="care-msg" role="status"></div></div>'+
+ '<button class="btn" data-ca="orientee">Step 3: find a professional near me</button>';
+ return h}
+function careAddr(){return'<div class="card"><h3 style="margin:0 0 6px">My address</h3><p class="muted" style="margin:0 0 8px;font-size:14px">It stays on your phone. It is only sent to Google Maps when you tap a link.</p><label class="fl">Address or town<input id="care-addr" value="'+esc(CA.addr)+'" autocomplete="street-address" placeholder="E.g. 10 Downing Street, London"></label><label class="fl">Country<input id="care-pays" value="'+esc(CA.pays)+'" autocomplete="country-name"></label><button class="btn alt" style="margin-top:8px" data-ca="addr">Save</button></div>'}
+function careOrient(){const fr=/^fran/i.test(CA.pays||''),be=/^belg/i.test(CA.pays||'');
+ return'<div class="card"><div class="qth">Step 3 · I am guided</div><h2>Find a health professional</h2><p class="muted" style="margin:0">The links open Google Maps with practitioners near '+(CA.addr?'<b>'+esc(CA.addr)+'</b>':'chez vous')+'. Check their opening hours and conditions before you go.</p></div>'+careAddr()+
+ '<div class="card"><h3 style="margin:0 0 8px">To review my health</h3><div class="mapls">'+careLink('General practitioner','The starting point: check-up, blood tests, referral')+careLink('Gynaecologist','Cycle, bleeding, hormone therapy, screening')+careLink('Midwife','Gynaecological follow-up, contraception, pelvic floor')+careLink('Health centre','Several professionals in one place')+careLink('Medical laboratory','For prescribed tests')+'</div>'+
+ (fr?'<p style="margin:12px 0 0"><a href="https://annuairesante.ameli.fr/" target="_blank" rel="noopener" style="color:var(--g);font-weight:700">French national health directory (Assurance Maladie)</a>: fees, sector and Carte Vitale.</p>':'')+
+ (be?'<p style="margin:12px 0 0">In Belgium, your mutual insurance fund can also refer you to a contracted doctor.</p>':'')+'</div>'+
+ '<button class="btn" data-ca="accompagnee">Step 4: my support path</button>'}
+function careAccomp(){const top=careTop(),seen={};
+ let h='<div class="card"><div class="qth">Step 4 · I am supported</div><h2>My personalised path</h2><p class="muted" style="margin:0">Based on your priorities and your most bothersome symptoms. The links open Google Maps near you.</p></div>'+(CA.addr?'':careAddr());
+ const base=[['My diet',['Dietitian nutritionist','Naturopath']],['My physical activity',['Adapted physical activity','Yoga','Qi Gong','Pilates']],['My sleep',['Sophrologist','Sleep doctor']]];
+ if(top.includes('hu')||(cav('hu_g')||0)>=6)base.push(['My psychological support',['Psychologist']]);
+ top.forEach(k=>{const d=CDOM.find(x=>x[0]===k);if(d&&CPRO[k])base.push(['For: '+d[1].toLowerCase(),CPRO[k]])});
+ base.forEach(b=>{const l=b[1].filter(x=>!seen[x]);l.forEach(x=>seen[x]=1);if(l.length)h+='<div class="card"><h3 style="margin:0 0 8px">'+esc(b[0])+'</h3><div class="mapls">'+l.map(x=>careLink(x)).join('')+'</div></div>'});
+ h+='<div class="card"><h3 style="margin:0 0 6px">All practitioners near me</h3><p class="muted" style="margin:0 0 10px">Health, support, wellbeing and movement.</p><button class="btn alt" data-ca="annuaire">Open the directory</button></div>';
+ if(MC_ON)h+=mcCard(true);
+ return h+'<button class="btn" data-ca="progres">Step 5: track my progress</button>'}
+function careAnnu(){return'<div class="card"><div class="qth">Directory</div><h2>Practitioners near me</h2><p class="muted" style="margin:0">Each link opens Google Maps with the places listed near '+(CA.addr?'<b>'+esc(CA.addr)+'</b>':'chez vous')+'.</p></div>'+careAddr()+
+ CANNU.map(g=>'<div class="card"><h3 style="margin:0 0 8px">'+esc(g[0])+'</h3><div class="mapls">'+g[1].map(x=>careLink(x)).join('')+'</div></div>').join('')+'<button class="btn alt" data-ca="accompagnee">Back to my path</button>'}
+function careProg(){if(!careDone())return'<div class="card"><h2>90-day follow-up</h2><p>Complete step 1 first: your answers are your starting point.</p><button class="btn" data-ca="comprendre">Back to the questionnaire</button></div>';
+ if(!CA.start)return'<div class="card"><div class="qth">Step 5 · I measure my progress</div><h2>Start my 90-day follow-up</h2><p>Each week, you rate your 5 main topics in one minute. Every 30 days, Mafo compares with your starting point and adapts your path.</p><button class="btn" data-ca="start">Start today</button></div>';
+ const n=careDays(),top=careTop(),ks=Object.keys(CA.ck).sort(),last=ks.length?CA.ck[ks[ks.length-1]]:null,tk=CA.ck[today()]||{},due=!ks.length||(new Date(today())-new Date(ks[ks.length-1]))/864e5>=7;
+ const lab=k=>(CDOM.find(x=>x[0]===k)||[,k])[1];
+ let h='<div class="card"><div class="qth">Step 5 · I measure my progress</div><h2>Day '+Math.min(n+1,90)+' of 90</h2><div class="cbt" style="margin:8px 0 4px"><i style="width:'+Math.min(100,(n+1)/90*100)+'%"></i></div><p class="muted" style="margin:0;font-size:14px">Reviews on days 30, 60 and 90.</p></div>';
+ h+='<div class="card"><h3 style="margin:0 0 6px">'+(due?'My weekly check-in':'My check-in today (optional)')+'</h3><p class="muted" style="margin:0 0 6px;font-size:14px">Rate how much it bothers you from 0 (not at all) to 10 (enormously).</p>'+top.map(k=>'<label class="fl">'+esc(lab(k))+' <span class="muted" data-cpo="'+k+'">'+(tk[k]!=null?tk[k]+' / 10':'')+'</span><input type="range" min="0" max="10" step="1" data-cp="'+k+'" value="'+(tk[k]!=null?tk[k]:(last&&last[k]!=null?last[k]:(cav(k+'_g')||0)))+'" style="padding:0;min-height:36px"></label>').join('')+'<button class="btn" style="margin-top:10px" data-ca="ck">Save</button><div class="saved" id="care-msg" role="status"></div></div>';
+ const b0=CA.b0&&CA.b0.s||{},cur=Object.assign({},...ks.map(k=>CA.ck[k]));
+ if(ks.length){h+='<div class="card"><h3 style="margin:0 0 8px">My progress</h3>'+careBars(top.map(k=>[k,lab(k),cur[k]!=null?cur[k]:+(cav(k+'_g')||0),0]),b0)+'<p class="muted" style="font-size:13px">The line shows your starting point.</p></div>'}
+ [30,60,90].forEach(j=>{if(n<j-1)return;const d=top.map(k=>(b0[k]||0)-(cur[k]!=null?cur[k]:(b0[k]||0))),avg=d.length?d.reduce((a,b)=>a+b,0)/d.length:0,worse=top.filter((k,i)=>d[i]<-1);
+  h+='<div class="card"><div class="qth">Day '+j+'</div>'+(avg>=1?'<h3 style="margin:4px 0">Your symptoms are easing</h3><p style="margin:0">Your discomfort has dropped by '+avg.toFixed(1).replace('.',',')+' points on average. Keep going with your path'+(j<90?' and keep up your weekly check-in.':' : think about a seasonal follow-up to stay on track.')+'</p>':
+  '<h3 style="margin:4px 0">Let’s adapt your path</h3><p style="margin:0">Your discomfort has not dropped enough. Show your report to a doctor or a midwife, and get support on your priorities.</p><div class="row" style="margin-top:10px"><button class="btn alt" data-ca="orientee">Find a doctor</button><button class="btn alt" data-ca="accompagnee">My support</button></div>')+
+  (worse.length?'<p style="margin:8px 0 0;color:var(--t)"><b>Increasing:</b> '+esc(worse.map(lab).join(', '))+'. Talk to a health professional about it.</p>':'')+'</div>'});
+ if(n>=89)h+='<div class="card"><h3 style="margin:0 0 6px">Your 90-day journey is complete</h3><p class="muted" style="margin:0 0 10px">You can take the questionnaire again for a new starting point.</p><button class="btn alt" data-ca="renew">Start a new journey</button></div>';
+ return h}
+function careSnap(){const s={};careScores(CA.a).forEach(x=>s[x[0]]=x[2]);return{d:today(),s}}
+function carePdf(){const m=$('care-msg');if(m)m.textContent='Preparing the PDF…';
+ mcLib().then(()=>{const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),W=180;let y=18;const nl=h=>{if(y+h>285){d.addPage();y=18}};
+  const T=(t,sz,b,c)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz);if(c)d.setTextColor(...c);d.splitTextToSize(mcA(t),W).forEach(l=>{nl(sz*.45);d.text(l,15,y);y+=sz*.45});d.setTextColor(0)};
+  T('Mafo Renaissance - my personal report',16,1);T('Completed on '+new Date().toLocaleDateString('en-GB')+(cav('age')?' · '+cav('age')+' years old':''),10);y+=2;
+  T('Personal information document. It is not a diagnosis.',8,0,[110,110,110]);y+=3;
+  const al=[...MC_URG,...MC_MED].filter(x=>CA.al[x[0]]);if(al.length){T('Signs to show a doctor',12,1,[107,31,49]);al.forEach(x=>T('- '+x[1],10));y+=2}
+  T('How much each topic bothers me (0 to 10)',12,1,[107,31,49]);careScores(CA.a).filter(x=>x[2]>0||x[3]).sort((a,b)=>b[2]-a[2]).forEach(x=>{const lab=(o,v)=>(o.find(z=>z[0]===v)||[,v])[1],dm=CDOM.find(z=>z[0]===x[0]);T(x[1]+' : '+x[2]+' / 10'+((cav(x[0])||[]).length?' - '+(cav(x[0])||[]).map(v=>lab(dm[2],v)).join(', '):''),10)});y+=2;
+  const ant=MCP[4].f.filter(f=>f[0]==='chk').map(f=>(cav(f[1])||[]).map(v=>(f[3].find(z=>z[0]===v)||[,v])[1])).flat();if(ant.length){T('Declared medical history',12,1,[107,31,49]);T(ant.join(', '),10);y+=2}
+  const tr=['med','thm','cpl'].map(k=>cav(k)).filter(Boolean);if(tr.length){T('Declared treatments',12,1,[107,31,49]);tr.forEach(t=>T(t,10));y+=2}
+  T('Questions to ask a health professional',12,1,[107,31,49]);careTop().forEach(k=>(CQS[k]||[]).forEach(q=>T('- '+q,10)));
+  const blob=d.output('blob'),fn='Mafo-my-report.pdf',a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);if(m)m.textContent='Your report has been downloaded.'})
+ .catch(()=>{if(m)m.textContent='The PDF could not be created. Check your connection and try again.'})}
+function careAct(a){
+ if(a==='code'){const v=($('care-code').value||'').trim().toUpperCase().replace(/\s+/g,'');if(CARE_CODES.includes(v)){CA.acc=true;CA.s='intro';save();care();scrollTo(0,0)}else{const m=$('care-msg');if(m)m.textContent='This code is not recognised. Check it or write to contact@mussima.fr.'}return}
+ if(a==='offre'){const o=$('care-offre');if(o)o.scrollIntoView({behavior:'smooth'});return}
+ if(a==='pdf'){carePdf();return}
+ if(a==='addr'){CA.addr=($('care-addr').value||'').trim();CA.pays=($('care-pays').value||'').trim();save();const y=scrollY;care();scrollTo(0,y);return}
+ if(a==='alerte'){CA.al._ok=0;CA.s='comprendre'}
+ else if(a==='comprendre'){CA.s=CA.al._ok?'q0':'comprendre'}
+ else if(/^q\d+$/.test(a)){CA.al._ok=1;const c=CA.s.startsWith('q')?+CA.s.slice(1):-1;if(c>=0&&+a.slice(1)>c)CA.a['_p'+c]=1;CA.s=a}
+ else if(a==='fin'){CA.a['_p'+(CQ.length-1)]=1;CQ.forEach((P,i)=>CA.a['_p'+i]=1);CA.a._d=today();if(!CA.b0||!CA.start)CA.b0=careSnap();CA.s='visualiser'}
+ else if(a==='start'){CA.start=today();CA.b0=careSnap();CA.s='progres'}
+ else if(a==='ck'){const o={};document.querySelectorAll('[data-cp]').forEach(r=>o[r.dataset.cp]=+r.value);CA.ck[today()]=o;save();care();const m=$('care-msg');if(m)m.textContent='Saved.';return}
+ else if(a==='renew'){CA.start=null;CA.ck={};CA.b0=null;CA.s='q0'}
+ else CA.s=a;
+ save();care();scrollTo(0,0)}
+function careInput(ev){const t=ev.target;
+ if(t.dataset.cal){CA.al[t.dataset.cal]=t.checked;save();const y=scrollY;care();scrollTo(0,y);return}
+ if(t.dataset.cp){const o=document.querySelector('[data-cpo="'+t.dataset.cp+'"]');if(o)o.textContent=t.value+' / 10';return}
+ const k=t.dataset.ck;if(!k)return;
+ if(t.type==='checkbox'){const a=CA.a[k]=CA.a[k]||[],i=a.indexOf(t.value);
+  if(k==='prio'&&t.checked&&a.length>=3){t.checked=false;return}
+  if(t.checked&&i<0)a.push(t.value);if(!t.checked&&i>-1)a.splice(i,1);
+  if(k==='hu'&&t.value==='o10'){save();const y=scrollY;care();scrollTo(0,y);return}}
+ else if(t.type==='radio')CA.a[k]=t.value;
+ else if(t.type==='range'){CA.a[k]=+t.value;const o=document.querySelector('[data-co="'+k+'"]');if(o)o.textContent=t.value+' / 10'}
+ else CA.a[k]=t.value;
+ save()}
+(()=>{const el=$('care');el.addEventListener('input',e=>{if(['checkbox','radio'].includes(e.target.type))return;careInput(e)});el.addEventListener('change',e=>{if(['checkbox','radio'].includes(e.target.type))careInput(e)})})();
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ca]');if(!b)return;ev.preventDefault();careAct(b.dataset.ca)},true);
+
 /* ---------- Navigation ---------- */
-const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult'].concat(['cycle']);
+const V=['accueil','suivi','sujet','bilan','fiches','ecouter','journal','cuisine','bouger','hommes','communaute','conseils','accompagnement','miniconsult','care'].concat(['cycle']);
 function show(){
  let h=location.hash.slice(1);if(h.startsWith('sujet-')){SJK=h.slice(6);h='sujet'}
  if(!CONTACT&&h==='accompagnement'){location.replace('#accueil');return}
@@ -1986,7 +2172,7 @@ function show(){
  const gv=groupOf(v),sn=$('subnav');
  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===gv)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
  if(GROUPS[gv]){st.sub=st.sub||{};st.sub[gv]=v;save();sn.hidden=false;sn.style.gridTemplateColumns='repeat('+GROUPS[gv].length+',minmax(0,1fr))';sn.innerHTML=GROUPS[gv].map(x=>'<button class="k-'+x[0]+'" data-go="'+x[0]+'" aria-pressed="'+(x[0]===v)+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[x[0]]+'</svg>'+esc(x[1])+'</button>').join('')}else{sn.hidden=true;sn.innerHTML=''}
- ({accueil:home,suivi:suiviPage,sujet:sujetPage,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult})[v]();miniUp();window.scrollTo(0,0)}
+ ({accueil:home,suivi:suiviPage,sujet:sujetPage,bilan,cycle,fiches:lib,ecouter,journal,cuisine,bouger,hommes,communaute,conseils,accompagnement,miniconsult,care})[v]();miniUp();window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{
  if(cyClick(ev))return;
  const ep=ev.target.closest('[data-ep]');if(ep){playEp(+ep.dataset.ep);return}

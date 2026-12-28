@@ -576,7 +576,7 @@ const ICON={
  hommes:'<circle cx="9" cy="7.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 13.2c-1.6-1.2-3.2-2.3-3.2-4 0-1 .8-1.8 1.7-1.8.6 0 1.1.3 1.5.8.4-.5.9-.8 1.5-.8.9 0 1.7.8 1.7 1.8 0 1.7-1.6 2.8-3.2 4z" fill="currentColor"/>',
  cuisine:'<path d="M4 12h16a8 6.5 0 0 1-16 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c0-2 2-2 2-4M14 8c0-2 2-2 2-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>'};
 const TABS=[['accueil','Pour moi'],['explorer','Explorer'],['msuivi','Mon suivi']];
-ICON.care='<path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';if((window.MAFO_LANG||'fr')==='fr')TABS.push(['care','Mafo Care']);
+ICON.care='<path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';if(['fr','en'].includes(window.MAFO_LANG||'fr'))TABS.push(['care','Mafo Care']);
 const GROUPS={explorer:[['fiches','Fiches'],['ecouter','Écouter'],['cuisine','Cuisine'],['bouger','Bouger']],msuivi:[['suivi','Mon suivi'],['cycle','Mon cycle'],['hommes','Pour lui']]};
 const CYL=true;if(!CYL)GROUPS.msuivi=GROUPS.msuivi.filter(x=>x[0]!=='cycle');
 ICON.cycle='<path d="M12 3.5c3.2 4 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.3-6 5.5-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
@@ -1984,9 +1984,9 @@ function noContact(){if(CONTACT)return;
   el.remove()})}
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
 /* ---------- Mafo Care (Mafo Renaissance) : parcours payant, français ---------- */
-const CARE_ON=(window.MAFO_LANG||'fr')==='fr';
+const CARE_ON=['fr','en'].includes(window.MAFO_LANG||'fr');
 const CARE_M='9,99 €',CARE_Y='89,99 €',CARE_PM='https://paypal.me/MUSSIMAHZ/9.99EUR',CARE_PY='https://paypal.me/MUSSIMAHZ/89.99EUR';
-const CARE_CODES=['RENAISSANCE2027','FONDATRICE2027'];
+const CARE_CODES=['RENAISSANCE2027'];
 const CA=st.care=Object.assign({acc:false,s:'intro',a:{},al:{},addr:'',pays:'France',start:null,ck:{},b0:null},st.care||{});
 const cav=k=>CA.a[k];
 const CDOM=MCP[3].f.map(f=>[f[1],f[2],f[3]]);
