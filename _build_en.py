@@ -168,6 +168,7 @@ for p in PAGES:
         e = e.replace(a, b)
     # Mafo exists in English: point to the English app and offline file
     e = e.replace('href="../mafo/app/index.html"', 'href="../mafo/app/index-en.html"')
+    e = e.replace('href="../mafo/app/index.html#', 'href="../mafo/app/index-en.html#')
     e = e.replace('href="https://mussima.fr/mafo/app/#', 'href="https://mussima.fr/mafo/app/index-en.html#')
     e = e.replace('href="../telechargements/Mafo.html"', 'href="../telechargements/Mafo-EN.html"')
     e = re.sub(r'assets/img/mf(\d)\.webp', r'assets/img/mf\1-en.webp', e)
