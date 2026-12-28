@@ -2034,7 +2034,7 @@ const STEPS=[['comprendre','I understand','In-depth questionnaire: symptoms, lif
  ['orientee','I am guided','General practitioners, gynaecologists and midwives near you, depending on your country.'],
  ['accompagnee','I am supported','A personalised path: nutrition, physical activity, sleep and psychological support if needed, with addresses near you.'],
  ['progres','I measure my progress','90-day follow-up: how your symptoms change, a review every 30 days and an adapted path.']];
-function careHead(){return'<div class="card acc-hero nop"><div><div class="qth">Mafo Care</div><h2>Mafo Renaissance</h2><p class="muted" style="margin:0">Your women’s health journey, from understanding to support.</p></div></div>'}
+function careHead(){return'<div class="card acc-hero nop"><div><h2>Mafo Care</h2><p class="muted" style="margin:0">Your women’s health journey, from understanding to support.</p></div></div>'}
 function careSteps(){return'<div class="card"><ol class="csteps">'+STEPS.map((x,i)=>'<li><button class="cstep" data-ca="'+(CA.acc?x[0]:'offre')+'"><span class="n">'+(i+1)+'</span><span><b>Step '+(i+1)+' — '+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button></li>').join('')+'</ol></div>'}
 function careOffer(){return'<div class="card" id="care-offre"><div class="qth">Subscription</div><h2>'+CARE_M+' a month or '+CARE_Y+' a year</h2><ul class="checks" style="margin:6px 0 12px"><li>The 5 steps of the journey</li><li>Your personal report, to show your doctor</li><li>Practitioners near you</li><li>A 90-day follow-up with a review every 30 days</li></ul>'+
  '<div class="row"><a class="btn" href="'+CARE_PM+'" target="_blank" rel="noopener">'+CARE_M+' a month</a><a class="btn" href="'+CARE_PY+'" target="_blank" rel="noopener">'+CARE_Y+(CARE_EN?' a year':' par an')+'</a></div>'+
@@ -2116,7 +2116,7 @@ function careSnap(){const s={};careScores(CA.a).forEach(x=>s[x[0]]=x[2]);return{
 function carePdf(){const m=$('care-msg');if(m)m.textContent='Preparing the PDF…';
  mcLib().then(()=>{const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),W=180;let y=18;const nl=h=>{if(y+h>285){d.addPage();y=18}};
   const T=(t,sz,b,c)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz);if(c)d.setTextColor(...c);d.splitTextToSize(mcA(t),W).forEach(l=>{nl(sz*.45);d.text(l,15,y);y+=sz*.45});d.setTextColor(0)};
-  T('Mafo Renaissance - my personal report',16,1);T('Completed on '+new Date().toLocaleDateString('en-GB')+(cav('age')?' · '+cav('age')+' years old':''),10);y+=2;
+  T('Mafo Care - my personal report',16,1);T('Completed on '+new Date().toLocaleDateString('en-GB')+(cav('age')?' · '+cav('age')+' years old':''),10);y+=2;
   T('Personal information document. It is not a diagnosis.',8,0,[110,110,110]);y+=3;
   const al=[...MC_URG,...MC_MED].filter(x=>CA.al[x[0]]);if(al.length){T('Signs to show a doctor',12,1,[107,31,49]);al.forEach(x=>T('- '+x[1],10));y+=2}
   T('How much each topic bothers me (0 to 10)',12,1,[107,31,49]);careScores(CA.a).filter(x=>x[2]>0||x[3]).sort((a,b)=>b[2]-a[2]).forEach(x=>{const lab=(o,v)=>(o.find(z=>z[0]===v)||[,v])[1],dm=CDOM.find(z=>z[0]===x[0]);T(x[1]+' : '+x[2]+' / 10'+((cav(x[0])||[]).length?' - '+(cav(x[0])||[]).map(v=>lab(dm[2],v)).join(', '):''),10)});y+=2;

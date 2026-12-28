@@ -2855,7 +2855,6 @@
  "Un parcours personnalisé : nutrition, activité physique, sommeil et soutien psychologique si besoin, avec les adresses autour de chez vous.": "A personalised path: nutrition, physical activity, sleep and psychological support if needed, with addresses near you.",
  "Je mesure mes progrès": "I measure my progress",
  "Suivi sur 90 jours : évolution de vos symptômes, bilan tous les 30 jours et adaptation du parcours.": "90-day follow-up: how your symptoms change, a review every 30 days and an adapted path.",
- "<div class=\"card acc-hero nop\"><div><div class=\"qth\">Mafo Care</div><h2>Mafo Renaissance</h2><p class=\"muted\" style=\"margin:0\">Votre parcours de santé féminine, de la compréhension à l’accompagnement.</p></div></div>": "<div class=\"card acc-hero nop\"><div><div class=\"qth\">Mafo Care</div><h2>Mafo Renaissance</h2><p class=\"muted\" style=\"margin:0\">Your women’s health journey, from understanding to support.</p></div></div>",
  "</span><span><b>Étape ": "</span><span><b>Step ",
  "<div class=\"card\" id=\"care-offre\"><div class=\"qth\">Abonnement</div><h2>": "<div class=\"card\" id=\"care-offre\"><div class=\"qth\">Subscription</div><h2>",
  " par mois ou ": " a month or ",
@@ -2930,7 +2929,6 @@
  "<p style=\"margin:8px 0 0;color:var(--t)\"><b>En hausse :</b> ": "<p style=\"margin:8px 0 0;color:var(--t)\"><b>Increasing:</b> ",
  ". Parlez-en à un professionnel de santé.</p>": ". Talk to a health professional about it.</p>",
  "<div class=\"card\"><h3 style=\"margin:0 0 6px\">Votre parcours de 90 jours est terminé</h3><p class=\"muted\" style=\"margin:0 0 10px\">Vous pouvez refaire le questionnaire pour un nouveau point de départ.</p><button class=\"btn alt\" data-ca=\"renew\">Recommencer un parcours</button></div>": "<div class=\"card\"><h3 style=\"margin:0 0 6px\">Your 90-day journey is complete</h3><p class=\"muted\" style=\"margin:0 0 10px\">You can take the questionnaire again for a new starting point.</p><button class=\"btn alt\" data-ca=\"renew\">Start a new journey</button></div>",
- "Mafo Renaissance - mon rapport personnel": "Mafo Renaissance - my personal report",
  "Rempli le ": "Completed on ",
  " ans": " years old",
  "Document personnel d’information. Il ne constitue pas un diagnostic.": "Personal information document. It is not a diagnosis.",
@@ -2942,5 +2940,7 @@
  "Mafo-mon-rapport.pdf": "Mafo-my-report.pdf",
  "Votre rapport est téléchargé.": "Your report has been downloaded.",
  "Ce code n’est pas reconnu. Vérifiez-le ou écrivez à contact@mussima.fr.": "This code is not recognised. Check it or write to contact@mussima.fr.",
- "C’est noté.": "Saved."
+ "C’est noté.": "Saved.",
+ "<div class=\"card acc-hero nop\"><div><h2>Mafo Care</h2><p class=\"muted\" style=\"margin:0\">Votre parcours de santé féminine, de la compréhension à l’accompagnement.</p></div></div>": "<div class=\"card acc-hero nop\"><div><h2>Mafo Care</h2><p class=\"muted\" style=\"margin:0\">Your women’s health journey, from understanding to support.</p></div></div>",
+ "Mafo Care - mon rapport personnel": "Mafo Care - my personal report"
 }
