@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="mg">
 <head>
-<script>var PREVIEW_NO_REDIRECT=/index-nv/.test(location.pathname)?0:1;window.MAFO_LANG='mg';window.MAFO_LANGS=['fr','en','pt','es','sw','ha','mg','am','so','ar'];
+<script>var PREVIEW_NO_REDIRECT=/index-nv/.test(location.pathname)?0:1;window.MAFO_LANG='mg';window.MAFO_LANGS=['fr','en'];
 (function(){if(window.MAFO_OFFLINE||/mafoplus=test2jours/i.test(location.search))return;var cur=window.MAFO_LANG,L=window.MAFO_LANGS,saved=null;try{saved=localStorage.getItem('mafo-lang')}catch(e){}
 var want=saved;if(!want&&cur==='fr'){var nl=(navigator.languages||[navigator.language||'fr']);for(var i=0;i<nl.length;i++){var c=String(nl[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0){want=c;break}}}
-if(PREVIEW_NO_REDIRECT&&want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
+if(L.indexOf(cur)<0)want=want==='en'?'en':'fr';if(PREVIEW_NO_REDIRECT&&want&&want!==cur&&L.indexOf(want)>=0){location.replace((want==='fr'?'index.html':'index-'+want+'.html')+location.search+location.hash)}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mafo · Ménopause</title>

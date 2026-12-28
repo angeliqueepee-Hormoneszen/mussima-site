@@ -162,9 +162,10 @@ if (cmd === 'extract') {
   const langs = process.argv.slice(3).length ? process.argv.slice(3) : Object.keys(LANGS).filter(l => l !== 'fr' && fs.existsSync(path.join(DIR, l + '.json')));
   for (const lang of langs) build(lang);
   // languages offered in the menu = French + every language that has a built page
-  const live = Object.keys(LANGS).filter(l => l === 'fr' || fs.existsSync(path.join(APP, `index-${l}.html`)));
+  const ACTIVE = ['fr', 'en']; // langues proposées pour l'instant ; les autres restent en sourdine
+  const live = Object.keys(LANGS).filter(l => ACTIVE.includes(l) && (l === 'fr' || fs.existsSync(path.join(APP, `index-${l}.html`))));
   const list = `window.MAFO_LANGS=${JSON.stringify(live).replace(/"/g, "'")};`;
-  for (const f of ['index.html', ...live.filter(l => l !== 'fr').map(l => `index-${l}.html`)]) {
+  for (const f of ['index.html', ...Object.keys(LANGS).filter(l => l !== 'fr' && fs.existsSync(path.join(APP, `index-${l}.html`))).map(l => `index-${l}.html`)]) {
     const p = path.join(APP, f), t = fs.readFileSync(p, 'utf8').replace(/window\.MAFO_LANGS=\[[^\]]*\];/, list);
     fs.writeFileSync(p, t);
   }
