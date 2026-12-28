@@ -1989,7 +1989,7 @@ function noContact(){if(CONTACT)return;
 if(!CONTACT){new MutationObserver(noContact).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',noContact)}
 /* ---------- Mafo Care (Mafo Renaissance) : parcours payant, français ---------- */
 const CARE_ON=['fr','en'].includes(window.MAFO_LANG||'fr');
-const CARE_M='9,99 €',CARE_Y='89,99 €',CARE_PM='https://paypal.me/MUSSIMAHZ/9.99EUR',CARE_PY='https://paypal.me/MUSSIMAHZ/89.99EUR';
+const CARE_EN=(window.MAFO_LANG||'fr')==='en',CARE_M=CARE_EN?'€9.99':'9,99 €',CARE_Y=CARE_EN?'€89.99':'89,99 €',CARE_PM='https://paypal.me/MUSSIMAHZ/9.99EUR',CARE_PY='https://paypal.me/MUSSIMAHZ/89.99EUR';
 const CARE_CODES=['RENAISSANCE2027'];
 const CA=st.care=Object.assign({acc:false,s:'intro',a:{},al:{},addr:'',pays:'France',start:null,ck:{},b0:null},st.care||{});
 const cav=k=>CA.a[k];
@@ -2041,7 +2041,7 @@ const STEPS=[['comprendre','I understand','In-depth questionnaire: symptoms, lif
 function careHead(){return'<div class="card acc-hero nop"><div><div class="qth">Mafo Care</div><h2>Mafo Renaissance</h2><p class="muted" style="margin:0">Your women’s health journey, from understanding to support.</p></div></div>'}
 function careSteps(){return'<div class="card"><ol class="csteps">'+STEPS.map((x,i)=>'<li><button class="cstep" data-ca="'+(CA.acc?x[0]:'offre')+'"><span class="n">'+(i+1)+'</span><span><b>Step '+(i+1)+' — '+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span></button></li>').join('')+'</ol></div>'}
 function careOffer(){return'<div class="card" id="care-offre"><div class="qth">Subscription</div><h2>'+CARE_M+' a month or '+CARE_Y+' a year</h2><ul class="checks" style="margin:6px 0 12px"><li>The 5 steps of the journey</li><li>Your personal report, to show your doctor</li><li>Practitioners near you</li><li>A 90-day follow-up with a review every 30 days</li></ul>'+
- '<div class="row"><a class="btn" href="'+CARE_PM+'" target="_blank" rel="noopener">'+CARE_M+' a month</a><a class="btn" href="'+CARE_PY+'" target="_blank" rel="noopener">'+CARE_Y+' par an</a></div>'+
+ '<div class="row"><a class="btn" href="'+CARE_PM+'" target="_blank" rel="noopener">'+CARE_M+' a month</a><a class="btn" href="'+CARE_PY+'" target="_blank" rel="noopener">'+CARE_Y+(CARE_EN?' a year':' par an')+'</a></div>'+
  '<p class="muted" style="font-size:14px;margin:10px 0 0">Payment by PayPal or bank card. Write “Mafo Care” and your email in the payment message: your access code is sent to you by email. No commitment: <a href="https://mussima.fr/resilier.html" target="_blank" rel="noopener" style="color:var(--g)">cancel</a> at any time.</p>'+
  '<label class="fl" style="margin-top:14px">I have received my access code<input id="care-code" autocomplete="off" autocapitalize="characters"></label><button class="btn alt" style="margin-top:8px" data-ca="code">Activate my access</button><div class="saved" id="care-msg" role="status"></div></div>'}
 function care(){if(!CARE_ON){location.replace('#accueil');return}
