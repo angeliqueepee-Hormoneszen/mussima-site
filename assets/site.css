@@ -406,3 +406,9 @@ main>section:first-child .photo,main>section:first-child .portrait,main>section:
  .top .lang{grid-column:3;grid-row:1 / span 2;justify-self:end;margin:0}
 }
 body{overflow-x:clip}
+
+/* photos d’Angélique : taille réduite de moitié */
+.portrait,.hero .portrait{max-width:230px;margin-bottom:0}
+@media (max-width:820px){.portrait,.hero .portrait{max-width:min(190px,50%);margin-left:auto;margin-right:auto}}
+.portrait img{border-width:4px;border-radius:20px}
+.portrait figcaption{position:static;transform:none;background:none;box-shadow:none;padding:0;margin:12px -40px 0;width:auto;max-width:none;font-size:1rem;white-space:normal}
